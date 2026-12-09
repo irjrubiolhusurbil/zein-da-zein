@@ -1,0 +1,1175 @@
+{
+  "event": "Zein da Zein? Zubietan",
+  "participants": [
+    {
+      "number": 1,
+      "name": "Adur Unanue Camino",
+      "photo": "participants/01.jpg"
+    },
+    {
+      "number": 2,
+      "name": "Ager Larrinaga Uribe",
+      "photo": "participants/02.jpg"
+    },
+    {
+      "number": 3,
+      "name": "Ainara Egaña Otaño",
+      "photo": "participants/03.jpg"
+    },
+    {
+      "number": 4,
+      "name": "AITOR LOPEZ",
+      "photo": "participants/04.jpg"
+    },
+    {
+      "number": 5,
+      "name": "Aitzol Iparragirre Galarraga",
+      "photo": "participants/05.jpg"
+    },
+    {
+      "number": 6,
+      "name": "Aitzol Izquierdo Diaz de Guereñu",
+      "photo": "participants/06.jpg"
+    },
+    {
+      "number": 7,
+      "name": "Aitzol Naberan Burgaña",
+      "photo": "participants/07.jpg"
+    },
+    {
+      "number": 8,
+      "name": "Alazne Castresana",
+      "photo": "participants/08.jpg"
+    },
+    {
+      "number": 9,
+      "name": "Amaia Abaroa",
+      "photo": "participants/09.jpg"
+    },
+    {
+      "number": 10,
+      "name": "Amaia Osa Azkue",
+      "photo": "participants/10.jpg"
+    },
+    {
+      "number": 11,
+      "name": "Ana Zuriarrain Zapirain",
+      "photo": "participants/11.jpg"
+    },
+    {
+      "number": 12,
+      "name": "Anabel Garcia Perez",
+      "photo": "participants/12.jpg"
+    },
+    {
+      "number": 13,
+      "name": "Ander Perales Ceberio",
+      "photo": "participants/13.jpg"
+    },
+    {
+      "number": 14,
+      "name": "ANDONI ORBE GIL",
+      "photo": "participants/14.jpg"
+    },
+    {
+      "number": 15,
+      "name": "Ane Bastarrika Larrañaga",
+      "photo": "participants/15.jpg"
+    },
+    {
+      "number": 16,
+      "name": "Aroa Lasa Letona",
+      "photo": "participants/16.jpg"
+    },
+    {
+      "number": 17,
+      "name": "Asier Aranbarri",
+      "photo": "participants/17.jpg"
+    },
+    {
+      "number": 18,
+      "name": "Asier Irureta Ania",
+      "photo": "participants/18.jpg"
+    },
+    {
+      "number": 19,
+      "name": "Beñat Azketa",
+      "photo": "participants/19.jpg"
+    },
+    {
+      "number": 20,
+      "name": "CRISTINA RUBIO",
+      "photo": "participants/20.jpg"
+    },
+    {
+      "number": 21,
+      "name": "DAVID OYARZABAL ZABALA",
+      "photo": "participants/21.jpg"
+    },
+    {
+      "number": 22,
+      "name": "Eider Berridi Agirre",
+      "photo": "participants/22.jpg"
+    },
+    {
+      "number": 23,
+      "name": "Eider de la Cruz",
+      "photo": "participants/23.jpg"
+    },
+    {
+      "number": 24,
+      "name": "Gorka Apaolaza",
+      "photo": "participants/24.jpg"
+    },
+    {
+      "number": 25,
+      "name": "Igor Castro Etxeberria",
+      "photo": "participants/25.jpg"
+    },
+    {
+      "number": 26,
+      "name": "Iñaki Arostegi Murgiondo",
+      "photo": "participants/26.jpg"
+    },
+    {
+      "number": 27,
+      "name": "Iñaki Azkue Santesteban",
+      "photo": "participants/27.jpg"
+    },
+    {
+      "number": 28,
+      "name": "IÑAKI URBIETA EGAÑA",
+      "photo": "participants/28.jpg"
+    },
+    {
+      "number": 29,
+      "name": "iñaki zendoia ibarbia",
+      "photo": "participants/29.jpg"
+    },
+    {
+      "number": 30,
+      "name": "Iñigo Uribeechevarria",
+      "photo": "participants/30.jpg"
+    },
+    {
+      "number": 31,
+      "name": "Ion García Marichalar",
+      "photo": "participants/31.jpg"
+    },
+    {
+      "number": 32,
+      "name": "Isabel Garmendia Elicegui",
+      "photo": "participants/32.jpg"
+    },
+    {
+      "number": 33,
+      "name": "Isidro Zaldua",
+      "photo": "participants/33.jpg"
+    },
+    {
+      "number": 34,
+      "name": "Itoiz Gurrutxaga Roteta",
+      "photo": "participants/34.jpg"
+    },
+    {
+      "number": 35,
+      "name": "Itxaso Lazkano Odriozola",
+      "photo": "participants/35.jpg"
+    },
+    {
+      "number": 36,
+      "name": "Izaskun Telleria Garmendia",
+      "photo": "participants/36.jpg"
+    },
+    {
+      "number": 37,
+      "name": "Jon Carrascoso Salaberria",
+      "photo": "participants/37.jpg"
+    },
+    {
+      "number": 38,
+      "name": "JON KORTABERRIA LASA",
+      "photo": "participants/38.jpg"
+    },
+    {
+      "number": 39,
+      "name": "Jon Rubio Astigarraga",
+      "photo": "participants/39.jpg"
+    },
+    {
+      "number": 40,
+      "name": "Josu Etxeberria Etxaleku",
+      "photo": "participants/40.jpg"
+    },
+    {
+      "number": 41,
+      "name": "Josune Agirrebeña Gabilondo",
+      "photo": "participants/41.jpg"
+    },
+    {
+      "number": 42,
+      "name": "Joxe Gonzalez",
+      "photo": "participants/42.jpg"
+    },
+    {
+      "number": 43,
+      "name": "JUAN ANDRÉS REBOLLO ELVIRA",
+      "photo": "participants/43.jpg"
+    },
+    {
+      "number": 44,
+      "name": "Kepa Altube Eraña",
+      "photo": "participants/44.jpg"
+    },
+    {
+      "number": 45,
+      "name": "Kris Mutuberria Huizi",
+      "photo": "participants/45.jpg"
+    },
+    {
+      "number": 46,
+      "name": "Laura merino",
+      "photo": "participants/46.jpg"
+    },
+    {
+      "number": 47,
+      "name": "Leire Zumeta Mayoz",
+      "photo": "participants/47.jpg"
+    },
+    {
+      "number": 48,
+      "name": "Maite Arocena Gorostidi-IKASLAN",
+      "photo": "participants/48.jpg"
+    },
+    {
+      "number": 49,
+      "name": "Manu Aizpurua Bakedano",
+      "photo": "participants/49.jpg"
+    },
+    {
+      "number": 50,
+      "name": "Marian Villar Rodal",
+      "photo": "participants/50.jpg"
+    },
+    {
+      "number": 51,
+      "name": "MARIJO ESTEBAN",
+      "photo": "participants/51.jpg"
+    },
+    {
+      "number": 52,
+      "name": "MAXUX OYARZABAL GALARRAGA",
+      "photo": "participants/52.jpg"
+    },
+    {
+      "number": 53,
+      "name": "Mikel Arregi Etxaniz",
+      "photo": "participants/53.jpg"
+    },
+    {
+      "number": 54,
+      "name": "Mikel Arza",
+      "photo": "participants/54.jpg"
+    },
+    {
+      "number": 55,
+      "name": "Mikel Ormazabal San Sebastian",
+      "photo": "participants/55.jpg"
+    },
+    {
+      "number": 56,
+      "name": "Miren Loinaz Garate",
+      "photo": "participants/56.jpg"
+    },
+    {
+      "number": 57,
+      "name": "Miren Zubiondo Loyarte",
+      "photo": "participants/57.jpg"
+    },
+    {
+      "number": 58,
+      "name": "MONIKA BETELU",
+      "photo": "participants/58.jpg"
+    },
+    {
+      "number": 59,
+      "name": "Naiara Maya",
+      "photo": "participants/59.jpg"
+    },
+    {
+      "number": 60,
+      "name": "Natale Sanchez",
+      "photo": "participants/60.jpg"
+    },
+    {
+      "number": 61,
+      "name": "Oihana Dorronsoro Esnal",
+      "photo": "participants/61.jpg"
+    },
+    {
+      "number": 62,
+      "name": "Oihane Ucin iriarte",
+      "photo": "participants/62.jpg"
+    },
+    {
+      "number": 63,
+      "name": "Olatz Galarza Alonso",
+      "photo": "participants/63.jpg"
+    },
+    {
+      "number": 64,
+      "name": "Olatz Imaz Mendizabal",
+      "photo": "participants/64.jpg"
+    },
+    {
+      "number": 65,
+      "name": "Olatz Lazkano",
+      "photo": "participants/65.jpg"
+    },
+    {
+      "number": 66,
+      "name": "Unai Altuna Etxeberria",
+      "photo": "participants/66.jpg"
+    },
+    {
+      "number": 67,
+      "name": "Unai Urkiola",
+      "photo": "participants/67.jpg"
+    },
+    {
+      "number": 68,
+      "name": "Urko Pontesta Auzmendi",
+      "photo": "participants/68.jpg"
+    },
+    {
+      "number": 69,
+      "name": "Virtudes Rubio",
+      "photo": "participants/69.jpg"
+    },
+    {
+      "number": 70,
+      "name": "XABI ARETA",
+      "photo": "participants/70.jpg"
+    },
+    {
+      "number": 71,
+      "name": "Xabi Bikendi",
+      "photo": "participants/71.jpg"
+    },
+    {
+      "number": 72,
+      "name": "Xabier Ibero Ardanaz",
+      "photo": "participants/72.jpg"
+    },
+    {
+      "number": 73,
+      "name": "YOHANA CARRASCO SANCHEZ",
+      "photo": "participants/73.jpg"
+    }
+  ],
+  "cards": [
+    {
+      "number": 1,
+      "school": "ARROA BEHEKO ESKOLAN",
+      "adult": "BAI",
+      "shoe": ">43",
+      "eyes": "MARROIAK",
+      "hobby": "FUTBOLA",
+      "building": "C",
+      "character": "Roger",
+      "avatar": "cards/01.jpg"
+    },
+    {
+      "number": 2,
+      "school": "LANGILE IKASTOLA",
+      "adult": "EZ",
+      "shoe": "<40",
+      "eyes": "URDINAK",
+      "hobby": "Naturan paseatzea gustatzen zait.",
+      "building": "A",
+      "character": "Frank",
+      "avatar": "cards/02.jpg"
+    },
+    {
+      "number": 3,
+      "school": "SANSABURU",
+      "adult": "EZ",
+      "shoe": ">43",
+      "eyes": "URDINAK",
+      "hobby": "baratza",
+      "building": "A",
+      "character": "Sophie",
+      "avatar": "cards/03.jpg"
+    },
+    {
+      "number": 4,
+      "school": "Labiaga Ikastola",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "MARROIAK",
+      "hobby": "Marrazketa",
+      "building": "A",
+      "character": "Anne",
+      "avatar": "cards/04.jpg"
+    },
+    {
+      "number": 5,
+      "school": "Laskorain ikastola",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "MARROIAK",
+      "hobby": "Historia",
+      "building": "E",
+      "character": "Katrin",
+      "avatar": "cards/05.jpg"
+    },
+    {
+      "number": 6,
+      "school": "IBAI IKASTOLAN",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "MENDIZALETASUNA",
+      "building": "A",
+      "character": "Anita",
+      "avatar": "cards/06.jpg"
+    },
+    {
+      "number": 7,
+      "school": "LASARTEKO SASOETA IKASTETXEAN",
+      "adult": "EZ",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "MINGAINAREKIN SUDURRA IKUTZEN DUT",
+      "building": "E",
+      "character": "Charles",
+      "avatar": "cards/07.jpg"
+    },
+    {
+      "number": 8,
+      "school": "Mendaur",
+      "adult": "EZ",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "Espagat egitea",
+      "building": "E",
+      "character": "Max",
+      "avatar": "cards/08.jpg"
+    },
+    {
+      "number": 9,
+      "school": "GUSTAVO HERRERA MACHADO",
+      "adult": "EZ",
+      "shoe": ">43",
+      "eyes": "MARROIAK",
+      "hobby": "umorea",
+      "building": "C",
+      "character": "Theo",
+      "avatar": "cards/09.jpg"
+    },
+    {
+      "number": 10,
+      "school": "Nere herriko Ikastolan",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "MARROIAK",
+      "hobby": "Sukaldatzea",
+      "building": "A",
+      "character": "Philippe",
+      "avatar": "cards/10.jpg"
+    },
+    {
+      "number": 11,
+      "school": "GAY MUR IKASTETXEA",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "BARATZA",
+      "building": "A",
+      "character": "Stephen",
+      "avatar": "cards/11.jpg"
+    },
+    {
+      "number": 12,
+      "school": "Goizeko Izarra",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "BERDEAK",
+      "hobby": "eskalada",
+      "building": "A",
+      "character": "Paul",
+      "avatar": "cards/12.jpg"
+    },
+    {
+      "number": 13,
+      "school": "San Frantzisko Xabier Ikastola",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "BERDEAK",
+      "hobby": "Eskia",
+      "building": "E",
+      "character": "Sarah",
+      "avatar": "cards/13.jpg"
+    },
+    {
+      "number": 14,
+      "school": "Karmeli Etxegarai ikastola",
+      "adult": "BAI",
+      "shoe": ">43",
+      "eyes": "MARROIAK",
+      "hobby": "Mendia eskalada",
+      "building": "A",
+      "character": "Bernard",
+      "avatar": "cards/14.jpg"
+    },
+    {
+      "number": 15,
+      "school": "Udarregi Ikastolan",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "Bizikleta",
+      "building": "A",
+      "character": "Hans",
+      "avatar": "cards/15.jpg"
+    },
+    {
+      "number": 16,
+      "school": "San José Hijas de Jesús",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "motoziklismoa",
+      "building": "E",
+      "character": "Joe",
+      "avatar": "cards/16.jpg"
+    },
+    {
+      "number": 17,
+      "school": "Alkartasuna Lizeoan",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "Elurretan ibiltzea",
+      "building": "A",
+      "character": "Isabelle",
+      "avatar": "cards/17.jpg"
+    },
+    {
+      "number": 18,
+      "school": "Santo Tomas Lizeoa",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "MARROIAK",
+      "hobby": "Bizikleta",
+      "building": "E",
+      "character": "Carmen",
+      "avatar": "cards/18.jpg"
+    },
+    {
+      "number": 19,
+      "school": "Uzturpe Ikastolan",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "MARROIAK",
+      "hobby": "Mendizalea",
+      "building": "A",
+      "character": "Herman",
+      "avatar": "cards/19.jpg"
+    },
+    {
+      "number": 20,
+      "school": "Notre dame",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "Bailar sevillanas",
+      "building": "B",
+      "character": "Eric",
+      "avatar": "cards/20.jpg"
+    },
+    {
+      "number": 21,
+      "school": "Ageri alde",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "BERDEAK",
+      "hobby": "Futbola",
+      "building": "E",
+      "character": "Maria",
+      "avatar": "cards/21.jpg"
+    },
+    {
+      "number": 22,
+      "school": "Jakintza ikastola",
+      "adult": "EZ",
+      "shoe": "41-43",
+      "eyes": "URDINAK",
+      "hobby": "Kfit",
+      "building": "A",
+      "character": "Lucas",
+      "avatar": "cards/22.jpg"
+    },
+    {
+      "number": 23,
+      "school": "Iraurgi ikastetxea",
+      "adult": "BAI",
+      "shoe": ">43",
+      "eyes": "BERDEAK",
+      "hobby": "Txirrindularitza",
+      "building": "C",
+      "character": "Daniel",
+      "avatar": "cards/23.jpg"
+    },
+    {
+      "number": 24,
+      "school": "Santo Tomas Lizeoa",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "Kirol guztiak orokorrean",
+      "building": "A",
+      "character": "Victor",
+      "avatar": "cards/24.jpg"
+    },
+    {
+      "number": 25,
+      "school": "Landaberri ikastolan",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "MARROIAK",
+      "hobby": "Euskal pelota",
+      "building": "A",
+      "character": "Luc",
+      "avatar": "cards/25.jpg"
+    },
+    {
+      "number": 26,
+      "school": "Karmelo Etxegarai ikastola",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "Mendia",
+      "building": "E",
+      "character": "Jean",
+      "avatar": "cards/26.jpg"
+    },
+    {
+      "number": 27,
+      "school": "UDARREGI",
+      "adult": "EZ",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "AEROYOGA",
+      "building": "D",
+      "character": "Claire",
+      "avatar": "cards/27.jpg"
+    },
+    {
+      "number": 28,
+      "school": "Floreaga Salestar Ikastetxea",
+      "adult": "EZ",
+      "shoe": "41-43",
+      "eyes": "MARROIAK",
+      "hobby": "argazkiak atera",
+      "building": "B",
+      "character": "Didier",
+      "avatar": "cards/28.jpg"
+    },
+    {
+      "number": 29,
+      "school": "ES Colegio Nacional Bahía de Algeciras",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "Igeri egitea",
+      "building": "A",
+      "character": "Thierry",
+      "avatar": "cards/29.jpg"
+    },
+    {
+      "number": 30,
+      "school": "Landaberri ikastolan",
+      "adult": "EZ",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "Dantza eta musika",
+      "building": "A",
+      "character": "Henri",
+      "avatar": "cards/30.jpg"
+    },
+    {
+      "number": 31,
+      "school": "Udarregi",
+      "adult": "EZ",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "Karaokea",
+      "building": "B",
+      "character": "Nathalie",
+      "avatar": "cards/31.jpg"
+    },
+    {
+      "number": 32,
+      "school": "Floreaga Salestar Ikastetxea",
+      "adult": "EZ",
+      "shoe": ">43",
+      "eyes": "MARROIAK",
+      "hobby": "Hondartzara joatea",
+      "building": "A",
+      "character": "Magali",
+      "avatar": "cards/32.jpg"
+    },
+    {
+      "number": 33,
+      "school": "Añorga",
+      "adult": "BAI",
+      "shoe": ">43",
+      "eyes": "MARROIAK",
+      "hobby": "mendia",
+      "building": "D",
+      "character": "Pierre",
+      "avatar": "cards/33.jpg"
+    },
+    {
+      "number": 34,
+      "school": "Alkartasuna lizeoan",
+      "adult": "EZ",
+      "shoe": ">43",
+      "eyes": "BERDEAK",
+      "hobby": "Lasai egotea",
+      "building": "F",
+      "character": "Aurélie",
+      "avatar": "cards/34.jpg"
+    },
+    {
+      "number": 35,
+      "school": "San Fermin Ikastola",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "MARROIAK",
+      "hobby": "Break dantzatzen saiatzea",
+      "building": "D",
+      "character": "Laurent",
+      "avatar": "cards/35.jpg"
+    },
+    {
+      "number": 36,
+      "school": "C.P. Bidebieta",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "urpean igeri egin",
+      "building": "A",
+      "character": "Alain",
+      "avatar": "cards/36.jpg"
+    },
+    {
+      "number": 37,
+      "school": "Andramendi Ikastola",
+      "adult": "EZ",
+      "shoe": ">43",
+      "eyes": "MARROIAK",
+      "hobby": "Esku pilota",
+      "building": "B",
+      "character": "Francoise",
+      "avatar": "cards/37.jpg"
+    },
+    {
+      "number": 38,
+      "school": "Lardizabal Herri Eskolan",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "yoga",
+      "building": "E",
+      "character": "Marion",
+      "avatar": "cards/38.jpg"
+    },
+    {
+      "number": 39,
+      "school": "Xabier Munibe Ikastola",
+      "adult": "EZ",
+      "shoe": "41-43",
+      "eyes": "MARROIAK",
+      "hobby": "Euskal dantzak",
+      "building": "A",
+      "character": "Stephanie",
+      "avatar": "cards/39.jpg"
+    },
+    {
+      "number": 40,
+      "school": "ZURRIOLA IKASTOLA",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "ESKIA",
+      "building": "A",
+      "character": "Marie",
+      "avatar": "cards/40.jpg"
+    },
+    {
+      "number": 41,
+      "school": "Axular Lizeoa",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "Igeri egitea",
+      "building": "A",
+      "character": "Samuel",
+      "avatar": "cards/41.jpg"
+    },
+    {
+      "number": 42,
+      "school": "Anoetako Herri Ikastola",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "BERDEAK",
+      "hobby": "Korrika",
+      "building": "A",
+      "character": "Pepe",
+      "avatar": "cards/42.jpg"
+    },
+    {
+      "number": 43,
+      "school": "Alkartasuna Lizeoa",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "BERDEAK",
+      "hobby": "Rugbya",
+      "building": "A",
+      "character": "Pablo",
+      "avatar": "cards/43.jpg"
+    },
+    {
+      "number": 44,
+      "school": "Jakintza Ikastola",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "MARROIAK",
+      "hobby": "Hegazkin pilotua",
+      "building": "A",
+      "character": "Alex",
+      "avatar": "cards/44.jpg"
+    },
+    {
+      "number": 45,
+      "school": "ESKOLA PUBLIKOAN",
+      "adult": "BAI",
+      "shoe": ">43",
+      "eyes": "MARROIAK",
+      "hobby": "SUKALDATZEA",
+      "building": "D",
+      "character": "Alfred",
+      "avatar": "cards/45.jpg"
+    },
+    {
+      "number": 46,
+      "school": "Santo Tomas Lizeoa",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "Balletfit",
+      "building": "A",
+      "character": "Anita",
+      "avatar": "cards/46.jpg"
+    },
+    {
+      "number": 47,
+      "school": "Ibai Ikastola",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "Eskulanak orokorrean",
+      "building": "A",
+      "character": "Bernard",
+      "avatar": "cards/47.jpg"
+    },
+    {
+      "number": 48,
+      "school": "Santo Tomas Lizeoan",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "BERDEAK",
+      "hobby": "Dantza latinoak",
+      "building": "A",
+      "character": "Anne",
+      "avatar": "cards/48.jpg"
+    },
+    {
+      "number": 49,
+      "school": "RESURECCION MARIA DE AZKUE IKASTOLA",
+      "adult": "BAI",
+      "shoe": ">43",
+      "eyes": "MARROIAK",
+      "hobby": "MENDIA ETA ITSASOA",
+      "building": "E",
+      "character": "Bill",
+      "avatar": "cards/49.jpg"
+    },
+    {
+      "number": 50,
+      "school": "San Bartolome ikastola.",
+      "adult": "BAI",
+      "shoe": ">43",
+      "eyes": "MARROIAK",
+      "hobby": "BTT",
+      "building": "B",
+      "character": "Charles",
+      "avatar": "cards/50.jpg"
+    },
+    {
+      "number": 51,
+      "school": "Zurriola",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "Mendia",
+      "building": "A",
+      "character": "Claire",
+      "avatar": "cards/51.jpg"
+    },
+    {
+      "number": 52,
+      "school": "KARMELO ETXEGARAI IKASTOLA",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "Bizikleta",
+      "building": "D",
+      "character": "David",
+      "avatar": "cards/52.jpg"
+    },
+    {
+      "number": 53,
+      "school": "Landaberri ikaastolan",
+      "adult": "BAI",
+      "shoe": ">43",
+      "eyes": "MARROIAK",
+      "hobby": "mendiko bizikleta eta surfa",
+      "building": "D",
+      "character": "Eric",
+      "avatar": "cards/53.jpg"
+    },
+    {
+      "number": 54,
+      "school": "ESKOLA PUBLIKOAN",
+      "adult": "BAI",
+      "shoe": ">43",
+      "eyes": "MARROIAK",
+      "hobby": "SUKALDATZEA",
+      "building": "D",
+      "character": "Frans",
+      "avatar": "cards/54.jpg"
+    },
+    {
+      "number": 55,
+      "school": "IBAI",
+      "adult": "EZ",
+      "shoe": ">43",
+      "eyes": "MARROIAK",
+      "hobby": "Bertsolaritza",
+      "building": "A",
+      "character": "George",
+      "avatar": "cards/55.jpg"
+    },
+    {
+      "number": 56,
+      "school": "Landaberri ikastola",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "MARROIAK",
+      "hobby": "Literatura",
+      "building": "C",
+      "character": "Herman",
+      "avatar": "cards/56.jpg"
+    },
+    {
+      "number": 57,
+      "school": "ARANTZAZUKO AMA IKASTOLA",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "Pelikula erromantikoak",
+      "building": "E",
+      "character": "Joe",
+      "avatar": "cards/57.jpg"
+    },
+    {
+      "number": 58,
+      "school": "FRUIZKO HERRI ESKOLA (BIZKAIA)",
+      "adult": "BAI",
+      "shoe": ">43",
+      "eyes": "MARROIAK",
+      "hobby": "PILOTAN ARITZEN NINTZEN",
+      "building": "C",
+      "character": "Maria",
+      "avatar": "cards/58.jpg"
+    },
+    {
+      "number": 59,
+      "school": "Begoñazpi ikastola",
+      "adult": "EZ",
+      "shoe": "41-43",
+      "eyes": "MARROIAK",
+      "hobby": "Taekwondo",
+      "building": "A",
+      "character": "Max",
+      "avatar": "cards/59.jpg"
+    },
+    {
+      "number": 60,
+      "school": "Jaso ikastola",
+      "adult": "BAI",
+      "shoe": ">43",
+      "eyes": "BERDEAK",
+      "hobby": "Ipar eskia",
+      "building": "C",
+      "character": "Peter",
+      "avatar": "cards/60.jpg"
+    },
+    {
+      "number": 61,
+      "school": "Betharram",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "MARROIAK",
+      "hobby": "Pelotita ta figuritak egitea ogiarekin",
+      "building": "A",
+      "character": "Paul",
+      "avatar": "cards/61.jpg"
+    },
+    {
+      "number": 62,
+      "school": "Orioko Herri Ikastola",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "BERDEAK",
+      "hobby": "Mendia",
+      "building": "A",
+      "character": "Philip",
+      "avatar": "cards/62.jpg"
+    },
+    {
+      "number": 63,
+      "school": "ikasberri ikastola",
+      "adult": "EZ",
+      "shoe": "41-43",
+      "eyes": "BERDEAK",
+      "hobby": "argazkilaritza",
+      "building": "A",
+      "character": "Richard",
+      "avatar": "cards/63.jpg"
+    },
+    {
+      "number": 64,
+      "school": "Landaberri",
+      "adult": "EZ",
+      "shoe": ">43",
+      "eyes": "MARROIAK",
+      "hobby": "Trikitixa jotzea",
+      "building": "E",
+      "character": "Robert",
+      "avatar": "cards/64.jpg"
+    },
+    {
+      "number": 65,
+      "school": "Amara Berri ikastetxea",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "saski baloia",
+      "building": "B",
+      "character": "Sam",
+      "avatar": "cards/65.jpg"
+    },
+    {
+      "number": 66,
+      "school": "Zumaiako Herri Eskolan",
+      "adult": "EZ",
+      "shoe": ">43",
+      "eyes": "BERDEAK",
+      "hobby": "Bizikletan ibiltzea",
+      "building": "A",
+      "character": "Susan",
+      "avatar": "cards/66.jpg"
+    },
+    {
+      "number": 67,
+      "school": "Santo Tomas Lizeoa",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "MARROIAK",
+      "hobby": "Mendian ibiltzea",
+      "building": "E",
+      "character": "Tom",
+      "avatar": "cards/67.jpg"
+    },
+    {
+      "number": 68,
+      "school": "Jakintza Ikastola",
+      "adult": "EZ",
+      "shoe": "41-43",
+      "eyes": "BERDEAK",
+      "hobby": "Ilea nere buruari moztea",
+      "building": "G",
+      "character": "Ana",
+      "avatar": "cards/68.jpg"
+    },
+    {
+      "number": 69,
+      "school": "1-5 Fleming 6-8 Samaniego",
+      "adult": "EZ",
+      "shoe": "41-43",
+      "eyes": "MARROIAK",
+      "hobby": "Kapoiak egiten ditut",
+      "building": "E",
+      "character": "Alejandro",
+      "avatar": "cards/69.jpg"
+    },
+    {
+      "number": 70,
+      "school": "DON BOSCO",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "MARROIAK",
+      "hobby": "FUTBOLA",
+      "building": "E",
+      "character": "Bernardo",
+      "avatar": "cards/70.jpg"
+    },
+    {
+      "number": 71,
+      "school": "Zumaburu",
+      "adult": "BAI",
+      "shoe": ">43",
+      "eyes": "MARROIAK",
+      "hobby": "Xake partida bat harmailatik jokatzen ariko banintz bezala bizitzeko abilezia dut",
+      "building": "A",
+      "character": "Manuel",
+      "avatar": "cards/71.jpg"
+    },
+    {
+      "number": 72,
+      "school": "Pasaia Lizeoan",
+      "adult": "BAI",
+      "shoe": "41-43",
+      "eyes": "BERDEAK",
+      "hobby": "Hegaztien behaketa",
+      "building": "C",
+      "character": "Paco",
+      "avatar": "cards/72.jpg"
+    },
+    {
+      "number": 73,
+      "school": "Ikastolan",
+      "adult": "BAI",
+      "shoe": "<40",
+      "eyes": "MARROIAK",
+      "hobby": "Itsas olatuen soinua entzutera joatea hondartzara",
+      "building": "D",
+      "character": "Anita",
+      "avatar": "cards/73.jpg"
+    }
+  ]
+}

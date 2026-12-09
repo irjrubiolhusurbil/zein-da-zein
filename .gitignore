@@ -1,0 +1,18 @@
+# Datos internos
+data/participants/
+data/cards/
+
+# Temporales
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Entorno
+.env
+.env.*
+!.env.example
+
+# Salidas locales
+preview/
+*.log

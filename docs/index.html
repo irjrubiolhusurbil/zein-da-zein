@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zein da Zein? Zubietan · ¿Quién es quién?</title>
+  <meta name="description" content="73 fichas, 73 vecinos y vecinas de Zubieta. Seis pistas para cada caricatura. ¿Serás capaz de descubrir quién es quién?">
+  <meta property="og:title" content="Zein da Zein? Zubietan">
+  <meta property="og:description" content="73 fichas. 73 vecinos. ¿Quién es quién? Juega hasta el 17 de diciembre.">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta name="theme-color" content="#0f4c4c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" data-nav="home" aria-label="Zein da Zein? Zubietan, ir al inicio">
+      <span class="brand-mark" aria-hidden="true">?</span>
+      <span class="brand-text">
+        <strong>Zein da Zein?</strong>
+        <small>Zubietan · 2026</small>
+      </span>
+    </a>
+
+    <div class="topbar-actions">
+      <div class="mini-progress" id="miniProgress" hidden aria-hidden="true">
+        <span class="mini-progress-bar"><span id="miniProgressFill"></span></span>
+        <span id="miniProgressText">0/73</span>
+      </div>
+      <button class="btn btn-ghost btn-small" id="btnCards" type="button" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg>
+        <span>Fichas</span>
+      </button>
+      <button class="btn btn-ghost btn-small" id="btnReview" type="button" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>
+        <span>Mis respuestas</span>
+      </button>
+      <button class="btn btn-ghost btn-small" id="btnHelp" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg>
+        <span class="hide-sm">Cómo se juega</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== INICIO ============================== -->
+    <section class="screen" id="screen-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> CIFP Usurbil LHII · Zubieta</p>
+          <h1>
+            <span class="hero-kicker">Zein da zein?</span>
+            ¿Quién es<br><em>quién?</em>
+          </h1>
+          <p class="hero-lead">
+            73 caricaturas. 73 vecinos y vecinas. Seis pistas para cada ficha.
+            ¿Te atreves a ponerles nombre?
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-large" id="btnStart" type="button">
+              <span id="btnStartLabel">Empezar a jugar</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+            <button class="btn btn-soft btn-large" id="btnHow" type="button">Ver cómo funciona</button>
+          </div>
+          <p class="hero-note">
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+            <span id="deadlineNote">Plazo abierto hasta el 17 de diciembre</span>
+          </p>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="polaroid p1"><img src="assets/cards/05.jpg" alt="" loading="eager"><span>05</span></div>
+          <div class="polaroid p2"><img src="assets/cards/13.jpg" alt="" loading="eager"><span>13</span></div>
+          <div class="polaroid p3"><img src="assets/cards/22.jpg" alt="" loading="eager"><span>22</span></div>
+          <div class="polaroid p4"><img src="assets/cards/46.jpg" alt="" loading="eager"><span>46</span></div>
+          <div class="polaroid p5"><img src="assets/cards/63.jpg" alt="" loading="eager"><span>63</span></div>
+          <div class="hero-stamp">73<br><small>fichas</small></div>
+        </div>
+      </div>
+
+      <div class="stats-strip" role="list">
+        <div class="stat" role="listitem"><strong>73</strong><span>fichas</span></div>
+        <div class="stat" role="listitem"><strong>6</strong><span>pistas por ficha</span></div>
+        <div class="stat" role="listitem"><strong>1</strong><span>persona por descubrir</span></div>
+        <div class="stat stat-date" role="listitem"><strong>18·12</strong><span>entrega de premios</span></div>
+      </div>
+
+      <section class="section how-section" id="como-funciona">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span> Así funciona</p>
+          <h2>Tres pasos. Setenta y tres caras.</h2>
+          <p>No hace falta que lo hagas de una sentada: tus respuestas se guardan en este dispositivo y puedes continuar cuando quieras.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-num">01</span>
+            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></div>
+            <h3>Mira la caricatura</h3>
+            <p>Cada ficha tiene un dibujo, un nombre de personaje y un número. Las caricaturas son genéricas: la clave está en las pistas.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">02</span>
+            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg></div>
+            <h3>Cruza las seis pistas</h3>
+            <p>Escuela y pueblo, edad, talla de pie, color de ojos, afición y edificio. Cuantas más pistas encajen, más cerca estarás.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">03</span>
+            <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></div>
+            <h3>Elige y envía</h3>
+            <p>Busca el nombre del participante, selecciónalo y sigue. Al final revisa tus respuestas y envíalas. Podrás corregirlas hasta el plazo.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section event-section">
+        <div class="event-card">
+          <div class="event-main">
+            <p class="eyebrow light"><span class="dot"></span> El concurso</p>
+            <h2>Del 9 al 17 de diciembre</h2>
+            <p>Participa desde el móvil o el ordenador. El 18 de diciembre se entregarán los premios en Zubieta. Cuantas más fichas aciertes, mejor.</p>
+            <button class="btn btn-cream btn-large" id="btnStart2" type="button">
+              Jugar ahora
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+          </div>
+          <div class="event-aside">
+            <div class="date-block">
+              <span class="date-label">Cierre</span>
+              <strong>17</strong>
+              <span>diciembre · 23:59</span>
+            </div>
+            <div class="date-block">
+              <span class="date-label">Premios</span>
+              <strong>18</strong>
+              <span>diciembre · Zubieta</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section privacy-section">
+        <div class="privacy-card">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+          <div>
+            <h3>Con respeto</h3>
+            <p>En la web solo se publican las caricaturas del juego. No se muestran fotos reales de las personas participantes. Los nombres se usan únicamente para que puedas elegir tu respuesta.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================== JUEGO ============================== -->
+    <section class="screen game-screen" id="screen-game" hidden>
+      <div class="game-progress">
+        <div class="game-progress-top">
+          <div>
+            <p class="eyebrow"><span class="dot"></span> Ficha <span id="gameCardNumber">1</span> de 73</p>
+            <h2 id="gameCharacter">Roger</h2>
+          </div>
+          <div class="progress-copy">
+            <strong id="progressCount">0/73</strong>
+            <span>respondidas</span>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-labelledby="progressCount" aria-valuemin="0" aria-valuemax="73" aria-valuenow="0" id="progressBar">
+          <span id="progressFill"></span>
+        </div>
+        <div class="save-row">
+          <span class="save-status" id="saveStatus"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Guardado en este dispositivo</span>
+          <button class="link-btn" id="btnJumpUnanswered" type="button">Ir a una ficha sin responder</button>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <article class="card-stage">
+          <div class="card-frame">
+            <span class="card-number" id="cardNumberBadge">01</span>
+            <img id="cardImage" src="assets/cards/01.jpg" alt="Caricatura de la ficha 1" width="360" height="470">
+            <span class="card-tape" aria-hidden="true"></span>
+          </div>
+          <p class="card-caption">Ficha <strong id="cardCaptionNumber">01</strong> · <span id="cardCaptionCharacter">Roger</span></p>
+        </article>
+
+        <div class="game-info">
+          <div class="clue-card">
+            <div class="clue-head">
+              <h3>Las seis pistas</h3>
+              <span class="clue-hint">6 datos para cruzar</span>
+            </div>
+            <ul class="clue-list" id="clueList"></ul>
+          </div>
+
+          <div class="answer-card">
+            <label class="answer-label" for="participantSearch">¿Quién es esta persona?</label>
+            <div class="combo" id="combo">
+              <svg class="icon combo-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input
+                id="participantSearch"
+                type="text"
+                placeholder="Busca por nombre o número…"
+                autocomplete="off"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="participantList"
+              >
+              <button class="combo-clear" id="btnClearAnswer" type="button" aria-label="Borrar respuesta" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+              </button>
+              <div class="combo-list" id="participantList" role="listbox" hidden></div>
+            </div>
+            <p class="answer-help" id="answerHelp">Escribe para filtrar entre los 73 participantes.</p>
+          </div>
+
+          <div class="game-nav">
+            <button class="btn btn-soft" id="btnPrev" type="button">
+              <svg class="icon flip" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              Anterior
+            </button>
+            <button class="btn btn-primary" id="btnNext" type="button">
+              Siguiente
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== REVISIÓN ============================== -->
+    <section class="screen" id="screen-review" hidden>
+      <div class="review-head">
+        <p class="eyebrow"><span class="dot"></span> Antes de enviar</p>
+        <h1>Tus respuestas</h1>
+        <p>Revisa las fichas, corrige lo que quieras y envía. Puedes volver a entrar y modificar tus respuestas hasta el 17 de diciembre.</p>
+      </div>
+
+      <div class="review-summary">
+        <div class="summary-card">
+          <div class="summary-person">
+            <span class="avatar-letter" id="reviewInitial">J</span>
+            <div>
+              <strong id="reviewName">Tu nombre</strong>
+              <span id="reviewEmail">tu@email.com</span>
+            </div>
+            <button class="link-btn" id="btnEditPlayer" type="button">Editar</button>
+          </div>
+          <div class="summary-stats">
+            <div><strong id="reviewAnswered">0</strong><span>respondidas</span></div>
+            <div><strong id="reviewMissing">73</strong><span>sin responder</span></div>
+          </div>
+          <div class="summary-note" id="reviewNote">Aún no has enviado tus respuestas.</div>
+        </div>
+        <div class="summary-actions">
+          <button class="btn btn-primary btn-large" id="btnSubmit" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+            Enviar respuestas
+          </button>
+          <button class="btn btn-soft" id="btnContinue" type="button">Seguir respondiendo</button>
+          <div class="backup-row">
+            <button class="link-btn" id="btnDownload" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Descargar copia</button>
+            <label class="link-btn file-label"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg> Cargar copia<input type="file" id="fileRestore" accept="application/json" hidden></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-toolbar">
+        <h2>Fichas <span id="reviewCountLabel">(73)</span></h2>
+        <div class="filter-pills" role="group" aria-label="Filtrar fichas">
+          <button class="pill active" data-filter="all" type="button">Todas</button>
+          <button class="pill" data-filter="missing" type="button">Sin responder</button>
+          <button class="pill" data-filter="done" type="button">Respondidas</button>
+        </div>
+      </div>
+      <div class="review-grid" id="reviewGrid"></div>
+      <div class="review-empty" id="reviewEmpty" hidden>No hay fichas en este filtro.</div>
+    </section>
+
+    <!-- ============================== ENVIADO ============================== -->
+    <section class="screen" id="screen-done" hidden>
+      <div class="done-wrap">
+        <div class="done-mark" aria-hidden="true">
+          <svg class="icon"><use href="#i-check"></use></svg>
+        </div>
+        <p class="eyebrow"><span class="dot"></span> Enviado</p>
+        <h1>¡Gracias por jugar!</h1>
+        <p class="done-lead" id="doneLead">Tus respuestas han llegado a la organización. Ahora toca esperar al 18 de diciembre.</p>
+        <div class="done-stats">
+          <div><strong id="doneAnswered">0</strong><span>respuestas enviadas</span></div>
+          <div><strong id="doneDate">9 dic</strong><span>fecha de envío</span></div>
+        </div>
+        <div class="done-actions">
+          <button class="btn btn-primary" id="btnDoneReview" type="button">Ver mis respuestas</button>
+          <button class="btn btn-soft" id="btnDoneHome" type="button">Volver al inicio</button>
+        </div>
+        <p class="done-note">Si quieres cambiar algo, entra en «Mis respuestas» y vuelve a enviar antes del 17 de diciembre a las 23:59.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand-mark small" aria-hidden="true">?</span>
+      <div>
+        <strong>Zein da Zein? Zubietan</strong>
+        <span>CIFP Usurbil LHII · Zubieta</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <button class="link-btn" id="btnFooterHelp" type="button">Cómo se juega</button>
+      <button class="link-btn" id="btnFooterPrivacy" type="button">Privacidad</button>
+      <span>Hecho con cariño para Zubieta.</span>
+    </div>
+  </footer>
+
+  <!-- ============================== DIÁLOGOS ============================== -->
+  <dialog class="modal" id="playerDialog">
+    <form method="dialog" class="modal-inner" id="playerForm" novalidate>
+      <button class="modal-close" type="button" id="btnClosePlayer" aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+      <p class="eyebrow"><span class="dot"></span> Un último detalle</p>
+      <h2 id="playerDialogTitle">¿Cómo te llamas?</h2>
+      <p class="modal-lead">Necesitamos tu nombre y tu email para identificar tus respuestas y avisarte si ganas. Solo los usaremos para este concurso.</p>
+      <div class="field">
+        <label for="playerName">Nombre y apellidos</label>
+        <input id="playerName" name="name" type="text" autocomplete="name" placeholder="Ej. Jon Rubio Astigarraga" required maxlength="90">
+        <span class="field-error" id="nameError" hidden>Escribe tu nombre.</span>
+      </div>
+      <div class="field">
+        <label for="playerEmail">Email</label>
+        <input id="playerEmail" name="email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required maxlength="120">
+        <span class="field-error" id="emailError" hidden>Escribe un email válido.</span>
+      </div>
+      <label class="check">
+        <input type="checkbox" id="playerConsent" required>
+        <span>He leído y acepto que mis datos se usen para gestionar el concurso.</span>
+      </label>
+      <span class="field-error" id="consentError" hidden>Marca la casilla para continuar.</span>
+      <button class="btn btn-primary btn-large btn-full" type="submit" id="btnPlayerSave">
+        Guardar y empezar
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+      </button>
+      <p class="modal-foot">Puedes cambiar estos datos más tarde en «Mis respuestas».</p>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-help" id="helpDialog">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" id="btnCloseHelp" aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+      <p class="eyebrow"><span class="dot"></span> Cómo se juega</p>
+      <h2>Seis pistas, una persona</h2>
+      <div class="help-steps">
+        <div><span>1</span><p>Mira la caricatura y el número de la ficha. El nombre del personaje (Roger, Sophie, Anita…) es inventado: no busques a alguien que se llame así.</p></div>
+        <div><span>2</span><p>Lee las seis pistas: escuela y pueblo, mayoría de edad en el 25º aniversario, talla de pie, color de ojos, afición y edificio del centro.</p></div>
+        <div><span>3</span><p>Elige de la lista a la persona que creas que es. Si no lo tienes claro, deja la ficha para el final: puedes ir a cualquier ficha desde el botón «Fichas».</p></div>
+        <div><span>4</span><p>Todo se guarda en tu dispositivo. Cuando termines, envía tus respuestas. Podrás corregirlas hasta el 17 de diciembre.</p></div>
+      </div>
+      <div class="help-tip">
+        <svg class="icon" aria-hidden="true"><use href="#i-bulb"></use></svg>
+        <p><strong>Truco:</strong> las tallas «<40» llevan la indicación «neska» (chica). Es una pista más, no una regla absoluta.</p>
+      </div>
+      <button class="btn btn-primary btn-full" type="button" id="btnHelpOk">Entendido</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="privacyDialog">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" id="btnClosePrivacy" aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+      <p class="eyebrow"><span class="dot"></span> Privacidad</p>
+      <h2>Qué hacemos con tus datos</h2>
+      <p class="modal-lead">Este juego lo organiza CIFP Usurbil LHII para la fiesta de Zubieta.</p>
+      <ul class="privacy-list">
+        <li><strong>Caricaturas, no fotos.</strong> La web solo muestra los dibujos del juego. Las fotos reales de los participantes no se publican.</li>
+        <li><strong>Nombre y email.</strong> Se usan para identificar tu participación y contactarte si ganas. No se publican ni se comparten con terceros.</li>
+        <li><strong>Respuestas.</strong> Se guardan en tu navegador mientras juegas y se envían a la organización cuando pulsas «Enviar respuestas».</li>
+        <li><strong>Supabase.</strong> Los envíos se almacenan en una base de datos de Supabase con acceso restringido a la organización.</li>
+        <li><strong>Tus derechos.</strong> Puedes pedir la eliminación de tus datos escribiendo a la organización del centro.</li>
+      </ul>
+      <button class="btn btn-primary btn-full" type="button" id="btnPrivacyOk">Entendido</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal-confirm" id="submitDialog">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" id="btnCloseSubmit" aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+      <p class="eyebrow"><span class="dot"></span> Confirmar envío</p>
+      <h2>¿Enviamos tus respuestas?</h2>
+      <p class="modal-lead" id="submitLead">Has respondido 0 de 73 fichas.</p>
+      <div class="confirm-box" id="submitMissingBox" hidden>
+        <strong>Te quedan fichas sin responder</strong>
+        <p id="submitMissingText"></p>
+      </div>
+      <p class="modal-foot">Después podrás volver a entrar y corregir tus respuestas hasta el 17 de diciembre.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-soft" type="button" id="btnCancelSubmit">Seguir jugando</button>
+        <button class="btn btn-primary" type="button" id="btnConfirmSubmit">Sí, enviar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="drawer" id="cardsDrawer" hidden>
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> Las 73 fichas</p>
+          <h2 id="drawerTitle">Mapa del juego</h2>
+        </div>
+        <button class="modal-close" type="button" data-close-drawer aria-label="Cerrar">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <div class="drawer-legend">
+        <span><i class="legend-dot done"></i> Respondida</span>
+        <span><i class="legend-dot current"></i> Actual</span>
+        <span><i class="legend-dot"></i> Pendiente</span>
+      </div>
+      <div class="drawer-grid" id="cardsGrid"></div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Iconos -->
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.4" fill="currentColor"/><circle cx="4.5" cy="12" r="1.4" fill="currentColor"/><circle cx="4.5" cy="18" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.2a2.7 2.7 0 1 1 3.4 2.6c-.7.2-1 .8-1 1.6v.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M3 10.5L12 4l9 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v9h14v-9M9 19v-5h6v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 20h16M5 20v-6.5h14V20M5 13.5c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.5V4M9.5 7.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-shoe" viewBox="0 0 24 24"><path d="M3 16.5c3.5 0 5-1.5 6.5-5.5 1 2 2.5 3 4.5 3.5 2.3.6 4.5.5 7 2v3H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 11l2.5 1.5M12 10l2 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 20V5.5L12 3v17M12 20h8V9l-8-2.5M7 8h2M7 11h2M7 14h2M15 11h2M15 14h2M15 17h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.5 11.5L20.5 4l-5 16-4.5-6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 13.5L20.5 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20.5v-11M7.5 13.5L12 9l4.5 4.5M4 4h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.5v6c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5v-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.3 2.3 4.7-4.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11.2V16h6v-1.8A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3c2 0 3.5 1.2 5 3.2M4 17h3c2 0 3.5-1.2 5-3.2M14 7h6M17 4l3 3-3 3M14 17h6M17 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
