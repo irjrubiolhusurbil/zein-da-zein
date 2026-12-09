@@ -77,3 +77,78 @@ grant execute on function public.submit_game(uuid, text, text, jsonb) to anon;
 --
 -- Si quieres consultar desde una hoja de cálculo, añade una política de SELECT
 -- solo para un usuario autenticado de administración, nunca para anon.
+
+
+-- ---------------------------------------------------------------------------
+-- Progreso por correo (para continuar en otro dispositivo)
+-- ---------------------------------------------------------------------------
+create table if not exists public.progress (
+  email text primary key,
+  client_id uuid not null,
+  player_name text not null default '',
+  answers jsonb not null default '{}'::jsonb,
+  people_clues jsonb not null default '{}'::jsonb,
+  current_card int not null default 1,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.progress enable row level security;
+revoke all on table public.progress from anon, authenticated;
+
+create or replace function public.save_progress(
+  p_email text,
+  p_name text,
+  p_answers jsonb,
+  p_people_clues jsonb,
+  p_current int,
+  p_client_id uuid
+)
+returns void
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if p_email is null or p_email !~* '^[^@\s]+@[^@\s]+\.[^@\s]{2,}$' then
+    raise exception 'El email no es válido.';
+  end if;
+  if jsonb_typeof(p_answers) <> 'object' or jsonb_typeof(p_people_clues) <> 'object' then
+    raise exception 'Los datos de progreso no son válidos.';
+  end if;
+  if p_client_id is null then
+    raise exception 'Falta el identificador de la partida.';
+  end if;
+
+  insert into public.progress (email, client_id, player_name, answers, people_clues, current_card)
+  values (lower(trim(p_email)), p_client_id, trim(coalesce(p_name, '')), p_answers, p_people_clues, greatest(1, coalesce(p_current, 1)))
+  on conflict (email) do update
+    set player_name = excluded.player_name,
+        answers = excluded.answers,
+        people_clues = excluded.people_clues,
+        current_card = excluded.current_card,
+        updated_at = now();
+end;
+$$;
+
+create or replace function public.load_progress(p_email text)
+returns jsonb
+language sql
+security definer
+set search_path = public, pg_temp
+as $$
+  select jsonb_build_object(
+    'name', player_name,
+    'answers', answers,
+    'peopleClues', people_clues,
+    'current', current_card,
+    'clientId', client_id,
+    'updatedAt', updated_at
+  )
+  from public.progress
+  where email = lower(trim(p_email));
+$$;
+
+revoke all on function public.save_progress(text, text, jsonb, jsonb, int, uuid) from public;
+revoke all on function public.load_progress(text) from public;
+grant execute on function public.save_progress(text, text, jsonb, jsonb, int, uuid) to anon;
+grant execute on function public.load_progress(text) to anon;

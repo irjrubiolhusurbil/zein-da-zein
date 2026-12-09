@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es">
+<html lang="eu">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zein da Zein? Zubietan · ¿Quién es quién?</title>
-  <meta name="description" content="73 fichas, 73 vecinos y vecinas de Zubieta. Seis pistas para cada caricatura. ¿Serás capaz de descubrir quién es quién?">
+  <title>Zein da Zein? Zubietan · Nor da nor?</title>
+  <meta name="description" content="Zubietako 73 fitxa, 73 bizilagun. Sei pista karikatura bakoitzeko. Gai izango zara nor nor den asmatzeko?">
   <meta property="og:title" content="Zein da Zein? Zubietan">
-  <meta property="og:description" content="73 fichas. 73 vecinos. ¿Quién es quién? Juega hasta el 17 de diciembre.">
+  <meta property="og:description" content="73 fitxa. 73 bizilagun. Nor da nor? Jolastu abenduaren 17ra arte.">
   <meta property="og:image" content="assets/og.jpg">
   <meta name="theme-color" content="#0f4c4c">
   <meta name="robots" content="noindex, nofollow">
@@ -17,12 +17,12 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <a class="skip-link" href="#main">Joan edukira</a>
 
   <div class="page-grain" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a class="brand" href="#inicio" data-nav="home" aria-label="Zein da Zein? Zubietan, ir al inicio">
+    <a class="brand" href="#inicio" data-nav="home" aria-label="Zein da Zein? Zubietan, joan hasierara">
       <span class="brand-mark" aria-hidden="true">?</span>
       <span class="brand-text">
         <strong>Zein da Zein?</strong>
@@ -37,23 +37,23 @@
       </div>
       <button class="btn btn-ghost btn-small" id="btnBoard" type="button">
         <svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg>
-        <span>Tablero</span>
+        <span>Taula</span>
       </button>
       <button class="btn btn-ghost btn-small" id="btnPeople" type="button">
         <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>
-        <span>Caras</span>
+        <span>Aurpegiak</span>
       </button>
       <button class="btn btn-ghost btn-small" id="btnCards" type="button" hidden>
         <svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg>
-        <span>Fichas</span>
+        <span>Fitxak</span>
       </button>
       <button class="btn btn-ghost btn-small" id="btnReview" type="button" hidden>
         <svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>
-        <span>Mis respuestas</span>
+        <span>Nire erantzunak</span>
       </button>
       <button class="btn btn-ghost btn-small" id="btnHelp" type="button">
         <svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg>
-        <span class="hide-sm">Cómo se juega</span>
+        <span class="hide-sm">Nola jolasten den</span>
       </button>
     </div>
   </header>
@@ -66,26 +66,23 @@
           <p class="eyebrow"><span class="dot"></span> CIFP Usurbil LHII · Zubieta</p>
           <h1>
             <span class="hero-kicker">Zein da zein?</span>
-            ¿Quién es<br><em>quién?</em>
+            Nor da<br><em>nor?</em>
           </h1>
-          <p class="hero-lead">
-            73 caricaturas. 73 vecinos y vecinas. Seis pistas para cada ficha.
-            ¿Te atreves a ponerles nombre?
-          </p>
+          <p class="hero-lead">73 karikatura. 73 bizilagun. Sei pista fitxa bakoitzeko. Ausartzen zara izenak jartzen?</p>
           <div class="hero-actions">
             <button class="btn btn-primary btn-large" id="btnStart" type="button">
-              <span id="btnStartLabel">Empezar a jugar</span>
+              <span id="btnStartLabel">Hasi jolasten</span>
               <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
             </button>
-            <button class="btn btn-soft btn-large" id="btnHow" type="button">Ver cómo funciona</button>
+            <button class="btn btn-soft btn-large" id="btnHow" type="button">Ikusi nola funtzionatzen duen</button>
           </div>
           <div class="hero-explore">
-            <button class="link-btn" id="btnHomeBoard" type="button"><svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg> Tablero de pistas</button>
-            <button class="link-btn" id="btnHomePeople" type="button"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> Las 73 caras</button>
+            <button class="link-btn" id="btnHomeBoard" type="button"><svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg> Pisten taula</button>
+            <button class="link-btn" id="btnHomePeople" type="button"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> 73 aurpegiak</button>
           </div>
           <p class="hero-note">
             <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
-            <span id="deadlineNote">Plazo abierto hasta el 17 de diciembre</span>
+            <span id="deadlineNote">Epea abenduak 17 arte</span>
           </p>
         </div>
 
@@ -95,63 +92,63 @@
           <div class="polaroid p3"><img src="assets/cards/22.jpg" alt="" loading="eager"><span>22</span></div>
           <div class="polaroid p4"><img src="assets/cards/46.jpg" alt="" loading="eager"><span>46</span></div>
           <div class="polaroid p5"><img src="assets/cards/63.jpg" alt="" loading="eager"><span>63</span></div>
-          <div class="hero-stamp">73<br><small>fichas</small></div>
+          <div class="hero-stamp">73<br><small>fitxak</small></div>
         </div>
       </div>
 
       <div class="stats-strip" role="list">
-        <div class="stat" role="listitem"><strong>73</strong><span>fichas</span></div>
-        <div class="stat" role="listitem"><strong>6</strong><span>pistas por ficha</span></div>
-        <div class="stat" role="listitem"><strong>1</strong><span>persona por descubrir</span></div>
-        <div class="stat stat-date" role="listitem"><strong>18·12</strong><span>entrega de premios</span></div>
+        <div class="stat" role="listitem"><strong>73</strong><span>fitxak</span></div>
+        <div class="stat" role="listitem"><strong>6</strong><span>pista fitxako</span></div>
+        <div class="stat" role="listitem"><strong>1</strong><span>pertsona ezagutzeko</span></div>
+        <div class="stat stat-date" role="listitem"><strong>18·12</strong><span>sari banaketa</span></div>
       </div>
 
       <section class="section how-section" id="como-funciona">
         <div class="section-head">
-          <p class="eyebrow"><span class="dot"></span> Así funciona</p>
-          <h2>Tres pasos. Setenta y tres caras.</h2>
-          <p>No hace falta que lo hagas de una sentada: tus respuestas se guardan en este dispositivo y puedes continuar cuando quieras.</p>
+          <p class="eyebrow"><span class="dot"></span> Horrela funtzionatzen du</p>
+          <h2>Hiru pauso. Hirurogeita hamahiru aurpegi.</h2>
+          <p>Ez duzu dena batean egin behar: zure erantzunak gailu honetan gordetzen dira eta nahi duzunean jarraitu dezakezu.</p>
         </div>
         <div class="steps">
           <article class="step">
             <span class="step-num">01</span>
             <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></div>
-            <h3>Mira la caricatura</h3>
-            <p>Cada ficha tiene un dibujo, un nombre de personaje y un número. Las caricaturas son genéricas: la clave está en las pistas.</p>
+            <h3>Begiratu karikatura</h3>
+            <p>Fitxa bakoitzak marrazki bat, pertsonaia-izen bat eta zenbaki bat ditu. Karikaturak generikoak dira: gakoa pistetan dago.</p>
           </article>
           <article class="step">
             <span class="step-num">02</span>
             <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg></div>
-            <h3>Cruza las seis pistas</h3>
-            <p>Escuela y pueblo, edad, talla de pie, color de ojos, afición y edificio. Cuantas más pistas encajen, más cerca estarás.</p>
+            <h3>Gurutzatu sei pistak</h3>
+            <p>Ikastetxea eta herria, adina, oinetako zenbakia, begien kolorea, zaletasuna eta eraikina. Pista gehiago bat etorri, gertuago egongo zara.</p>
           </article>
           <article class="step">
             <span class="step-num">03</span>
             <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></div>
-            <h3>Elige y envía</h3>
-            <p>Busca el nombre del participante, selecciónalo y sigue. Al final revisa tus respuestas y envíalas. Podrás corregirlas hasta el plazo.</p>
+            <h3>Aukeratu eta bidali</h3>
+            <p>Bilatu parte-hartzailearen izena, aukeratu eta jarraitu. Amaieran berrikusi eta bidali zure erantzunak. Epea amaitu arte zuzendu ahal izango dituzu.</p>
           </article>
         </div>
       </section>
 
       <section class="section explore-section">
         <div class="section-head">
-          <p class="eyebrow"><span class="dot"></span> Dos formas de mirar</p>
-          <h2>El tablero y las caras</h2>
-          <p>No hace falta ir ficha a ficha. Puedes cruzar todas las pistas en una tabla y poner cara a los 73 participantes.</p>
+          <p class="eyebrow"><span class="dot"></span> Bi ikuspegi</p>
+          <h2>Taula eta aurpegiak</h2>
+          <p>Ez duzu fitxa batetik bestera joan behar. Pista guztiak taula batean gurutzatu eta 73 parte-hartzaileei aurpegia jarri ahal diezu.</p>
         </div>
         <div class="explore-grid">
           <article class="explore-card">
             <div class="explore-icon"><svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg></div>
-            <h3>Tablero de pistas</h3>
-            <p>Una vista tipo Excel con las 73 fichas y sus seis pistas. Filtra por escuela, pueblo, talla, ojos, afición o edificio, combinando varios filtros. En la vista «Emparejar» ves las fichas y las caras a la vez.</p>
-            <button class="btn btn-soft" id="btnExploreBoard" type="button">Abrir el tablero <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+            <h3>Pisten taula</h3>
+            <p>73 fitxen eta sei pisten Excel motako ikuspegia. Iragazi ikastetxearen, herriaren, oinetakoen, begien, zaletasunaren edo eraikinaren arabera, hainbat iragazki konbinatuz. «Parekatu» ikuspegian fitxak eta aurpegiak aldi berean ikusten dituzu.</p>
+            <button class="btn btn-soft" id="btnExploreBoard" type="button">Ireki taula <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
           </article>
           <article class="explore-card explore-card-photo">
             <div class="explore-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></div>
-            <h3>Las 73 caras</h3>
-            <p>Las fotos reales de las personas participantes, con su nombre y número. Búscalas y asígnalas directamente a la ficha que estés jugando.</p>
-            <button class="btn btn-soft" id="btnExplorePeople" type="button">Ver las caras <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+            <h3>73 aurpegiak</h3>
+            <p>Parte-hartzaileen argazki errealak, izenarekin eta zenbakiarekin. Bilatu eta zuzenean esleitu jolasten ari zaren fitxari.</p>
+            <button class="btn btn-soft" id="btnExplorePeople" type="button">Ikusi aurpegiak <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
           </article>
         </div>
       </section>
@@ -159,24 +156,24 @@
       <section class="section event-section">
         <div class="event-card">
           <div class="event-main">
-            <p class="eyebrow light"><span class="dot"></span> El concurso</p>
-            <h2>Del 9 al 17 de diciembre</h2>
-            <p>Participa desde el móvil o el ordenador. El 18 de diciembre se entregarán los premios en Zubieta. Cuantas más fichas aciertes, mejor.</p>
+            <p class="eyebrow light"><span class="dot"></span> Lehiaketa</p>
+            <h2>Abenduaren 9tik 17ra</h2>
+            <p>Parte hartu mugikorretik edo ordenagailutik. Abenduaren 18an sariak banatuko dira Zubietan. Fitxa gehiago asmatu, hobeto.</p>
             <button class="btn btn-cream btn-large" id="btnStart2" type="button">
-              Jugar ahora
+              Jolastu orain
               <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
             </button>
           </div>
           <div class="event-aside">
             <div class="date-block">
-              <span class="date-label">Cierre</span>
+              <span class="date-label">Itxiera</span>
               <strong>17</strong>
-              <span>diciembre · 23:59</span>
+              <span>abendua · 23:59</span>
             </div>
             <div class="date-block">
-              <span class="date-label">Premios</span>
+              <span class="date-label">Sariak</span>
               <strong>18</strong>
-              <span>diciembre · Zubieta</span>
+              <span>abendua · Zubieta</span>
             </div>
           </div>
         </div>
@@ -186,8 +183,8 @@
         <div class="privacy-card">
           <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
           <div>
-            <h3>Con respeto</h3>
-            <p>La web muestra las caricaturas del juego y las fotos que la organización ha facilitado para este concurso. Los nombres y las caras se usan solo para participar. La página no se indexa en buscadores y no se publican datos de contacto.</p>
+            <h3>Errespetuz</h3>
+            <p>Webguneak jolasaren karikaturak eta antolakuntzak lehiaketa honetarako eman dituen argazkiak erakusten ditu. Izenak eta aurpegiak parte hartzeko soilik erabiltzen dira. Orria ez da bilatzaileetan indexatzen eta ez dira kontaktu-datuak argitaratzen.</p>
           </div>
         </div>
       </section>
@@ -198,20 +195,20 @@
       <div class="game-progress">
         <div class="game-progress-top">
           <div>
-            <p class="eyebrow"><span class="dot"></span> Ficha <span id="gameCardNumber">1</span> de 73</p>
+            <p class="eyebrow"><span class="dot"></span> <span id="gameCardNumber">1</span>. fitxa · 73tik</p>
             <h2 id="gameCharacter">Roger</h2>
           </div>
           <div class="progress-copy">
             <strong id="progressCount">0/73</strong>
-            <span>respondidas</span>
+            <span>erantzunda</span>
           </div>
         </div>
         <div class="progress-track" role="progressbar" aria-labelledby="progressCount" aria-valuemin="0" aria-valuemax="73" aria-valuenow="0" id="progressBar">
           <span id="progressFill"></span>
         </div>
         <div class="save-row">
-          <span class="save-status" id="saveStatus"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Guardado en este dispositivo</span>
-          <button class="link-btn" id="btnJumpUnanswered" type="button">Ir a una ficha sin responder</button>
+          <span class="save-status" id="saveStatus"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> <span id="saveStatusText">Gailu honetan gordeta</span></span>
+          <button class="link-btn" id="btnJumpUnanswered" type="button">Joan erantzun gabeko fitxa batera</button>
         </div>
       </div>
 
@@ -222,23 +219,23 @@
             <img id="cardImage" src="assets/cards/01.jpg" alt="Caricatura de la ficha 1" width="360" height="470">
             <span class="card-tape" aria-hidden="true"></span>
           </div>
-          <p class="card-caption">Ficha <strong id="cardCaptionNumber">01</strong> · <span id="cardCaptionCharacter">Roger</span></p>
+          <p class="card-caption">Fitxa <strong id="cardCaptionNumber">01</strong> · <span id="cardCaptionCharacter">Roger</span></p>
         </article>
 
         <div class="game-info">
           <div class="clue-card">
             <div class="clue-head">
-              <h3>Las seis pistas</h3>
-              <span class="clue-hint">6 datos para cruzar</span>
+              <h3>Sei pistak</h3>
+              <span class="clue-hint">6 datu gurutzatzeko</span>
             </div>
             <ul class="clue-list" id="clueList"></ul>
           </div>
 
           <div class="answer-card">
             <div class="answer-head">
-              <label class="answer-label" for="participantSearch">¿Quién es esta persona?</label>
+              <label class="answer-label" for="participantSearch">Nor da pertsona hau?</label>
               <button class="link-btn" id="btnAnswerPeople" type="button">
-                <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> Ver las 73 caras
+                <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> Ikusi 73 aurpegiak
               </button>
             </div>
             <div class="selected-person" id="selectedPerson" hidden>
@@ -247,7 +244,7 @@
                 <strong id="selectedPersonName"></strong>
                 <span id="selectedPersonNumber"></span>
               </div>
-              <button class="link-btn" id="btnClearAnswer2" type="button">Quitar</button>
+              <button class="link-btn" id="btnClearAnswer2" type="button">Kendu</button>
             </div>
             <div class="person-compare" id="personCompare" hidden></div>
             <div class="combo" id="combo">
@@ -255,28 +252,28 @@
               <input
                 id="participantSearch"
                 type="text"
-                placeholder="Busca por nombre o número…"
+                placeholder="Bilatu izenaren edo zenbakiaren arabera…"
                 autocomplete="off"
                 role="combobox"
                 aria-autocomplete="list"
                 aria-expanded="false"
                 aria-controls="participantList"
               >
-              <button class="combo-clear" id="btnClearAnswer" type="button" aria-label="Borrar respuesta" hidden>
+              <button class="combo-clear" id="btnClearAnswer" type="button" aria-label="Ezabatu erantzuna" hidden>
                 <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
               </button>
               <div class="combo-list" id="participantList" role="listbox" hidden></div>
             </div>
-            <p class="answer-help" id="answerHelp">Escribe para filtrar entre los 73 participantes.</p>
+            <p class="answer-help" id="answerHelp">Idatzi 73 parte-hartzaileen artean iragazteko.</p>
           </div>
 
           <div class="game-nav">
             <button class="btn btn-soft" id="btnPrev" type="button">
               <svg class="icon flip" aria-hidden="true"><use href="#i-arrow"></use></svg>
-              Anterior
+              Aurrekoa
             </button>
             <button class="btn btn-primary" id="btnNext" type="button">
-              Siguiente
+              Hurrengoa
               <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
             </button>
           </div>
@@ -288,35 +285,35 @@
     <section class="screen" id="screen-board" hidden>
       <div class="board-head">
         <div>
-          <p class="eyebrow"><span class="dot"></span> Vista general</p>
-          <h1>Tablero de fichas</h1>
-          <p class="board-lead">Filtra por una o varias pistas. Las fichas que queden son las que encajan con todo lo seleccionado.</p>
+          <p class="eyebrow"><span class="dot"></span> Ikuspegi orokorra</p>
+          <h1>Fitxen taula</h1>
+          <p class="board-lead">Iragazi pista bat edo gehiagoren arabera. Geratzen diren fitxak hautatutako guztiekin bat datozenak dira.</p>
         </div>
         <div class="board-toolbar">
-          <div class="view-toggle" role="group" aria-label="Vista del tablero">
-            <button class="active" id="btnViewGrid" type="button"><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg> Cuadrícula</button>
-            <button id="btnViewTable" type="button"><svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg> Tabla</button>
-            <button id="btnViewMatch" type="button"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> Emparejar</button>
+          <div class="view-toggle" role="group" aria-label="Taularen ikuspegia">
+            <button class="active" id="btnViewGrid" type="button"><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg> Sareta</button>
+            <button id="btnViewTable" type="button"><svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg> Taula</button>
+            <button id="btnViewMatch" type="button"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> Parekatu</button>
           </div>
           <button class="btn btn-soft btn-small" id="btnClearFilters" type="button">
-            <svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg> Limpiar filtros
+            <svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg> Garbitu iragazkiak
           </button>
           <button class="btn btn-soft btn-small" id="btnBoardCompare" type="button">
-            <svg class="icon" aria-hidden="true"><use href="#i-sort"></use></svg> Comparar pistas
+            <svg class="icon" aria-hidden="true"><use href="#i-sort"></use></svg> Alderatu pistak
           </button>
           <button class="btn btn-primary btn-small" id="btnBoardPeople" type="button">
-            <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> Ver caras
+            <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> Ikusi aurpegiak
           </button>
         </div>
       </div>
 
-      <div class="filter-bar" id="filterBar" aria-label="Filtros por pistas"></div>
+      <div class="filter-bar" id="filterBar" aria-label="Pisten araberako iragazkiak"></div>
       <div class="board-active" id="boardActive" hidden></div>
 
       <div class="board-status">
-        <div><strong id="boardCount">73</strong> <span>fichas visibles</span></div>
+        <div><strong id="boardCount">73</strong> <span>fitxa ikusgai</span></div>
         <span class="board-summary" id="boardFilterSummary"></span>
-        <button class="link-btn" id="btnBoardReset" type="button" hidden>Quitar todos los filtros</button>
+        <button class="link-btn" id="btnBoardReset" type="button" hidden>Kendu iragazki guztiak</button>
       </div>
 
       <div class="board-grid" id="boardGrid"></div>
@@ -328,50 +325,41 @@
         </table>
       </div>
 
-      <div class="match-board" id="matchBoard" hidden>
-        <section class="match-panel">
-          <div class="match-panel-head">
-            <h2>Fichas <span id="matchCardsCount">0</span></h2>
-            <span>Elige una ficha</span>
-          </div>
-          <div class="match-cards-grid" id="matchCardsGrid"></div>
-        </section>
+      <div class="match-table-view" id="matchBoard" hidden>
+        <div class="match-ficha-picker">
+          <div class="match-picker-label">Fitxa hautatu <span id="matchCardsCount">0</span></div>
+          <div class="match-ficha-strip" id="matchFichaStrip"></div>
+        </div>
 
-        <section class="match-panel">
-          <div class="match-panel-head">
-            <h2>Caras <span id="matchFacesCount">0</span></h2>
-            <span>Elige una cara</span>
-          </div>
-          <div class="match-tools">
-            <div class="search-pill">
-              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
-              <input id="matchPeopleSearch" type="search" placeholder="Buscar cara por nombre o número…" autocomplete="off">
-            </div>
-            <label class="check-inline">
-              <input type="checkbox" id="matchCompatibleOnly" checked>
-              <span>Ocultar caras incompatibles con el filtro</span>
-            </label>
-          </div>
-          <div class="match-context" id="matchContext">Elige una ficha de la izquierda para empezar.</div>
-          <div class="match-faces-grid" id="matchFacesGrid"></div>
-        </section>
+        <div class="match-selected compare-card-summary" id="matchSelectedSummary"></div>
 
-        <div class="match-pair-bar" id="matchPairBar" hidden>
-          <div class="match-pair-info" id="matchPairInfo"></div>
-          <div class="match-pair-actions">
-            <button class="btn btn-cream btn-small" id="btnPair" type="button">
-              <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Emparejar
-            </button>
-            <button class="btn btn-soft btn-small" id="btnPairClues" type="button">Pistas</button>
-            <button class="btn btn-soft btn-small" id="btnPairCancel" type="button">Cancelar</button>
+        <div class="match-table-tools">
+          <div class="search-pill">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="matchPeopleSearch" type="search" placeholder="Bilatu aurpegia izenaren edo zenbakiaren arabera…" autocomplete="off">
           </div>
+          <label class="check-inline">
+            <input type="checkbox" id="matchCompatibleOnly" checked>
+            <span>Ezkutatu iragazkiarekin bat ez datozen aurpegiak</span>
+          </label>
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table match-table">
+            <thead id="matchTableHead"></thead>
+            <tbody id="matchTableBody"></tbody>
+          </table>
+        </div>
+        <div class="board-empty" id="matchEmpty" hidden>
+          <strong>Ez dago aurpegirik irizpide horiekin.</strong>
+          <p>Kendu «Pistak dituzten izenak soilik» iragazkia edo gehitu pistak izen bati.</p>
         </div>
       </div>
 
       <div class="board-empty" id="boardEmpty" hidden>
-        <strong>No hay fichas con esos filtros.</strong>
-        <p>Prueba a quitar alguna pista o pulsa «Limpiar filtros».</p>
-        <button class="btn btn-soft" id="btnEmptyClear" type="button">Limpiar filtros</button>
+        <strong>Ez dago iragazki horiekin bat datorren fitxarik.</strong>
+        <p>Saiatu pista bat kentzen edo sakatu «Garbitu iragazkiak».</p>
+        <button class="btn btn-soft" id="btnEmptyClear" type="button">Garbitu iragazkiak</button>
       </div>
     </section>
 
@@ -379,33 +367,33 @@
     <section class="screen" id="screen-people" hidden>
       <div class="board-head people-head">
         <div>
-          <p class="eyebrow"><span class="dot"></span> Las 73 caras</p>
-          <h1>Participantes</h1>
-          <p class="board-lead">Estas son las personas a las que hay que poner nombre. Búscalas por nombre o número y asígnalas a la ficha que estés jugando.</p>
+          <p class="eyebrow"><span class="dot"></span> 73 aurpegiak</p>
+          <h1>Parte-hartzaileak</h1>
+          <p class="board-lead">Hauek dira izena jarri behar zaien pertsonak. Bilatu izenaren edo zenbakiaren arabera eta esleitu jolasten ari zaren fitxari.</p>
         </div>
         <div class="people-tools">
           <div class="search-pill">
             <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
-            <input id="peopleSearch" type="search" placeholder="Buscar por nombre o número…" autocomplete="off">
+            <input id="peopleSearch" type="search" placeholder="Bilatu izenaren edo zenbakiaren arabera…" autocomplete="off">
           </div>
           <button class="btn btn-soft btn-small" id="btnPeopleCompare" type="button">
-            <svg class="icon" aria-hidden="true"><use href="#i-sort"></use></svg> Comparar pistas
+            <svg class="icon" aria-hidden="true"><use href="#i-sort"></use></svg> Alderatu pistak
           </button>
           <button class="btn btn-soft btn-small" id="btnPeopleBoard" type="button">
-            <svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg> Ir al tablero
+            <svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg> Joan taulara
           </button>
         </div>
       </div>
 
       <div class="people-context" id="peopleContext" hidden>
-        <span id="peopleContextText">Elige una cara para la ficha actual.</span>
-        <button class="link-btn" id="btnPeopleCancel" type="button">Cancelar</button>
+        <span id="peopleContextText">Aukeratu aurpegi bat uneko fitxarako.</span>
+        <button class="link-btn" id="btnPeopleCancel" type="button">Utzi</button>
       </div>
 
       <div class="people-grid" id="peopleGrid"></div>
       <div class="board-empty" id="peopleEmpty" hidden>
-        <strong>No hay participantes con ese nombre.</strong>
-        <p>Prueba con el número o con menos letras.</p>
+        <strong>Ez dago izen horrekin bat datorren parte-hartzailerik.</strong>
+        <p>Saiatu zenbakiarekin edo letra gutxiagorekin.</p>
       </div>
     </section>
 
@@ -413,24 +401,24 @@
     <section class="screen" id="screen-compare" hidden>
       <div class="board-head">
         <div>
-          <p class="eyebrow"><span class="dot"></span> Comparar</p>
-          <h1>Pistas de los nombres</h1>
-          <p class="board-lead">Añade las pistas que sepas a cada nombre y compáralas con una ficha. Las coincidencias se marcan en verde y los fallos en rojo. Las pistas se guardan en este dispositivo.</p>
+          <p class="eyebrow"><span class="dot"></span> Alderatu</p>
+          <h1>Izenen pistak</h1>
+          <p class="board-lead">Gehitu dakizkizun pistak izen bakoitzari eta alderatu fitxa batekin. Bat-etortzeak berdez eta hutsegiteak gorriz markatzen dira. Pistak gailu honetan gordetzen dira.</p>
         </div>
         <div class="board-toolbar">
           <button class="btn btn-soft btn-small" id="btnComparePeople" type="button">
-            <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> Ver caras
+            <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> Ikusi aurpegiak
           </button>
           <button class="btn btn-soft btn-small" id="btnCompareBoard" type="button">
-            <svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg> Ir al tablero
+            <svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg> Joan taulara
           </button>
         </div>
       </div>
 
       <div class="compare-picker">
-        <label for="compareCardSelect">Comparar con la ficha</label>
+        <label for="compareCardSelect">Alderatu fitxarekin</label>
         <select id="compareCardSelect"></select>
-        <button class="btn btn-soft btn-small" id="btnCompareCurrent" type="button">Usar ficha actual</button>
+        <button class="btn btn-soft btn-small" id="btnCompareCurrent" type="button">Erabili uneko fitxa</button>
       </div>
 
       <div class="compare-card-summary" id="compareCardSummary"></div>
@@ -438,16 +426,16 @@
       <div class="compare-toolbar">
         <div class="search-pill">
           <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
-          <input id="compareSearch" type="search" placeholder="Buscar nombre o número…" autocomplete="off">
+          <input id="compareSearch" type="search" placeholder="Bilatu izena edo zenbakia…" autocomplete="off">
         </div>
         <label class="check-inline">
           <input type="checkbox" id="compareOnlyWithClues">
-          <span>Solo nombres con pistas</span>
+          <span>Pista dituzten izenak soilik</span>
         </label>
-        <select id="compareSort" aria-label="Ordenar comparación">
-          <option value="match">Mejor coincidencia</option>
-          <option value="number">Número</option>
-          <option value="name">Nombre</option>
+        <select id="compareSort" aria-label="Ordenatu alderaketa">
+          <option value="match">Bat-etortze onena</option>
+          <option value="number">Zenbakia</option>
+          <option value="name">Izena</option>
         </select>
       </div>
 
@@ -458,17 +446,17 @@
         </table>
       </div>
       <div class="board-empty" id="compareEmpty" hidden>
-        <strong>No hay nombres con esos criterios.</strong>
-        <p>Quita el filtro «Solo nombres con pistas» o añade pistas a algún nombre.</p>
+        <strong>Ez dago irizpide horiekin bat datorren izenik.</strong>
+        <p>Kendu «Pista dituzten izenak soilik» iragazkia edo gehitu pistak izen bati.</p>
       </div>
     </section>
 
     <!-- ============================== REVISIÓN ============================== -->
     <section class="screen" id="screen-review" hidden>
       <div class="review-head">
-        <p class="eyebrow"><span class="dot"></span> Antes de enviar</p>
-        <h1>Tus respuestas</h1>
-        <p>Revisa las fichas, corrige lo que quieras y envía. Puedes volver a entrar y modificar tus respuestas hasta el 17 de diciembre.</p>
+        <p class="eyebrow"><span class="dot"></span> Bidali aurretik</p>
+        <h1>Zure erantzunak</h1>
+        <p>Berrikusi fitxak, zuzendu nahi duzuna eta bidali. Abenduaren 17ra arte itzuli eta zure erantzunak aldatu ahal izango dituzu.</p>
       </div>
 
       <div class="review-summary">
@@ -476,40 +464,41 @@
           <div class="summary-person">
             <span class="avatar-letter" id="reviewInitial">J</span>
             <div>
-              <strong id="reviewName">Tu nombre</strong>
+              <strong id="reviewName">Zure izena</strong>
               <span id="reviewEmail">tu@email.com</span>
             </div>
-            <button class="link-btn" id="btnEditPlayer" type="button">Editar</button>
+            <button class="link-btn" id="btnEditPlayer" type="button">Editatu</button>
           </div>
           <div class="summary-stats">
-            <div><strong id="reviewAnswered">0</strong><span>respondidas</span></div>
-            <div><strong id="reviewMissing">73</strong><span>sin responder</span></div>
+            <div><strong id="reviewAnswered">0</strong><span>erantzunda</span></div>
+            <div><strong id="reviewMissing">73</strong><span>erantzun gabe</span></div>
           </div>
-          <div class="summary-note" id="reviewNote">Aún no has enviado tus respuestas.</div>
+          <div class="summary-note" id="reviewNote">Oraindik ez dituzu erantzunak bidali.</div>
         </div>
         <div class="summary-actions">
           <button class="btn btn-primary btn-large" id="btnSubmit" type="button">
             <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
-            Enviar respuestas
+            Bidali erantzunak
           </button>
-          <button class="btn btn-soft" id="btnContinue" type="button">Seguir respondiendo</button>
+          <button class="btn btn-soft" id="btnContinue" type="button">Jarraitu erantzuten</button>
           <div class="backup-row">
-            <button class="link-btn" id="btnDownload" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Descargar copia</button>
-            <label class="link-btn file-label"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg> Cargar copia<input type="file" id="fileRestore" accept="application/json" hidden></label>
+            <button class="link-btn" id="btnDownload" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Deskargatu kopia</button>
+            <label class="link-btn file-label"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg> Kargatu kopia<input type="file" id="fileRestore" accept="application/json" hidden></label>
+            <button class="link-btn" id="btnSyncNow" type="button"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Sinkronizatu orain</button>
           </div>
         </div>
       </div>
 
       <div class="review-toolbar">
-        <h2>Fichas <span id="reviewCountLabel">(73)</span></h2>
-        <div class="filter-pills" role="group" aria-label="Filtrar fichas">
-          <button class="pill active" data-filter="all" type="button">Todas</button>
-          <button class="pill" data-filter="missing" type="button">Sin responder</button>
-          <button class="pill" data-filter="done" type="button">Respondidas</button>
+        <h2>Fitxak <span id="reviewCountLabel">(73)</span></h2>
+        <div class="filter-pills" role="group" aria-label="Iragazi fitxak">
+          <button class="pill active" data-filter="all" type="button">Denak</button>
+          <button class="pill" data-filter="missing" type="button">Erantzun gabe</button>
+          <button class="pill" data-filter="done" type="button">Erantzunda</button>
         </div>
       </div>
       <div class="review-grid" id="reviewGrid"></div>
-      <div class="review-empty" id="reviewEmpty" hidden>No hay fichas en este filtro.</div>
+      <div class="review-empty" id="reviewEmpty" hidden>Ez dago fitxarik iragazki honetan.</div>
     </section>
 
     <!-- ============================== ENVIADO ============================== -->
@@ -518,18 +507,18 @@
         <div class="done-mark" aria-hidden="true">
           <svg class="icon"><use href="#i-check"></use></svg>
         </div>
-        <p class="eyebrow"><span class="dot"></span> Enviado</p>
-        <h1>¡Gracias por jugar!</h1>
-        <p class="done-lead" id="doneLead">Tus respuestas han llegado a la organización. Ahora toca esperar al 18 de diciembre.</p>
+        <p class="eyebrow"><span class="dot"></span> Bidalita</p>
+        <h1>Eskerrik asko jokatzeagatik!</h1>
+        <p class="done-lead" id="doneLead">Zure erantzunak antolakuntzara iritsi dira. Orain abenduaren 18aren zain.</p>
         <div class="done-stats">
-          <div><strong id="doneAnswered">0</strong><span>respuestas enviadas</span></div>
-          <div><strong id="doneDate">9 dic</strong><span>fecha de envío</span></div>
+          <div><strong id="doneAnswered">0</strong><span>erantzun bidalita</span></div>
+          <div><strong id="doneDate">abe. 9</strong><span>bidalketa-data</span></div>
         </div>
         <div class="done-actions">
-          <button class="btn btn-primary" id="btnDoneReview" type="button">Ver mis respuestas</button>
-          <button class="btn btn-soft" id="btnDoneHome" type="button">Volver al inicio</button>
+          <button class="btn btn-primary" id="btnDoneReview" type="button">Ikusi nire erantzunak</button>
+          <button class="btn btn-soft" id="btnDoneHome" type="button">Itzuli hasierara</button>
         </div>
-        <p class="done-note">Si quieres cambiar algo, entra en «Mis respuestas» y vuelve a enviar antes del 17 de diciembre a las 23:59.</p>
+        <p class="done-note">Zerbait aldatu nahi baduzu, sartu «Nire erantzunak» atalean eta bidali berriro abenduaren 17ko 23:59ak baino lehen.</p>
       </div>
     </section>
   </main>
@@ -543,175 +532,176 @@
       </div>
     </div>
     <div class="footer-links">
-      <button class="link-btn" id="btnFooterHelp" type="button">Cómo se juega</button>
-      <button class="link-btn" id="btnFooterPrivacy" type="button">Privacidad</button>
-      <span>Hecho con cariño para Zubieta.</span>
+      <button class="link-btn" id="btnFooterHelp" type="button">Nola jolasten den</button>
+      <button class="link-btn" id="btnFooterPrivacy" type="button">Pribatutasuna</button>
+      <span>Maitasunez egina Zubietarentzat.</span>
     </div>
   </footer>
 
   <!-- ============================== DIÁLOGOS ============================== -->
   <dialog class="modal" id="playerDialog">
     <form method="dialog" class="modal-inner" id="playerForm" novalidate>
-      <button class="modal-close" type="button" id="btnClosePlayer" aria-label="Cerrar">
+      <button class="modal-close" type="button" id="btnClosePlayer" aria-label="Itxi">
         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
       </button>
-      <p class="eyebrow"><span class="dot"></span> Un último detalle</p>
-      <h2 id="playerDialogTitle">¿Cómo te llamas?</h2>
-      <p class="modal-lead">Necesitamos tu nombre y tu email para identificar tus respuestas y avisarte si ganas. Solo los usaremos para este concurso.</p>
+      <p class="eyebrow"><span class="dot"></span> Azken xehetasun bat</p>
+      <h2 id="playerDialogTitle">Nola duzu izena?</h2>
+      <p class="modal-lead">Zure izena eta emaila behar ditugu zure erantzunak identifikatzeko eta irabaziz gero abisatzeko. Lehiaketa honetarako soilik erabiliko ditugu.</p>
       <div class="field">
-        <label for="playerName">Nombre y apellidos</label>
-        <input id="playerName" name="name" type="text" autocomplete="name" placeholder="Ej. Jon Rubio Astigarraga" required maxlength="90">
-        <span class="field-error" id="nameError" hidden>Escribe tu nombre.</span>
+        <label for="playerName">Izena eta abizenak</label>
+        <input id="playerName" name="name" type="text" autocomplete="name" placeholder="Adib. Jon Rubio Astigarraga" required maxlength="90">
+        <span class="field-error" id="nameError" hidden>Idatzi zure izena.</span>
       </div>
       <div class="field">
-        <label for="playerEmail">Email</label>
-        <input id="playerEmail" name="email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required maxlength="120">
-        <span class="field-error" id="emailError" hidden>Escribe un email válido.</span>
+        <label for="playerEmail">Emaila</label>
+        <input id="playerEmail" name="email" type="email" autocomplete="email" placeholder="zureemaila@adibidea.com" required maxlength="120">
+        <span class="field-error" id="emailError" hidden>Idatzi baliozko email bat.</span>
       </div>
       <label class="check">
         <input type="checkbox" id="playerConsent" required>
-        <span>He leído y acepto que mis datos se usen para gestionar el concurso.</span>
+        <span>Irakurri eta onartu dut nire datuak lehiaketa kudeatzeko erabiliko direla.</span>
       </label>
-      <span class="field-error" id="consentError" hidden>Marca la casilla para continuar.</span>
+      <span class="field-error" id="consentError" hidden>Markatu laukia jarraitzeko.</span>
+      <p class="modal-status" id="playerStatus" hidden></p>
       <button class="btn btn-primary btn-large btn-full" type="submit" id="btnPlayerSave">
-        Guardar y empezar
+        Gorde eta hasi
         <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
       </button>
-      <p class="modal-foot">Puedes cambiar estos datos más tarde en «Mis respuestas».</p>
+      <p class="modal-foot">Datu hauek geroago alda ditzakezu «Nire erantzunak» atalean.</p>
     </form>
   </dialog>
 
   <dialog class="modal modal-help" id="helpDialog">
     <div class="modal-inner">
-      <button class="modal-close" type="button" id="btnCloseHelp" aria-label="Cerrar">
+      <button class="modal-close" type="button" id="btnCloseHelp" aria-label="Itxi">
         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
       </button>
-      <p class="eyebrow"><span class="dot"></span> Cómo se juega</p>
-      <h2>Seis pistas, una persona</h2>
+      <p class="eyebrow"><span class="dot"></span> Nola jolasten den</p>
+      <h2>Sei pista, pertsona bat</h2>
       <div class="help-steps">
-        <div><span>1</span><p>Mira la caricatura y el número de la ficha. El nombre del personaje (Roger, Sophie, Anita…) es inventado: no busques a alguien que se llame así.</p></div>
-        <div><span>2</span><p>Lee las seis pistas: escuela y pueblo, mayoría de edad en el 25º aniversario, talla de pie, color de ojos, afición y edificio del centro. Las tallas «<40» llevan la indicación «neska» (chica).</p></div>
-        <div><span>3</span><p>¿Atascado? Abre el <strong>Tablero</strong> y combina filtros por pistas. En <strong>Emparejar</strong> ves las fichas filtradas y las caras a la vez; selecciona una ficha y una cara para unirlas. También puedes usar <strong>Comparar pistas</strong> para enfrentar las pistas de un nombre con una ficha.</p></div>
-        <div><span>4</span><p>Elige de la lista a la persona que creas que es. Si no lo tienes claro, deja la ficha para el final: puedes ir a cualquier ficha desde el botón «Fichas».</p></div>
-        <div><span>5</span><p>Todo se guarda en tu dispositivo. Cuando termines, envía tus respuestas. Podrás corregirlas hasta el 17 de diciembre.</p></div>
+        <div><span>1</span><p>Begiratu karikatura eta fitxaren zenbakia. Pertsonaiaren izena (Roger, Sophie, Anita…) asmatua da: ez bilatu horrela deitzen den norbait.</p></div>
+        <div><span>2</span><p>Irakurri sei pistak: ikastetxea eta herria, adinez nagusia 25. urteurrenean, oinetako zenbakia, begien kolorea, zaletasuna eta ikastetxeko eraikina. &lt;40 neurriek «neska» adierazten dute.</p></div>
+        <div><span>3</span><p>Galdua? Ireki <strong>Taula</strong> eta konbinatu iragazkiak pistaz. <strong>Parekatu</strong> ikuspegian fitxa iragaziak eta aurpegiak aldi berean ikusten dituzu; aukeratu fitxa bat eta aurpegi bat elkartzeko. Erabil dezakezu <strong>Alderatu pistak</strong> izen baten pistak fitxa batekin alderatzeko.</p></div>
+        <div><span>4</span><p>Aukeratu zerrendatik uste duzun pertsona. Argia ez baduzu, utzi fitxa amaierarako: edozein fitxatara joan zaitezke «Fitxak» botoiarekin.</p></div>
+        <div><span>5</span><p>Dena zure gailuan gordetzen da. Amaitutakoan, bidali zure erantzunak. Abenduaren 17ra arte zuzendu ahal izango dituzu.</p></div>
       </div>
       <div class="help-tip">
         <svg class="icon" aria-hidden="true"><use href="#i-bulb"></use></svg>
-        <p><strong>Truco:</strong> las tallas «<40» llevan la indicación «neska» (chica). Es una pista más, no una regla absoluta.</p>
+        <p><strong>Trikua:</strong> &lt;40 neurriek «neska» adierazten dute. Pista bat gehiago da, ez arau absolutua.</p>
       </div>
-      <button class="btn btn-primary btn-full" type="button" id="btnHelpOk">Entendido</button>
+      <button class="btn btn-primary btn-full" type="button" id="btnHelpOk">Ulertuta</button>
     </div>
   </dialog>
 
   <dialog class="modal" id="privacyDialog">
     <div class="modal-inner">
-      <button class="modal-close" type="button" id="btnClosePrivacy" aria-label="Cerrar">
+      <button class="modal-close" type="button" id="btnClosePrivacy" aria-label="Itxi">
         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
       </button>
-      <p class="eyebrow"><span class="dot"></span> Privacidad</p>
-      <h2>Qué hacemos con tus datos</h2>
-      <p class="modal-lead">Este juego lo organiza CIFP Usurbil LHII para la fiesta de Zubieta.</p>
+      <p class="eyebrow"><span class="dot"></span> Pribatutasuna</p>
+      <h2>Zer egiten dugu zure datuekin</h2>
+      <p class="modal-lead">Jolas hau CIFP Usurbil LHIIk antolatzen du Zubietako jaietarako.</p>
       <ul class="privacy-list">
-        <li><strong>Caricaturas y fotos.</strong> La web muestra los dibujos del juego y las fotos reales que la organización ha facilitado para el concurso. La página no se indexa en buscadores.</li>
-        <li><strong>Nombre y email.</strong> Se usan para identificar tu participación y contactarte si ganas. No se publican ni se comparten con terceros.</li>
-        <li><strong>Respuestas.</strong> Se guardan en tu navegador mientras juegas y se envían a la organización cuando pulsas «Enviar respuestas».</li>
-        <li><strong>Supabase.</strong> Los envíos se almacenan en una base de datos de Supabase con acceso restringido a la organización.</li>
-        <li><strong>Tus derechos.</strong> Puedes pedir la eliminación de tus datos escribiendo a la organización del centro.</li>
+        <li><strong>Karikaturak eta argazkiak.</strong> Webguneak jolasaren marrazkiak eta antolakuntzak lehiaketarako eman dituen argazki errealak erakusten ditu. Orria ez da bilatzaileetan indexatzen.</li>
+        <li><strong>Izena eta emaila.</strong> Zure parte-hartzea identifikatzeko eta irabaziz gero kontaktatzeko erabiltzen dira. Ez dira argitaratzen ez eta hirugarrenekin partekatzen.</li>
+        <li><strong>Erantzunak.</strong> Zure nabigatzailean gordetzen dira jolasten duzun bitartean eta antolakuntzara bidaltzen dira «Bidali erantzunak» sakatzean.</li>
+        <li><strong>Supabase.</strong> Bidalketak Supabase datu-basean gordetzen dira, antolakuntzak soilik atzi dezakeela.</li>
+        <li><strong>Zure eskubideak.</strong> Zure datuak ezabatzeko eskatu dezakezu ikastetxeko antolakuntzari idatziz.</li>
       </ul>
-      <button class="btn btn-primary btn-full" type="button" id="btnPrivacyOk">Entendido</button>
+      <button class="btn btn-primary btn-full" type="button" id="btnPrivacyOk">Ulertuta</button>
     </div>
   </dialog>
 
   <dialog class="modal modal-confirm" id="submitDialog">
     <div class="modal-inner">
-      <button class="modal-close" type="button" id="btnCloseSubmit" aria-label="Cerrar">
+      <button class="modal-close" type="button" id="btnCloseSubmit" aria-label="Itxi">
         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
       </button>
-      <p class="eyebrow"><span class="dot"></span> Confirmar envío</p>
-      <h2>¿Enviamos tus respuestas?</h2>
-      <p class="modal-lead" id="submitLead">Has respondido 0 de 73 fichas.</p>
+      <p class="eyebrow"><span class="dot"></span> Berretsi bidalketa</p>
+      <h2>Zure erantzunak bidal ditzagun?</h2>
+      <p class="modal-lead" id="submitLead">73 fitxatik 0 erantzun dituzu.</p>
       <div class="confirm-box" id="submitMissingBox" hidden>
-        <strong>Te quedan fichas sin responder</strong>
+        <strong>Erantzun gabeko fitxak geratzen zaizkizu</strong>
         <p id="submitMissingText"></p>
       </div>
-      <p class="modal-foot">Después podrás volver a entrar y corregir tus respuestas hasta el 17 de diciembre.</p>
+      <p class="modal-foot">Geroago itzuli eta zure erantzunak zuzendu ahal izango dituzu abenduaren 17ra arte.</p>
       <div class="confirm-actions">
-        <button class="btn btn-soft" type="button" id="btnCancelSubmit">Seguir jugando</button>
-        <button class="btn btn-primary" type="button" id="btnConfirmSubmit">Sí, enviar</button>
+        <button class="btn btn-soft" type="button" id="btnCancelSubmit">Jarraitu jolasten</button>
+        <button class="btn btn-primary" type="button" id="btnConfirmSubmit">Bai, bidali</button>
       </div>
     </div>
   </dialog>
 
   <dialog class="modal modal-person" id="personDialog">
     <div class="modal-inner person-inner">
-      <button class="modal-close" type="button" id="btnClosePerson" aria-label="Cerrar">
+      <button class="modal-close" type="button" id="btnClosePerson" aria-label="Itxi">
         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
       </button>
       <div class="person-photo-wrap">
         <img id="personDialogPhoto" src="" alt="" width="360" height="450">
       </div>
-      <p class="eyebrow"><span class="dot"></span> Participante <span id="personDialogNumber"></span></p>
-      <h2 id="personDialogName">Nombre</h2>
-      <p class="modal-lead" id="personDialogMeta">Foto facilitada por la organización para este concurso.</p>
+      <p class="eyebrow"><span class="dot"></span> Parte-hartzailea <span id="personDialogNumber"></span></p>
+      <h2 id="personDialogName">Izena</h2>
+      <p class="modal-lead" id="personDialogMeta">Antolakuntzak lehiaketa honetarako emandako argazkia.</p>
       <div class="person-clues" id="personDialogClues"></div>
-      <button class="btn btn-primary btn-full" id="btnAssignPerson" type="button">Asignar a la ficha 1</button>
+      <button class="btn btn-primary btn-full" id="btnAssignPerson" type="button">Esleitu 1. fitxari</button>
       <button class="btn btn-soft btn-full" id="btnEditPersonClues" type="button">
-        <svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg> Añadir o editar sus pistas
+        <svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg> Gehitu edo editatu bere pistak
       </button>
-      <button class="btn btn-soft btn-full" id="btnClosePerson2" type="button">Cerrar</button>
+      <button class="btn btn-soft btn-full" id="btnClosePerson2" type="button">Itxi</button>
     </div>
   </dialog>
 
   <dialog class="modal modal-clues" id="cluesDialog">
     <form class="modal-inner" id="cluesForm" novalidate>
-      <button class="modal-close" type="button" id="btnCloseClues" aria-label="Cerrar">
+      <button class="modal-close" type="button" id="btnCloseClues" aria-label="Itxi">
         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
       </button>
       <div class="clues-person" id="cluesPersonHead"></div>
-      <p class="eyebrow"><span class="dot"></span> Comparar pistas</p>
-      <h2>Añade las pistas de <span id="cluesPersonName">este nombre</span></h2>
-      <p class="modal-lead">Rellena solo lo que sepas. Después podrás compararlas con cualquier ficha en la pantalla de comparación.</p>
+      <p class="eyebrow"><span class="dot"></span> Alderatu pistak</p>
+      <h2>Gehitu pistak: <span id="cluesPersonName">izen hau</span></h2>
+      <p class="modal-lead">Bete dakizuna soilik. Geroago edozein fitxarekin alderatu ahal izango dituzu alderaketa-pantailan.</p>
       <div class="clues-grid">
         <div class="field">
-          <label for="clueSchool">Escuela</label>
+          <label for="clueSchool">Ikastetxea</label>
           <select id="clueSchool"></select>
         </div>
         <div class="field">
-          <label for="clueTown">Pueblo</label>
+          <label for="clueTown">Herria</label>
           <select id="clueTown"></select>
         </div>
         <div class="field">
-          <label for="clueAdult">Mayoría de edad en el 25º aniversario</label>
+          <label for="clueAdult">Adinez nagusia 25. urteurrenean</label>
           <select id="clueAdult"></select>
         </div>
         <div class="field">
-          <label for="clueShoe">Talla de pie</label>
+          <label for="clueShoe">Oinetako zenbakia</label>
           <select id="clueShoe"></select>
         </div>
         <div class="field">
-          <label for="clueNeska">Neska (chica)</label>
+          <label for="clueNeska">Neska</label>
           <select id="clueNeska"></select>
         </div>
         <div class="field">
-          <label for="clueEyes">Color de ojos</label>
+          <label for="clueEyes">Begien kolorea</label>
           <select id="clueEyes"></select>
         </div>
         <div class="field field-wide">
-          <label for="clueHobby">Afición o habilidad</label>
-          <input id="clueHobby" type="text" list="hobbyOptions" placeholder="Ej. Futbola" autocomplete="off">
+          <label for="clueHobby">Zaletasuna edo abilezia</label>
+          <input id="clueHobby" type="text" list="hobbyOptions" placeholder="Adib. Futbola" autocomplete="off">
           <datalist id="hobbyOptions"></datalist>
         </div>
         <div class="field">
-          <label for="clueBuilding">Edificio</label>
+          <label for="clueBuilding">Eraikina</label>
           <select id="clueBuilding"></select>
         </div>
       </div>
       <div class="clues-actions">
-        <button class="btn btn-soft btn-small" id="btnCopyCardClues" type="button" hidden>Copiar de su ficha</button>
-        <button class="btn btn-soft btn-small" id="btnDeleteClues" type="button">Borrar pistas</button>
+        <button class="btn btn-soft btn-small" id="btnCopyCardClues" type="button" hidden>Kopiatu bere fitxatik</button>
+        <button class="btn btn-soft btn-small" id="btnDeleteClues" type="button">Ezabatu pistak</button>
       </div>
-      <button class="btn btn-primary btn-full" type="submit" id="btnSaveClues">Guardar pistas</button>
-      <p class="modal-foot">Las pistas manuales tienen prioridad sobre las de una ficha asignada.</p>
+      <button class="btn btn-primary btn-full" type="submit" id="btnSaveClues">Gorde pistak</button>
+      <p class="modal-foot">Eskuzko pistek lehentasuna dute esleitutako fitxaren pisten aurrean.</p>
     </form>
   </dialog>
 
@@ -720,17 +710,17 @@
     <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
       <div class="drawer-head">
         <div>
-          <p class="eyebrow"><span class="dot"></span> Las 73 fichas</p>
-          <h2 id="drawerTitle">Mapa del juego</h2>
+          <p class="eyebrow"><span class="dot"></span> 73 fitxak</p>
+          <h2 id="drawerTitle">Jolasaren mapa</h2>
         </div>
-        <button class="modal-close" type="button" data-close-drawer aria-label="Cerrar">
+        <button class="modal-close" type="button" data-close-drawer aria-label="Itxi">
           <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
         </button>
       </div>
       <div class="drawer-legend">
-        <span><i class="legend-dot done"></i> Respondida</span>
-        <span><i class="legend-dot current"></i> Actual</span>
-        <span><i class="legend-dot"></i> Pendiente</span>
+        <span><i class="legend-dot done"></i> Erantzunda</span>
+        <span><i class="legend-dot current"></i> Unekoa</span>
+        <span><i class="legend-dot"></i> Egiteke</span>
       </div>
       <div class="drawer-grid" id="cardsGrid"></div>
     </aside>

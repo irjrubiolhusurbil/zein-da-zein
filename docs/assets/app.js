@@ -4,7 +4,7 @@
 
   const DATA = window.GAME_DATA;
   if (!DATA) {
-    document.body.innerHTML = "<p style='padding:40px;font-family:sans-serif'>No se han encontrado los datos del juego. Ejecuta <code>python build.py</code>.</p>";
+    document.body.innerHTML = "<p style='padding:40px;font-family:sans-serif'>Jolasaren datuak ez dira aurkitu. Exekutatu <code>python build.py</code>.</p>";
     return;
   }
 
@@ -27,7 +27,6 @@
   let boardSort = { key: "number", dir: "asc" };
   let filterBarReady = false;
   let matchCardNumber = null;
-  let matchPersonNumber = null;
   let matchCompatibleOnly = true;
   let matchPeopleSearch = "";
   let peopleContextCard = null;
@@ -37,6 +36,7 @@
   let compareSearch = "";
   let compareOnlyWithClues = false;
   let compareSort = "match";
+  let cloudSaveTimer = null;
 
   function defaultState() {
     return {
@@ -80,12 +80,129 @@
     }
   }
 
-  function save() {
+  function saveLocalOnly() {
     try {
       localStorage.setItem(LS_KEY, JSON.stringify(state));
     } catch (e) {
-      toast("No se ha podido guardar en este dispositivo.", "error");
+      toast("Ezin izan da gailuan gorde.", "error");
     }
+  }
+
+  function save() {
+    saveLocalOnly();
+    queueCloudSave();
+  }
+
+  function setSyncStatus(status, message) {
+    const el = $("#saveStatusText");
+    if (!el) return;
+    const labels = {
+      local: "Gailu honetan gordeta",
+      saving: "Hodeira gordetzen…",
+      cloud: "Gailuan eta hodeian gordeta",
+      loaded: "Aurrerapena hodeitik kargatu da",
+      error: "Gailu honetan soilik (konexiorik gabe)",
+    };
+    el.textContent = message || labels[status] || labels.local;
+    const box = $("#saveStatus");
+    if (box) box.dataset.status = status;
+  }
+
+  function queueCloudSave() {
+    if (!isConfigured() || !state.email) return;
+    clearTimeout(cloudSaveTimer);
+    cloudSaveTimer = setTimeout(() => {
+      saveProgressNow();
+    }, 700);
+  }
+
+  async function saveProgressNow() {
+    if (!isConfigured() || !state.email) return false;
+    setSyncStatus("saving");
+    const payload = {
+      p_email: state.email,
+      p_name: state.name || "",
+      p_answers: state.answers,
+      p_people_clues: state.peopleClues,
+      p_current: state.current,
+      p_client_id: state.clientId,
+    };
+    try {
+      const res = await fetch(`${CONFIG.url.replace(/\/$/, "")}/rest/v1/rpc/save_progress`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: CONFIG.anonKey,
+          Authorization: `Bearer ${CONFIG.anonKey}`,
+        },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        let detail = "";
+        try {
+          const j = await res.json();
+          detail = j.message || j.error || "";
+        } catch (e) {}
+        throw new Error(detail || `Errorea ${res.status}`);
+      }
+      setSyncStatus("cloud");
+      return true;
+    } catch (err) {
+      console.warn("No se pudo guardar el progreso en la nube:", err);
+      setSyncStatus("error");
+      return false;
+    }
+  }
+
+  async function loadProgress(email) {
+    if (!isConfigured() || !email) return null;
+    try {
+      const res = await fetch(`${CONFIG.url.replace(/\/$/, "")}/rest/v1/rpc/load_progress`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: CONFIG.anonKey,
+          Authorization: `Bearer ${CONFIG.anonKey}`,
+        },
+        body: JSON.stringify({ p_email: email }),
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data && typeof data === "object" ? data : null;
+    } catch (err) {
+      console.warn("No se pudo cargar el progreso de la nube:", err);
+      return null;
+    }
+  }
+
+  function applyCloudProgress(data) {
+    if (!data) return false;
+    if (data.name) state.name = String(data.name).trim();
+    if (data.answers && typeof data.answers === "object") state.answers = data.answers;
+    if (data.peopleClues && typeof data.peopleClues === "object") state.peopleClues = data.peopleClues;
+    if (data.current) state.current = Math.min(Math.max(Number(data.current) || 1, 1), TOTAL);
+    if (data.clientId) state.clientId = data.clientId;
+    saveLocalOnly();
+    setSyncStatus("loaded");
+    return true;
+  }
+
+  async function syncFromCloud() {
+    if (!state.email || !isConfigured()) return false;
+    if (answeredCount() > 0) {
+      queueCloudSave();
+      return false;
+    }
+    const data = await loadProgress(state.email);
+    if (!data) return false;
+    const hasAnswers = data.answers && Object.keys(data.answers).length > 0;
+    const hasClues = data.peopleClues && Object.keys(data.peopleClues).length > 0;
+    if (hasAnswers || hasClues) {
+      applyCloudProgress(data);
+      toast("Aurrerapena kargatu da");
+      return true;
+    }
+    return false;
   }
 
   function answeredCount() {
@@ -141,21 +258,21 @@
   }
 
   const CLUE_DIMS = [
-    { key: "school", label: "Escuela", get: (c) => c.schoolBase, long: true },
-    { key: "town", label: "Pueblo", get: (c) => c.schoolTown || "Sin pueblo", long: true },
-    { key: "adult", label: "Mayoría", get: (c) => c.adult },
-    { key: "shoe", label: "Talla", get: (c) => c.shoe },
-    { key: "neska", label: "Neska", get: (c) => (c.shoeNote ? "Sí" : "No") },
-    { key: "eyes", label: "Ojos", get: (c) => c.eyes },
-    { key: "hobby", label: "Afición", get: (c) => c.hobby, long: true },
-    { key: "building", label: "Edificio", get: (c) => c.building },
+    { key: "school", label: "Ikastetxea", get: (c) => c.schoolBase, long: true },
+    { key: "town", label: "Herria", get: (c) => c.schoolTown || "Herri gabea", long: true },
+    { key: "adult", label: "Adinez nagusia", get: (c) => c.adult },
+    { key: "shoe", label: "Oinetakoa", get: (c) => c.shoe },
+    { key: "neska", label: "Neska", get: (c) => (c.shoeNote ? "Bai" : "Ez") },
+    { key: "eyes", label: "Begiak", get: (c) => c.eyes },
+    { key: "hobby", label: "Zaletasuna", get: (c) => c.hobby, long: true },
+    { key: "building", label: "Eraikina", get: (c) => c.building },
   ];
 
   const FILTER_DIMS = [
     ...CLUE_DIMS,
     {
       key: "status",
-      label: "Estado",
+      label: "Egoera",
       get: (c) => (state.answers[c.number] ? "respondida" : "sin responder"),
       fixed: ["respondida", "sin responder"],
     },
@@ -166,13 +283,23 @@
     return uniqueValues(DATA.cards.map(dim.get));
   }
 
+  function normalizeClueValue(key, value) {
+    const v = String(value || "").trim();
+    if (key === "town" && v === "Sin pueblo") return "Herri gabea";
+    if (key === "neska") {
+      if (v === "Sí" || v === "Si") return "Bai";
+      if (v === "No") return "Ez";
+    }
+    return v;
+  }
+
   function cluesFromCard(card) {
     return {
       school: card.schoolBase,
-      town: card.schoolTown || "Sin pueblo",
+      town: card.schoolTown || "Herri gabea",
       adult: card.adult,
       shoe: card.shoe,
-      neska: card.shoeNote ? "Sí" : "No",
+      neska: card.shoeNote ? "Bai" : "Ez",
       eyes: card.eyes,
       hobby: card.hobby,
       building: card.building,
@@ -193,7 +320,7 @@
     if (hasManual) {
       const values = {};
       CLUE_DIMS.forEach((dim) => {
-        values[dim.key] = String(manual[dim.key] || "").trim();
+        values[dim.key] = normalizeClueValue(dim.key, manual[dim.key]);
       });
       return { values, source: "manual", cards };
     }
@@ -228,12 +355,12 @@
   }
 
   function clueSourceLabel(info) {
-    if (info.source === "manual") return "Pistas guardadas a mano";
+    if (info.source === "manual") return "Eskuz gordetako pistak";
     if (info.source === "card") {
       const extra = info.cards.length > 1 ? ` (+${info.cards.length - 1})` : "";
-      return `Pistas de la ficha ${info.cards[0].number}${extra}`;
+      return `${info.cards[0].number}. fitxaren pistak${extra}`;
     }
-    return "Sin pistas guardadas";
+    return "Ez dago gordetako pistarik";
   }
 
   function toast(message, type) {
@@ -286,17 +413,17 @@
   function renderHome() {
     const count = answeredCount();
     const hasProfile = Boolean(state.name && state.email);
-    const label = count > 0 && hasProfile ? `Continuar la partida (${count}/${TOTAL})` : "Empezar a jugar";
+    const label = count > 0 && hasProfile ? `Jarraitu jolasten (${count}/${TOTAL})` : "Hasi jolasten";
     $("#btnStartLabel").textContent = label;
-    $("#btnStart2").textContent = count > 0 ? "Continuar jugando" : "Jugar ahora";
+    $("#btnStart2").textContent = count > 0 ? "Jarraitu jolasten" : "Jolastu orain";
     const note = $("#deadlineNote");
     if (isClosed()) {
-      note.textContent = "El plazo de participación ha terminado";
+      note.textContent = "Parte-hartze epea amaitu da";
     } else {
       const days = Math.ceil((DEADLINE.getTime() - Date.now()) / 86400000);
-      if (days <= 1) note.textContent = "¡Último día! El plazo cierra hoy a las 23:59";
-      else if (days <= 3) note.textContent = `Quedan ${days} días para enviar tus respuestas`;
-      else note.textContent = `Plazo abierto hasta el 17 de diciembre · quedan ${days} días`;
+      if (days <= 1) note.textContent = "Azken eguna! Epea gaur 23:59an ixten da";
+      else if (days <= 3) note.textContent = `${days} egun geratzen dira erantzunak bidaltzeko`;
+      else note.textContent = `Epea abenduaren 17ra arte · ${days} egun geratzen dira`;
     }
   }
 
@@ -320,7 +447,7 @@
     $("#cardCaptionCharacter").textContent = card.character;
     const img = $("#cardImage");
     img.src = card.avatar;
-    img.alt = `Caricatura de la ficha ${card.number}, ${card.character}`;
+    img.alt = `${card.number}. fitxaren karikatura, ${card.character}`;
 
     $("#clueList").innerHTML = cluesHtml(card);
 
@@ -333,18 +460,18 @@
     renderPersonCompare(p, card);
     const help = $("#answerHelp");
     if (p) {
-      help.textContent = `Elegido: ${p.name}. Puedes cambiarlo cuando quieras.`;
+      help.textContent = `Aukeratua: ${p.name}. Noiznahi alda dezakezu.`;
       help.classList.add("selected");
     } else {
-      help.textContent = "Escribe para filtrar entre los 73 participantes.";
+      help.textContent = "Idatzi 73 parte-hartzaileen artean iragazteko.";
       help.classList.remove("selected");
     }
 
     $("#btnPrev").disabled = card.number <= 1;
     $("#btnNext").innerHTML =
       card.number >= TOTAL
-        ? 'Revisar respuestas <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>'
-        : 'Siguiente <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>';
+        ? 'Berrikusi erantzunak <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>'
+        : 'Hurrengoa <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>';
 
     updateProgress();
     renderGrid();
@@ -359,9 +486,9 @@
     box.hidden = false;
     const img = $("#selectedPersonPhoto");
     img.src = p.photo;
-    img.alt = `Foto de ${p.name}`;
+    img.alt = `Argazkia: ${p.name}`;
     $("#selectedPersonName").textContent = p.name;
-    $("#selectedPersonNumber").textContent = `Nº ${p.number}`;
+    $("#selectedPersonNumber").textContent = `Zk. ${p.number}`;
   }
 
   function renderPersonCompare(p, card) {
@@ -376,11 +503,11 @@
       box.className = "person-compare empty";
       box.innerHTML = `
         <div class="person-compare-head">
-          <strong>Sin pistas todavía</strong>
-          <span>Este nombre aún no tiene pistas guardadas.</span>
+          <strong>Oraindik pistarik gabe</strong>
+          <span>Izen honek ez du oraindik gordetako pistarik.</span>
         </div>
         <button class="link-btn" type="button" data-add-clues="${p.number}">
-          <svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg> Añadir sus pistas para comparar
+          <svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg> Gehitu bere pistak alderatzeko
         </button>`;
       return;
     }
@@ -389,13 +516,13 @@
     box.className = "person-compare";
     box.innerHTML = `
       <div class="person-compare-head">
-        <strong>${cmp.matches}/${cmp.total} coincidencias</strong>
+        <strong>${cmp.matches}/${cmp.total} bat-etortze</strong>
         <span>${escapeHtml(clueSourceLabel(info))}</span>
       </div>
       <div class="person-compare-bar"><span style="width:${pct}%"></span></div>
       <div class="person-compare-foot">
-        <span>${cmp.misses} fall${cmp.misses === 1 ? "o" : "os"} · ${cmp.empty} sin dato</span>
-        <button class="link-btn" type="button" data-open-compare="${p.number}">Ver comparación</button>
+        <span>${cmp.misses} hutsegite · ${cmp.empty} daturik gabe</span>
+        <button class="link-btn" type="button" data-open-compare="${p.number}">Ikusi alderaketa</button>
       </div>`;
   }
 
@@ -406,46 +533,46 @@
       <li class="clue-row">
         <span class="clue-icon"><svg class="icon" aria-hidden="true"><use href="#i-school"></use></svg></span>
         <div>
-          <span class="clue-label">Escuela a los 8 años</span>
+          <span class="clue-label">Ikastetxea 8 urterekin</span>
           <span class="clue-value">${escapeHtml(card.school)}</span>
         </div>
       </li>
       <li class="clue-row">
         <span class="clue-icon"><svg class="icon" aria-hidden="true"><use href="#i-cake"></use></svg></span>
         <div>
-          <span class="clue-label">Mayoría de edad en el 25º aniversario</span>
+          <span class="clue-label">Adinez nagusia 25. urteurrenean</span>
           <span class="clue-value">${escapeHtml(card.adult)}</span>
-          <span class="clue-sub">¿Era mayor de edad cuando el centro cumplió 25 años?</span>
+          <span class="clue-sub">Adinez nagusia zen ikastetxeak 25 urte bete zituenean?</span>
         </div>
       </li>
       <li class="clue-row">
         <span class="clue-icon"><svg class="icon" aria-hidden="true"><use href="#i-shoe"></use></svg></span>
         <div>
-          <span class="clue-label">Talla de pie</span>
+          <span class="clue-label">Oinetako zenbakia</span>
           <span class="clue-value">${escapeHtml(card.shoe)}${shoeBadge}</span>
-          ${card.shoeNote ? '<span class="clue-sub">Talla &lt;40: chica (neska)</span>' : ""}
+          ${card.shoeNote ? '<span class="clue-sub">&lt;40 neurria: neska</span>' : ""}
         </div>
       </li>
       <li class="clue-row">
         <span class="clue-icon"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></span>
         <div>
-          <span class="clue-label">Color de ojos</span>
+          <span class="clue-label">Begien kolorea</span>
           <span class="clue-value">${escapeHtml(eye)}</span>
         </div>
       </li>
       <li class="clue-row">
         <span class="clue-icon"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg></span>
         <div>
-          <span class="clue-label">Afición o habilidad secreta</span>
+          <span class="clue-label">Zaletasun edo abilezia sekretua</span>
           <span class="clue-value">${escapeHtml(card.hobby)}</span>
         </div>
       </li>
       <li class="clue-row">
         <span class="clue-icon"><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg></span>
         <div>
-          <span class="clue-label">Edificio donde pasaba más horas</span>
+          <span class="clue-label">Ordu gehiago pasatzen zituen eraikina</span>
           <span class="clue-value">${escapeHtml(card.building)}</span>
-          <span class="clue-sub">A, B, C, D o E · edificios del centro</span>
+          <span class="clue-sub">A, B, C, D edo E · ikastetxeko eraikinak</span>
         </div>
       </li>`;
   }
@@ -482,11 +609,11 @@
       const n = ((state.current - 1 + i) % TOTAL) + 1;
       if (!state.answers[n]) {
         goToCard(n);
-        toast(`Ficha ${n} · sin responder`);
+        toast(`${n}. fitxa · erantzun gabe`);
         return;
       }
     }
-    toast("¡Ya has respondido todas las fichas!");
+    toast("Dagoeneko fitxa guztiak erantzun dituzu!");
     showScreen("review");
   }
 
@@ -510,9 +637,9 @@
     renderGame();
     const p = participantsByNumber.get(Number(number));
     if (movedFrom.length) {
-      toast(`${p ? p.name : number} se ha movido desde la ficha ${movedFrom.join(", ")}`, "error");
+      toast(`${p ? p.name : number} fitxatik mugitu da: ${movedFrom.join(", ")}`, "error");
     } else {
-      toast(`Ficha ${state.current} → ${p ? p.name : number}`);
+      toast(`${state.current}. fitxa → ${p ? p.name : number}`);
     }
   }
 
@@ -533,7 +660,7 @@
     });
     const list = $("#participantList");
     if (!comboItems.length) {
-      list.innerHTML = '<div class="combo-empty">No hay ningún participante con ese nombre.</div>';
+      list.innerHTML = '<div class="combo-empty">Ez dago izen horrekin bat datorren parte-hartzailerik.</div>';
     } else {
       list.innerHTML = comboItems
         .map(
@@ -607,7 +734,7 @@
         const current = c.number === state.current;
         return `
           <button type="button" class="drawer-card${done ? " done" : ""}${current ? " current" : ""}"
-            data-card="${c.number}" aria-label="Ir a la ficha ${c.number}${done ? ", respondida" : ""}">
+            data-card="${c.number}" aria-label="${c.number}. fitxara joan${done ? ", erantzunda" : ""}">
             <span class="n">${pad(c.number)}</span>
             <img src="${c.avatar}" alt="" loading="lazy">
           </button>`;
@@ -633,7 +760,7 @@
     const count = answeredCount();
     const missing = TOTAL - count;
     $("#reviewInitial").textContent = (state.name || "?").trim().charAt(0).toUpperCase();
-    $("#reviewName").textContent = state.name || "Tu nombre";
+    $("#reviewName").textContent = state.name || "Zure izena";
     $("#reviewEmail").textContent = state.email || "tu@email.com";
     $("#reviewAnswered").textContent = count;
     $("#reviewMissing").textContent = missing;
@@ -641,21 +768,21 @@
 
     const note = $("#reviewNote");
     if (state.submittedAt) {
-      note.textContent = `Enviado el ${formatDate(state.submittedAt)}. Puedes corregir y volver a enviar.`;
+      note.textContent = `Bidalita: ${formatDate(state.submittedAt)}. Zuzendu eta berriro bidali dezakezu.`;
     } else if (count === TOTAL) {
-      note.textContent = "¡Tienes las 73 fichas respondidas! Revisa y envía.";
+      note.textContent = "73 fitxak erantzunda dituzu! Berrikusi eta bidali.";
     } else if (count === 0) {
-      note.textContent = "Todavía no has respondido ninguna ficha.";
+      note.textContent = "Oraindik ez duzu fitxarik erantzun.";
     } else {
-      note.textContent = `Te quedan ${missing} fichas por responder. Puedes enviarlas igualmente o seguir jugando.`;
+      note.textContent = `${missing} fitxa geratzen zaizkizu erantzuteko. Berdin bidal ditzakezu edo jolasten jarraitu.`;
     }
 
     const submitBtn = $("#btnSubmit");
     submitBtn.disabled = isClosed() || count === 0;
     if (isClosed()) {
-      submitBtn.textContent = "Plazo cerrado";
+      submitBtn.textContent = "Epea itxita";
     } else {
-      submitBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg> Enviar respuestas';
+      submitBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg> Bidali erantzunak';
     }
 
     renderReviewGrid();
@@ -678,8 +805,8 @@
             <img src="${c.avatar}" alt="" loading="lazy">
             <span class="review-item-info">
               <span class="review-item-num">FICHA ${pad(c.number)}</span>
-              <span class="review-item-name">${escapeHtml(p ? p.name : "Sin responder")}</span>
-              <span class="review-item-answer">${p ? "Elegida" : "Pendiente"}</span>
+              <span class="review-item-name">${escapeHtml(p ? p.name : "Erantzun gabe")}</span>
+              <span class="review-item-answer">${p ? "Aukeratua" : "Egiteke"}</span>
             </span>
           </button>`;
       })
@@ -688,7 +815,7 @@
 
   function openSubmitDialog() {
     if (isClosed()) {
-      toast("El plazo ha terminado. No se pueden enviar respuestas.", "error");
+      toast("Epea amaitu da. Ezin dira erantzunak bidali.", "error");
       return;
     }
     if (!state.name || !state.email) {
@@ -698,13 +825,13 @@
     const count = answeredCount();
     const missing = [];
     for (let i = 1; i <= TOTAL; i++) if (!state.answers[i]) missing.push(i);
-    $("#submitLead").textContent = `Has respondido ${count} de ${TOTAL} fichas.`;
+    $("#submitLead").textContent = `73 fitxatik ${count} erantzun dituzu.`;
     const box = $("#submitMissingBox");
     if (missing.length) {
       box.hidden = false;
       const preview = missing.slice(0, 10).map(pad).join(", ");
       $("#submitMissingText").textContent =
-        `Fichas ${preview}${missing.length > 10 ? "…" : ""}. Si las envías así, esas fichas quedarán sin respuesta.`;
+        `Fitxak: ${preview}${missing.length > 10 ? "…" : ""}. Horrela bidaliz gero, fitxa horiek erantzun gabe geratuko dira.`;
     } else {
       box.hidden = true;
     }
@@ -713,7 +840,7 @@
 
   async function submitAnswers() {
     if (isClosed()) {
-      toast("El plazo ha terminado.", "error");
+      toast("Epea amaitu da.", "error");
       return;
     }
     const btn = $("#btnConfirmSubmit");
@@ -729,7 +856,7 @@
 
     try {
       if (!isConfigured()) {
-        throw new Error("Supabase no está configurado todavía.");
+        throw new Error("Supabase ez dago oraindik konfiguratuta.");
       }
       const res = await fetch(`${CONFIG.url.replace(/\/$/, "")}/rest/v1/rpc/submit_game`, {
         method: "POST",
@@ -746,16 +873,16 @@
           const j = await res.json();
           detail = j.message || j.error || "";
         } catch (e) {}
-        throw new Error(detail || `Error ${res.status}`);
+        throw new Error(detail || `Errorea ${res.status}`);
       }
       state.submittedAt = new Date().toISOString();
       save();
       $("#submitDialog").close();
       showScreen("done");
-      toast("Respuestas enviadas correctamente.");
+      toast("Erantzunak behar bezala bidali dira.");
     } catch (err) {
       console.error(err);
-      toast("No se ha podido enviar: " + err.message, "error");
+      toast("Ezin izan da bidali: " + err.message, "error");
       $("#submitDialog").close();
       // En local o si falla la red, ofrecemos una copia para no perder el trabajo.
       if (!isConfigured()) {
@@ -763,7 +890,7 @@
       }
     } finally {
       btn.disabled = false;
-      btn.textContent = "Sí, enviar";
+      btn.textContent = "Bai, bidali";
     }
   }
 
@@ -772,18 +899,18 @@
     $("#doneAnswered").textContent = count;
     $("#doneDate").textContent = state.submittedAt ? formatDateShort(state.submittedAt) : formatDateShort(new Date());
     $("#doneLead").textContent = isConfigured()
-      ? "Tus respuestas han llegado a la organización. Ahora toca esperar al 18 de diciembre."
-      : "Tus respuestas están guardadas en este dispositivo. La organización las revisará cuando esté configurado el envío.";
+      ? "Zure erantzunak antolakuntzara iritsi dira. Orain abenduaren 18aren zain."
+      : "Zure erantzunak gailu honetan gordeta daude. Antolakuntzak berrikusiko ditu bidalketa konfiguratuta dagoenean.";
   }
 
   function formatDate(value) {
     const d = new Date(value);
-    return d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+    return d.toLocaleDateString("eu-ES", { day: "numeric", month: "long", year: "numeric" });
   }
 
   function formatDateShort(value) {
     const d = new Date(value);
-    return d.toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+    return d.toLocaleDateString("eu-ES", { day: "numeric", month: "short" });
   }
 
   /* ------------------------------ jugador ------------------------------ */
@@ -791,13 +918,13 @@
 
   function openPlayerDialog(edit) {
     editPlayerMode = Boolean(edit);
-    $("#playerDialogTitle").textContent = edit ? "Tus datos" : "¿Cómo te llamas?";
+    $("#playerDialogTitle").textContent = edit ? "Zure datuak" : "Nola duzu izena?";
     $("#playerName").value = state.name || "";
     $("#playerEmail").value = state.email || "";
     $("#playerConsent").checked = Boolean(state.consent);
     $("#btnPlayerSave").innerHTML = edit
-      ? 'Guardar cambios <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>'
-      : 'Guardar y empezar <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>';
+      ? 'Gorde aldaketak <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>'
+      : 'Gorde eta hasi <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>';
     ["nameError", "emailError", "consentError"].forEach((id) => ($("#" + id).hidden = true));
     $("#playerName").classList.remove("invalid");
     $("#playerEmail").classList.remove("invalid");
@@ -805,7 +932,7 @@
     setTimeout(() => $("#playerName").focus(), 50);
   }
 
-  function savePlayer(e) {
+  async function savePlayer(e) {
     e.preventDefault();
     const name = $("#playerName").value.trim();
     const email = $("#playerEmail").value.trim();
@@ -833,17 +960,48 @@
     }
     if (!ok) return;
 
+    const previousEmail = state.email;
     state.name = name;
     state.email = email;
     state.consent = consent;
+
+    const button = $("#btnPlayerSave");
+    const originalButton = button.innerHTML;
+    const status = $("#playerStatus");
+    let loaded = false;
+
+    if (isConfigured()) {
+      button.disabled = true;
+      button.textContent = "Kargatzen…";
+      status.hidden = false;
+      status.classList.remove("ok");
+      status.textContent = "Email honekin gordetako erantzunak bilatzen…";
+
+      const cloud = await loadProgress(email);
+      const hasAnswers = cloud && cloud.answers && Object.keys(cloud.answers).length > 0;
+      const hasClues = cloud && cloud.peopleClues && Object.keys(cloud.peopleClues).length > 0;
+      if ((hasAnswers || hasClues) && (answeredCount() === 0 || previousEmail !== email)) {
+        applyCloudProgress(cloud);
+        loaded = true;
+        status.textContent = "Aurrerapena kargatu da. Utzi zenuen tokian jarrai dezakezu.";
+        status.classList.add("ok");
+      } else if (!hasAnswers && !hasClues) {
+        status.textContent = "Ez dago erantzunik gordeta email honekin; hutsetik hasiko zara.";
+      }
+
+      button.disabled = false;
+      button.innerHTML = originalButton;
+    }
+
     save();
     $("#playerDialog").close();
     if (editPlayerMode) {
       renderReview();
-      toast("Datos guardados");
+      if (!loaded) toast("Datuak gorde dira");
     } else {
       showScreen("game");
     }
+    if (loaded) toast("Aurrerapena kargatu da");
   }
 
   /* ------------------------------ copia de seguridad ------------------------------ */
@@ -863,10 +1021,10 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `zein-da-zein-respuestas-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `zein-da-zein-erantzunak-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast("Copia descargada");
+    toast("Kopia deskargatu da");
   }
 
   function restoreBackup(file) {
@@ -874,7 +1032,7 @@
     reader.onload = () => {
       try {
         const data = JSON.parse(reader.result);
-        if (!data || typeof data.answers !== "object") throw new Error("Archivo no válido");
+        if (!data || typeof data.answers !== "object") throw new Error("Fitxategia ez da baliozkoa");
         state.answers = data.answers;
         if (data.peopleClues && typeof data.peopleClues === "object") state.peopleClues = data.peopleClues;
         if (data.name) state.name = data.name;
@@ -883,9 +1041,9 @@
         if (data.current) state.current = Math.min(Math.max(Number(data.current), 1), TOTAL);
         save();
         renderReview();
-        toast("Copia cargada correctamente");
+        toast("Kopia behar bezala kargatu da");
       } catch (e) {
-        toast("No se ha podido leer el archivo.", "error");
+        toast("Ezin izan da fitxategia irakurri.", "error");
       }
     };
     reader.readAsText(file);
@@ -900,9 +1058,12 @@
   }
 
   function filterOptionLabel(dim, value) {
-    if (dim.key === "status") return value === "respondida" ? "Respondida" : "Sin responder";
+    if (dim.key === "status") return value === "respondida" ? "Erantzunda" : "Erantzun gabe";
     if (dim.key === "adult") return value === "BAI" ? "Bai" : value === "EZ" ? "Ez" : value;
     if (dim.key === "eyes") return value ? value.charAt(0) + value.slice(1).toLowerCase() : "";
+    if (dim.key === "town" && value === "Sin pueblo") return "Herri gabea";
+    if (dim.key === "neska" && value === "Sí") return "Bai";
+    if (dim.key === "neska" && value === "No") return "Ez";
     return value;
   }
 
@@ -919,7 +1080,7 @@
             <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
           </summary>
           <div class="filter-menu">
-            ${searchable ? `<input class="filter-search" type="search" placeholder="Buscar ${dim.label.toLowerCase()}…" data-search="${dim.key}">` : ""}
+            ${searchable ? `<input class="filter-search" type="search" placeholder="Bilatu ${dim.label.toLowerCase()}…" data-search="${dim.key}">` : ""}
             <div class="filter-options">
               ${opts.map((value) => `
                 <label class="filter-option" data-text="${escapeHtml(normalize(filterOptionLabel(dim, value)))}">
@@ -927,7 +1088,7 @@
                   <span>${escapeHtml(filterOptionLabel(dim, value))}</span>
                 </label>`).join("")}
             </div>
-            <button class="filter-clear" type="button" data-clear-dim="${dim.key}">Quitar selección</button>
+            <button class="filter-clear" type="button" data-clear-dim="${dim.key}">Kendu hautaketa</button>
           </div>
         </details>`;
     }).join("");
@@ -967,6 +1128,7 @@
 
   function renderBoard() {
     renderFilterBar();
+    $$("#filterBar details").forEach((d) => (d.open = false));
     $("#btnViewGrid").classList.toggle("active", boardView === "grid");
     $("#btnViewTable").classList.toggle("active", boardView === "table");
     $("#btnViewMatch").classList.toggle("active", boardView === "match");
@@ -986,15 +1148,15 @@
     } else if (boardView === "table") {
       renderBoardTable(cards);
     } else {
-      renderMatchBoard(cards);
+      renderMatchTable(cards);
     }
 
     const active = hasActiveFilters();
     $("#btnBoardReset").hidden = !active;
     $("#btnClearFilters").disabled = !active;
     $("#boardFilterSummary").textContent = active
-      ? `${activeFilterCount()} filtro${activeFilterCount() === 1 ? "" : "s"} activo${activeFilterCount() === 1 ? "" : "s"}`
-      : "Sin filtros: se ven las 73 fichas.";
+      ? `${activeFilterCount()} iragazki aktibo`
+      : "Iragazkirik gabe: 73 fitxak ikusten dira.";
     renderActiveFilters();
     updateFilterCounts();
   }
@@ -1005,7 +1167,7 @@
       : null;
     const eye = card.eyes ? card.eyes.charAt(0) + card.eyes.slice(1).toLowerCase() : "";
     const tags = [
-      card.schoolTown || "Sin pueblo",
+      card.schoolTown || "Herri gabea",
       card.adult === "BAI" ? "Bai" : "Ez",
       card.shoe + (card.shoeNote ? " · neska" : ""),
       eye,
@@ -1024,7 +1186,7 @@
           <div class="board-card-answer">
             ${person
               ? `<img src="${person.photo}" alt=""><span>${escapeHtml(person.name)}</span>`
-              : `<span class="muted">Sin responder</span>`}
+              : `<span class="muted">Erantzun gabe</span>`}
           </div>
         </div>
       </button>`;
@@ -1039,23 +1201,23 @@
       return p ? p.name : "zzzz";
     }
     if (key === "status") return state.answers[card.number] ? 0 : 1;
-    if (key === "neska") return card.shoeNote ? "Sí" : "No";
+    if (key === "neska") return card.shoeNote ? "Bai" : "Ez";
     return card[key] || "";
   }
 
   function renderBoardTable(cards) {
     const cols = [
-      { key: "number", label: "Ficha" },
-      { key: "schoolBase", label: "Escuela" },
-      { key: "schoolTown", label: "Pueblo" },
-      { key: "adult", label: "Mayoría" },
-      { key: "shoe", label: "Talla" },
+      { key: "number", label: "Fitxa" },
+      { key: "schoolBase", label: "Ikastetxea" },
+      { key: "schoolTown", label: "Herria" },
+      { key: "adult", label: "Adinez nagusia" },
+      { key: "shoe", label: "Oinetakoa" },
       { key: "neska", label: "Neska" },
-      { key: "eyes", label: "Ojos" },
-      { key: "hobby", label: "Afición" },
-      { key: "building", label: "Edificio" },
-      { key: "answer", label: "Respuesta" },
-      { key: "status", label: "Estado" },
+      { key: "eyes", label: "Begiak" },
+      { key: "hobby", label: "Zaletasuna" },
+      { key: "building", label: "Eraikina" },
+      { key: "answer", label: "Erantzuna" },
+      { key: "status", label: "Egoera" },
     ];
 
     $("#boardTableHead").innerHTML = `<tr>${cols
@@ -1093,15 +1255,15 @@
               </span>
             </td>
             <td>${escapeHtml(card.schoolBase)}</td>
-            <td>${escapeHtml(card.schoolTown || "Sin pueblo")}</td>
+            <td>${escapeHtml(card.schoolTown || "Herri gabea")}</td>
             <td>${card.adult === "BAI" ? "Bai" : "Ez"}</td>
             <td>${escapeHtml(card.shoe)}${card.shoeNote ? ' <span class="mini-tag">neska</span>' : ""}</td>
-            <td>${card.shoeNote ? "Sí" : "No"}</td>
+            <td>${card.shoeNote ? "Bai" : "Ez"}</td>
             <td>${escapeHtml(eye)}</td>
             <td class="td-long">${escapeHtml(card.hobby)}</td>
             <td>${escapeHtml(card.building)}</td>
             <td>${person ? `<span class="table-person"><img src="${person.photo}" alt="">${escapeHtml(person.name)}</span>` : '<span class="muted">—</span>'}</td>
-            <td><span class="status-pill${person ? " done" : ""}">${person ? "Respondida" : "Sin responder"}</span></td>
+            <td><span class="status-pill${person ? " done" : ""}">${person ? "Erantzunda" : "Erantzun gabe"}</span></td>
           </tr>`;
       })
       .join("");
@@ -1126,32 +1288,45 @@
     return "low";
   }
 
-  function renderMatchBoard(cards) {
-    if (matchCardNumber && !cards.some((c) => c.number === matchCardNumber)) {
-      matchCardNumber = null;
-      matchPersonNumber = null;
+  function compareSummaryHtml(card) {
+    return `
+      <div class="compare-target">
+        <img src="${card.avatar}" alt="">
+        <div class="compare-target-title"><span>Fitxa ${pad(card.number)}</span><strong>${escapeHtml(card.character)}</strong></div>
+        <div class="compare-target-clues">
+          ${CLUE_DIMS.map((dim) => `<span><b>${dim.label}</b>${escapeHtml(cardClueDisplay(card, dim))}</span>`).join("")}
+        </div>
+      </div>`;
+  }
+
+  function renderMatchTable(cards) {
+    if (!matchCardNumber || !cards.some((c) => c.number === matchCardNumber)) {
+      matchCardNumber = cards.length ? cards[0].number : null;
     }
-    const selectedCard = matchCardNumber ? cardsByNumber.get(matchCardNumber) : null;
+    const card = matchCardNumber ? cardsByNumber.get(matchCardNumber) : null;
 
     $("#matchCardsCount").textContent = cards.length;
-    $("#matchCardsGrid").innerHTML = cards
-      .map((card) => {
-        const person = state.answers[card.number]
-          ? participantsByNumber.get(Number(state.answers[card.number]))
+    $("#matchFichaStrip").innerHTML = cards
+      .map((c) => {
+        const assigned = state.answers[c.number]
+          ? participantsByNumber.get(Number(state.answers[c.number]))
           : null;
-        const selected = matchCardNumber === card.number;
         return `
-          <button type="button" class="match-card${selected ? " selected" : ""}${person ? " answered" : ""}" data-match-card="${card.number}">
-            <img src="${card.avatar}" alt="" loading="lazy">
-            <span class="match-card-num">${pad(card.number)}</span>
-            <strong>${escapeHtml(card.character)}</strong>
-            <span>${escapeHtml(card.schoolBase)}${card.schoolTown ? " · " + escapeHtml(card.schoolTown) : ""}</span>
-            <div class="match-card-answer">
-              ${person ? `<img src="${person.photo}" alt=""><span>${escapeHtml(person.name)}</span>` : '<span class="empty">Sin emparejar</span>'}
-            </div>
+          <button type="button" class="match-ficha-chip${c.number === matchCardNumber ? " selected" : ""}" data-match-card="${c.number}">
+            <img src="${c.avatar}" alt="">
+            <span class="n">${pad(c.number)}</span>
+            <strong>${escapeHtml(c.character)}</strong>
+            <small>${escapeHtml(c.schoolTown || "—")}</small>
+            ${assigned ? `<img class="assigned" src="${assigned.photo}" alt="">` : ""}
           </button>`;
       })
       .join("");
+
+    $("#matchSelectedSummary").innerHTML = card ? compareSummaryHtml(card) : "";
+
+    $("#matchTableHead").innerHTML = `<tr><th>Parte-hartzailea</th>${CLUE_DIMS.map(
+      (dim) => `<th>${dim.label}</th>`
+    ).join("")}<th>Datoz</th><th>Ekintzak</th></tr>`;
 
     const searchInput = $("#matchPeopleSearch");
     if (document.activeElement !== searchInput) searchInput.value = matchPeopleSearch;
@@ -1160,90 +1335,53 @@
     let faces = DATA.participants.map((p) => ({
       p,
       info: personClues(p.number),
-      cmp: selectedCard ? comparePersonCard(p.number, selectedCard) : null,
+      cmp: card ? comparePersonCard(p.number, card) : null,
       compatible: faceCompatible(p.number),
-      assigned: cardsForPerson(p.number),
     }));
 
     const q = normalize(matchPeopleSearch);
     if (q) faces = faces.filter((x) => normalize(x.p.name).includes(q) || String(x.p.number).includes(q));
     if (matchCompatibleOnly && hasActiveFilters()) faces = faces.filter((x) => x.compatible);
 
-    if (selectedCard) {
-      faces.sort(
-        (a, b) =>
-          b.cmp.matches - a.cmp.matches ||
-          b.cmp.known - a.cmp.known ||
-          a.p.number - b.p.number
-      );
-    } else {
-      faces.sort((a, b) => Number(b.compatible) - Number(a.compatible) || a.p.number - b.p.number);
-    }
+    faces.sort((a, b) => {
+      if (card && a.cmp && b.cmp) {
+        if (b.cmp.matches !== a.cmp.matches) return b.cmp.matches - a.cmp.matches;
+        if (b.cmp.known !== a.cmp.known) return b.cmp.known - a.cmp.known;
+      }
+      return a.p.number - b.p.number;
+    });
 
-    if (matchPersonNumber && !faces.some((x) => x.p.number === matchPersonNumber)) {
-      matchPersonNumber = null;
-    }
-
-    $("#matchFacesCount").textContent = faces.length;
-    $("#matchFacesGrid").innerHTML = faces
-      .map((x) => {
-        const selected = matchPersonNumber === x.p.number;
-        const assigned = x.assigned.length
-          ? `Ficha ${x.assigned.map((c) => c.number).join(", ")}`
-          : x.info.source === "manual"
-            ? "Con pistas"
-            : selectedCard
-              ? ""
-              : "Sin pistas";
-        const score = x.cmp
-          ? x.cmp.known
-            ? `<span class="match-face-score ${matchScoreClass(x.cmp)}">${x.cmp.matches}/${x.cmp.total}</span>`
-            : '<span class="match-face-score none">sin pistas</span>'
-          : "";
+    $("#matchEmpty").hidden = faces.length > 0;
+    $("#matchTableBody").innerHTML = faces
+      .map(({ p, cmp, info }) => {
+        const cells = CLUE_DIMS.map((dim) => {
+          const status = cmp ? cmp.cells[dim.key] : "empty";
+          const value = cmp ? cmp.values[dim.key] : "";
+          const display = value ? filterOptionLabel(dim, value) : "—";
+          const icon = status === "match" ? "✓" : status === "miss" ? "✕" : "·";
+          return `<td class="cmp-cell ${status}" title="${dim.label}: ${escapeHtml(display)}"><span>${escapeHtml(
+            display
+          )}</span><b>${icon}</b></td>`;
+        }).join("");
         return `
-          <button type="button" class="match-face${selected ? " selected" : ""}${x.compatible ? "" : " conflict"}" data-match-person="${x.p.number}">
-            <img src="${x.p.photo}" alt="Foto de ${escapeHtml(x.p.name)}" loading="lazy">
-            <span class="match-face-num">${pad(x.p.number)}</span>
-            <strong>${escapeHtml(x.p.name)}</strong>
-            <small>${escapeHtml(assigned)}</small>
-            ${score}
-          </button>`;
+          <tr data-person="${p.number}">
+            <td class="cmp-person">
+              <img src="${p.photo}" alt="" loading="lazy">
+              <div><b>${pad(p.number)}</b><span>${escapeHtml(p.name)}</span><small>${escapeHtml(
+                clueSourceLabel(cmp || info)
+              )}</small></div>
+            </td>
+            ${cells}
+            <td class="cmp-score"><strong>${cmp ? `${cmp.matches}/${cmp.total}` : "—"}</strong><small>${
+              cmp ? `${cmp.known} daturekin` : ""
+            }</small></td>
+            <td class="cmp-actions">
+              <button class="btn-mini" type="button" data-edit-clues="${p.number}">Pistak</button>
+              <button class="btn-mini primary" type="button" data-pair-person="${p.number}">Parekatu</button>
+            </td>
+          </tr>`;
       })
       .join("");
-
-    $("#matchContext").textContent = selectedCard
-      ? `Ficha ${pad(selectedCard.number)} · ${selectedCard.character}: elige una cara. ${faces.length} caras visibles.`
-      : "Elige una ficha de la izquierda para empezar.";
-    renderMatchBar(selectedCard);
-  }
-
-  function renderMatchBar(card) {
-    const bar = $("#matchPairBar");
-    if (!matchPersonNumber) {
-      bar.hidden = true;
-      return;
-    }
-    const person = participantsByNumber.get(matchPersonNumber);
-    if (!person) {
-      bar.hidden = true;
-      return;
-    }
-    bar.hidden = false;
-    const pairButton = $("#btnPair");
-    pairButton.disabled = !card;
-    if (!card) {
-      $("#matchPairInfo").innerHTML = `
-        <span>Cara: ${escapeHtml(person.name)}</span>
-        <small>Elige una ficha para emparejar o edita sus pistas.</small>`;
-      return;
-    }
-    const cmp = comparePersonCard(person.number, card);
-    const detail = cmp.known
-      ? `${cmp.matches}/${cmp.total} pistas coinciden · ${cmp.known} con dato`
-      : "Sin pistas guardadas para comparar";
-    $("#matchPairInfo").innerHTML = `
-      <span>Ficha ${pad(card.number)} · ${escapeHtml(card.character)} <b class="pair-arrow">↔</b> ${escapeHtml(person.name)}</span>
-      <small>${detail}</small>`;
   }
 
   function renderActiveFilters() {
@@ -1290,7 +1428,7 @@
     $("#peopleContext").hidden = !peopleContextCard;
     if (peopleContextCard) {
       const card = cardsByNumber.get(peopleContextCard);
-      $("#peopleContextText").textContent = `Eligiendo cara para la ficha ${card.number} · ${card.character}`;
+      $("#peopleContextText").textContent = `${card.number}. fitxaren aurpegia aukeratzen · ${card.character}`;
     }
 
     $("#peopleGrid").innerHTML = list
@@ -1300,12 +1438,12 @@
           state.peopleClues[p.number] &&
           Object.values(state.peopleClues[p.number]).some((v) => String(v || "").trim());
         const badges = [];
-        if (cards.length) badges.push(cards.length === 1 ? `Ficha ${cards[0].number}` : `${cards.length} fichas`);
-        if (manual) badges.push("Pistas");
+        if (cards.length) badges.push(cards.length === 1 ? `${cards[0].number}. fitxa` : `${cards.length} fitxa`);
+        if (manual) badges.push("Pistak");
         return `
           <button type="button" class="person-card${Number(state.answers[state.current]) === p.number ? " selected" : ""}" data-person="${p.number}">
             <div class="person-photo">
-              <img src="${p.photo}" alt="Foto de ${escapeHtml(p.name)}" loading="lazy">
+              <img src="${p.photo}" alt="Argazkia: ${escapeHtml(p.name)}" loading="lazy">
               <span class="person-num">${pad(p.number)}</span>
             </div>
             <strong>${escapeHtml(p.name)}</strong>
@@ -1321,13 +1459,13 @@
     personDialogNumber = Number(number);
     peopleContextCard = contextCard ? Number(contextCard) : null;
     $("#personDialogPhoto").src = person.photo;
-    $("#personDialogPhoto").alt = `Foto de ${person.name}`;
-    $("#personDialogNumber").textContent = `Nº ${person.number}`;
+    $("#personDialogPhoto").alt = `Argazkia: ${person.name}`;
+    $("#personDialogNumber").textContent = `Zk. ${person.number}`;
     $("#personDialogName").textContent = person.name;
 
     const info = personClues(person.number);
-    const extra = info.cards.length > 1 ? ` · ${info.cards.length} fichas asignadas` : "";
-    $("#personDialogMeta").textContent = `${clueSourceLabel(info)}${extra}. Foto facilitada por la organización.`;
+    const extra = info.cards.length > 1 ? ` · ${info.cards.length} fitxa esleituta` : "";
+    $("#personDialogMeta").textContent = `${clueSourceLabel(info)}${extra}. Antolakuntzak emandako argazkia.`;
     $("#personDialogClues").innerHTML = CLUE_DIMS.map((dim) => {
       const value = info.values[dim.key] || "";
       return `<span class="person-clue${value ? "" : " empty"}"><b>${dim.label}</b>${escapeHtml(
@@ -1339,7 +1477,7 @@
     if (peopleContextCard) {
       const card = cardsByNumber.get(peopleContextCard);
       assign.hidden = false;
-      assign.textContent = `Asignar a la ficha ${card.number} · ${card.character}`;
+      assign.textContent = `Esleitu ${card.number}. fitxari · ${card.character}`;
     } else {
       assign.hidden = true;
     }
@@ -1361,9 +1499,9 @@
       renderGame();
     }
     if (movedFrom.length) {
-      toast(`${person.name} se ha movido desde la ficha ${movedFrom.join(", ")}`, "error");
+      toast(`${person.name} fitxatik mugitu da: ${movedFrom.join(", ")}`, "error");
     } else {
-      toast(`Ficha ${cardNumber} → ${person.name}`);
+      toast(`${cardNumber}. fitxa → ${person.name}`);
     }
   }
 
@@ -1396,16 +1534,9 @@
     select.value = String(compareCardNumber);
     const card = cardsByNumber.get(compareCardNumber);
 
-    $("#compareCardSummary").innerHTML = `
-      <div class="compare-target">
-        <img src="${card.avatar}" alt="">
-        <div class="compare-target-title"><span>Ficha ${pad(card.number)}</span><strong>${escapeHtml(card.character)}</strong></div>
-        <div class="compare-target-clues">
-          ${CLUE_DIMS.map((dim) => `<span><b>${dim.label}</b>${escapeHtml(cardClueDisplay(card, dim))}</span>`).join("")}
-        </div>
-      </div>`;
+    $("#compareCardSummary").innerHTML = compareSummaryHtml(card);
 
-    $("#compareTableHead").innerHTML = `<tr><th>Participante</th>${CLUE_DIMS.map(
+    $("#compareTableHead").innerHTML = `<tr><th>Parte-hartzailea</th>${CLUE_DIMS.map(
       (dim) => `<th>${dim.label}</th>`
     ).join("")}<th>Coinciden</th><th>Acciones</th></tr>`;
 
@@ -1445,10 +1576,10 @@
               )}</small></div>
             </td>
             ${cells}
-            <td class="cmp-score"><strong>${cmp.matches}/${cmp.total}</strong><small>${cmp.known} con dato</small></td>
+            <td class="cmp-score"><strong>${cmp.matches}/${cmp.total}</strong><small>${cmp.known} daturekin</small></td>
             <td class="cmp-actions">
-              <button class="btn-mini" type="button" data-edit-clues="${p.number}">Pistas</button>
-              <button class="btn-mini primary" type="button" data-assign-to="${p.number}">Asignar</button>
+              <button class="btn-mini" type="button" data-edit-clues="${p.number}">Pistak</button>
+              <button class="btn-mini primary" type="button" data-assign-to="${p.number}">Esleitu</button>
             </td>
           </tr>`;
       })
@@ -1472,17 +1603,17 @@
 
     $("#cluesPersonHead").innerHTML = `
       <img src="${person.photo}" alt="">
-      <div><strong>${escapeHtml(person.name)}</strong><span>Nº ${person.number} · ${escapeHtml(
+      <div><strong>${escapeHtml(person.name)}</strong><span>Zk. ${person.number} · ${escapeHtml(
         clueSourceLabel(info)
       )}</span></div>`;
 
-    fillClueSelect("clueSchool", dimOptions(CLUE_DIMS[0]), info.values.school, "— Sin dato —");
-    fillClueSelect("clueTown", dimOptions(CLUE_DIMS[1]), info.values.town, "— Sin dato —");
-    fillClueSelect("clueAdult", ["BAI", "EZ"], info.values.adult, "— Sin dato —");
-    fillClueSelect("clueShoe", ["<40", "41-43", ">43"], info.values.shoe, "— Sin dato —");
-    fillClueSelect("clueNeska", ["Sí", "No"], info.values.neska, "— Sin dato —");
-    fillClueSelect("clueEyes", dimOptions(CLUE_DIMS[5]), info.values.eyes, "— Sin dato —");
-    fillClueSelect("clueBuilding", dimOptions(CLUE_DIMS[7]), info.values.building, "— Sin dato —");
+    fillClueSelect("clueSchool", dimOptions(CLUE_DIMS[0]), info.values.school, "— Daturik gabe —");
+    fillClueSelect("clueTown", dimOptions(CLUE_DIMS[1]), info.values.town, "— Daturik gabe —");
+    fillClueSelect("clueAdult", ["BAI", "EZ"], info.values.adult, "— Daturik gabe —");
+    fillClueSelect("clueShoe", ["<40", "41-43", ">43"], info.values.shoe, "— Daturik gabe —");
+    fillClueSelect("clueNeska", ["Bai", "Ez"], info.values.neska, "— Daturik gabe —");
+    fillClueSelect("clueEyes", dimOptions(CLUE_DIMS[5]), info.values.eyes, "— Daturik gabe —");
+    fillClueSelect("clueBuilding", dimOptions(CLUE_DIMS[7]), info.values.building, "— Daturik gabe —");
 
     $("#clueHobby").value = info.values.hobby || "";
     $("#hobbyOptions").innerHTML = uniqueValues(DATA.cards.map((c) => c.hobby))
@@ -1491,7 +1622,7 @@
 
     const copy = $("#btnCopyCardClues");
     copy.hidden = !info.cards.length;
-    copy.textContent = info.cards.length ? `Copiar de la ficha ${info.cards[0].number}` : "Copiar de su ficha";
+    copy.textContent = info.cards.length ? `Kopiatu ${info.cards[0].number}. fitxatik` : "Kopiatu bere fitxatik";
     $("#btnDeleteClues").hidden = info.source !== "manual";
     $("#cluesDialog").showModal();
   }
@@ -1510,7 +1641,7 @@
     save();
     $("#cluesDialog").close();
     refreshAfterCluesChange();
-    toast(hasAny ? "Pistas guardadas" : "Pistas borradas");
+    toast(hasAny ? "Pistak gorde dira" : "Pistak ezabatu dira");
   }
 
   function deleteClues() {
@@ -1519,7 +1650,7 @@
     save();
     $("#cluesDialog").close();
     refreshAfterCluesChange();
-    toast("Pistas borradas");
+    toast("Pistak ezabatu dira");
   }
 
   function copyCardClues() {
@@ -1527,15 +1658,15 @@
     const info = personClues(cluesPersonNumber);
     if (!info.cards.length) return;
     const values = cluesFromCard(info.cards[0]);
-    fillClueSelect("clueSchool", dimOptions(CLUE_DIMS[0]), values.school, "— Sin dato —");
-    fillClueSelect("clueTown", dimOptions(CLUE_DIMS[1]), values.town, "— Sin dato —");
-    fillClueSelect("clueAdult", ["BAI", "EZ"], values.adult, "— Sin dato —");
-    fillClueSelect("clueShoe", ["<40", "41-43", ">43"], values.shoe, "— Sin dato —");
-    fillClueSelect("clueNeska", ["Sí", "No"], values.neska, "— Sin dato —");
-    fillClueSelect("clueEyes", dimOptions(CLUE_DIMS[5]), values.eyes, "— Sin dato —");
-    fillClueSelect("clueBuilding", dimOptions(CLUE_DIMS[7]), values.building, "— Sin dato —");
+    fillClueSelect("clueSchool", dimOptions(CLUE_DIMS[0]), values.school, "— Daturik gabe —");
+    fillClueSelect("clueTown", dimOptions(CLUE_DIMS[1]), values.town, "— Daturik gabe —");
+    fillClueSelect("clueAdult", ["BAI", "EZ"], values.adult, "— Daturik gabe —");
+    fillClueSelect("clueShoe", ["<40", "41-43", ">43"], values.shoe, "— Daturik gabe —");
+    fillClueSelect("clueNeska", ["Bai", "Ez"], values.neska, "— Daturik gabe —");
+    fillClueSelect("clueEyes", dimOptions(CLUE_DIMS[5]), values.eyes, "— Daturik gabe —");
+    fillClueSelect("clueBuilding", dimOptions(CLUE_DIMS[7]), values.building, "— Daturik gabe —");
     $("#clueHobby").value = values.hobby || "";
-    toast("Pistas copiadas. Pulsa «Guardar pistas».");
+    toast("Pistak kopiatu dira. Sakatu «Gorde pistak».");
   }
 
   function refreshAfterCluesChange() {
@@ -1655,43 +1786,31 @@
     });
 
     // Emparejar
-    $("#matchCardsGrid").addEventListener("click", (e) => {
-      const card = e.target.closest("[data-match-card]");
-      if (!card) return;
-      matchCardNumber = Number(card.dataset.matchCard);
-      renderMatchBoard(filteredCards());
+    $("#matchFichaStrip").addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-match-card]");
+      if (!chip) return;
+      matchCardNumber = Number(chip.dataset.matchCard);
+      renderMatchTable(filteredCards());
     });
-    $("#matchFacesGrid").addEventListener("click", (e) => {
-      const face = e.target.closest("[data-match-person]");
-      if (!face) return;
-      matchPersonNumber = Number(face.dataset.matchPerson);
-      renderMatchBoard(filteredCards());
+    $("#matchTableBody").addEventListener("click", (e) => {
+      const edit = e.target.closest("[data-edit-clues]");
+      if (edit) {
+        openCluesDialog(Number(edit.dataset.editClues));
+        return;
+      }
+      const pair = e.target.closest("[data-pair-person]");
+      if (pair && matchCardNumber) {
+        assignPerson(Number(pair.dataset.pairPerson), matchCardNumber, true);
+        renderMatchTable(filteredCards());
+      }
     });
     $("#matchCompatibleOnly").addEventListener("change", (e) => {
       matchCompatibleOnly = e.target.checked;
-      renderMatchBoard(filteredCards());
+      renderMatchTable(filteredCards());
     });
     $("#matchPeopleSearch").addEventListener("input", (e) => {
       matchPeopleSearch = e.target.value;
-      renderMatchBoard(filteredCards());
-    });
-    $("#btnPair").addEventListener("click", () => {
-      if (!matchCardNumber || !matchPersonNumber) return;
-      assignPerson(matchPersonNumber, matchCardNumber, true);
-      matchCardNumber = null;
-      matchPersonNumber = null;
-      renderBoardResults();
-    });
-    $("#btnPairClues").addEventListener("click", () => {
-      if (matchPersonNumber) openCluesDialog(matchPersonNumber);
-    });
-    $("#btnPairCancel").addEventListener("click", () => {
-      matchCardNumber = null;
-      matchPersonNumber = null;
-      renderBoardResults();
-    });
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".filter")) $$("#filterBar details").forEach((d) => (d.open = false));
+      renderMatchTable(filteredCards());
     });
 
     // Caras
@@ -1769,7 +1888,7 @@
     $("#btnCopyCardClues").addEventListener("click", copyCardClues);
     $("#clueShoe").addEventListener("change", (e) => {
       if ($("#clueNeska").value) return;
-      $("#clueNeska").value = e.target.value === "<40" ? "Sí" : e.target.value ? "No" : "";
+      $("#clueNeska").value = e.target.value === "<40" ? "Bai" : e.target.value ? "Ez" : "";
     });
 
     $("#cardsGrid").addEventListener("click", (e) => {
@@ -1807,6 +1926,14 @@
     $("#btnConfirmSubmit").addEventListener("click", submitAnswers);
     $("#btnEditPlayer").addEventListener("click", () => openPlayerDialog(true));
     $("#btnDownload").addEventListener("click", downloadBackup);
+    $("#btnSyncNow").addEventListener("click", async () => {
+      if (!state.email) {
+        toast("Idatzi lehenengo zure emaila.", "error");
+        return;
+      }
+      const ok = await saveProgressNow();
+      toast(ok ? "Aurrerapena sinkronizatu da" : "Ezin izan da sinkronizatu", ok ? "" : "error");
+    });
     $("#fileRestore").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (file) restoreBackup(file);
@@ -1872,6 +1999,18 @@
     } else {
       showScreen("home");
     }
+    syncFromCloud().then((loaded) => {
+      if (!loaded) return;
+      renderHome();
+      if (!$("#screen-game").hidden) renderGame();
+      if (!$("#screen-review").hidden) renderReview();
+      if (!$("#screen-board").hidden) renderBoard();
+      if (!$("#screen-people").hidden) renderPeople();
+      if (!$("#screen-compare").hidden) renderCompare();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && state.email) saveProgressNow();
+    });
   }
 
   init();

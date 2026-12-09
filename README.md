@@ -8,8 +8,10 @@ Juego web del concurso «Zein da Zein?» de Zubieta: 73 caricaturas, 73 particip
 - **QR para carteles**: `qr-zein-da-zein.png`.
 
 - **Web**: HTML/CSS/JS estático (sin build de Node), generado con Python.
+- **Idioma**: interfaz en euskera.
 - **Datos**: extraídos de los PDF originales con PyMuPDF.
 - **Envíos**: Supabase (Postgres + RPC segura).
+- **Progreso**: se guarda por email en Supabase y se recupera al entrar desde otro dispositivo.
 - **Publicación**: GitHub Pages desde `docs/`.
 
 ## Estructura
@@ -37,6 +39,7 @@ build.py             genera docs/ a partir de data/game.json
 - **Tablero** con vista de cuadrícula, tabla tipo Excel y modo **Emparejar**. Filtros combinables por escuela, pueblo, mayoría de edad, talla, `neska`, ojos, afición, edificio y estado. En «Emparejar» se ven las fichas filtradas y las caras a la vez, con la puntuación de coincidencia de cada cara respecto a la ficha seleccionada.
 - **Caras**: galería de los 73 participantes con foto real, nombre y número. Se pueden asignar directamente a la ficha actual.
 - **Comparar pistas**: cada nombre puede tener sus 8 pistas (las 6 originales + pueblo y `neska`). La tabla compara esas pistas con cualquier ficha y marca coincidencias en verde y fallos en rojo.
+- **Sincronización por email**: al poner el mismo correo en otro PC se cargan respuestas, pistas manuales y la ficha actual.
 - **Copia de seguridad** en JSON con respuestas, pistas manuales y datos del jugador.
 
 Las pistas manuales de los nombres se guardan en `localStorage` (`state.peopleClues`) y también se incluyen en la copia de seguridad.
@@ -58,13 +61,18 @@ Abre `http://localhost:8080`.
 3. Copia **Project URL** y **anon public key** en `docs/assets/config.js`.
 4. Vuelve a ejecutar `build.py` (o edita el archivo directamente) y publica.
 
-Los envíos se guardan en `public.submissions`. La tabla tiene RLS activado y no es accesible con la clave anon: solo se escribe a través de la función `submit_game`, que valida el plazo (17/12/2026 23:59, hora peninsular) y los datos.
+Los envíos se guardan en `public.submissions`. El progreso se guarda en `public.progress`, con una fila por email. Ambas tablas tienen RLS activado y no son accesibles con la clave anon: solo se escriben a través de `submit_game`, `save_progress` y `load_progress`. La función de envío valida el plazo (17/12/2026 23:59, hora peninsular) y los datos.
 
 Para corregir a mano:
 
 ```sql
 select id, player_name, email, answered_count, updated_at, answers
 from public.submissions
+order by updated_at desc;
+
+-- Progreso guardado por email
+select email, player_name, current_card, updated_at
+from public.progress
 order by updated_at desc;
 ```
 
