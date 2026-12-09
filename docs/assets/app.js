@@ -189,19 +189,20 @@
 
   async function syncFromCloud() {
     if (!state.email || !isConfigured()) return false;
-    if (answeredCount() > 0) {
-      queueCloudSave();
+    const localCount = answeredCount();
+    const data = await loadProgress(state.email);
+    if (!data) {
+      if (localCount > 0) queueCloudSave();
       return false;
     }
-    const data = await loadProgress(state.email);
-    if (!data) return false;
-    const hasAnswers = data.answers && Object.keys(data.answers).length > 0;
+    const cloudCount = data.answers ? Object.keys(data.answers).length : 0;
     const hasClues = data.peopleClues && Object.keys(data.peopleClues).length > 0;
-    if (hasAnswers || hasClues) {
+    if (cloudCount > localCount || (localCount === 0 && (cloudCount > 0 || hasClues))) {
       applyCloudProgress(data);
       toast("Aurrerapena kargatu da");
       return true;
     }
+    if (localCount > 0) queueCloudSave();
     return false;
   }
 
@@ -978,9 +979,10 @@
       status.textContent = "Email honekin gordetako erantzunak bilatzen…";
 
       const cloud = await loadProgress(email);
-      const hasAnswers = cloud && cloud.answers && Object.keys(cloud.answers).length > 0;
+      const cloudCount = cloud && cloud.answers ? Object.keys(cloud.answers).length : 0;
+      const hasAnswers = cloudCount > 0;
       const hasClues = cloud && cloud.peopleClues && Object.keys(cloud.peopleClues).length > 0;
-      if ((hasAnswers || hasClues) && (answeredCount() === 0 || previousEmail !== email)) {
+      if ((hasAnswers || hasClues) && (answeredCount() === 0 || previousEmail !== email || cloudCount > answeredCount())) {
         applyCloudProgress(cloud);
         loaded = true;
         status.textContent = "Aurrerapena kargatu da. Utzi zenuen tokian jarrai dezakezu.";
