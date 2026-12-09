@@ -5,6 +5,7 @@ Juego web del concurso «Zein da Zein?» de Zubieta: 73 caricaturas, 73 particip
 - **Web publicada**: <https://irjrubiolhusurbil.github.io/zein-da-zein/>
 - **Repositorio**: <https://github.com/irjrubiolhusurbil/zein-da-zein>
 - **Supabase**: proyecto `zein-da-zein` (región `eu-west-1`).
+- **QR para carteles**: `qr-zein-da-zein.png`.
 
 - **Web**: HTML/CSS/JS estático (sin build de Node), generado con Python.
 - **Datos**: extraídos de los PDF originales con PyMuPDF.
