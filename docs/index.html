@@ -144,7 +144,7 @@
           <article class="explore-card">
             <div class="explore-icon"><svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg></div>
             <h3>Tablero de pistas</h3>
-            <p>Una vista tipo Excel con las 73 fichas y sus seis pistas. Filtra por escuela, pueblo, talla, ojos, afición o edificio, combinando varios filtros.</p>
+            <p>Una vista tipo Excel con las 73 fichas y sus seis pistas. Filtra por escuela, pueblo, talla, ojos, afición o edificio, combinando varios filtros. En la vista «Emparejar» ves las fichas y las caras a la vez.</p>
             <button class="btn btn-soft" id="btnExploreBoard" type="button">Abrir el tablero <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
           </article>
           <article class="explore-card explore-card-photo">
@@ -296,6 +296,7 @@
           <div class="view-toggle" role="group" aria-label="Vista del tablero">
             <button class="active" id="btnViewGrid" type="button"><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg> Cuadrícula</button>
             <button id="btnViewTable" type="button"><svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg> Tabla</button>
+            <button id="btnViewMatch" type="button"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> Emparejar</button>
           </div>
           <button class="btn btn-soft btn-small" id="btnClearFilters" type="button">
             <svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg> Limpiar filtros
@@ -325,6 +326,46 @@
           <thead id="boardTableHead"></thead>
           <tbody id="boardTableBody"></tbody>
         </table>
+      </div>
+
+      <div class="match-board" id="matchBoard" hidden>
+        <section class="match-panel">
+          <div class="match-panel-head">
+            <h2>Fichas <span id="matchCardsCount">0</span></h2>
+            <span>Elige una ficha</span>
+          </div>
+          <div class="match-cards-grid" id="matchCardsGrid"></div>
+        </section>
+
+        <section class="match-panel">
+          <div class="match-panel-head">
+            <h2>Caras <span id="matchFacesCount">0</span></h2>
+            <span>Elige una cara</span>
+          </div>
+          <div class="match-tools">
+            <div class="search-pill">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input id="matchPeopleSearch" type="search" placeholder="Buscar cara por nombre o número…" autocomplete="off">
+            </div>
+            <label class="check-inline">
+              <input type="checkbox" id="matchCompatibleOnly" checked>
+              <span>Ocultar caras incompatibles con el filtro</span>
+            </label>
+          </div>
+          <div class="match-context" id="matchContext">Elige una ficha de la izquierda para empezar.</div>
+          <div class="match-faces-grid" id="matchFacesGrid"></div>
+        </section>
+
+        <div class="match-pair-bar" id="matchPairBar" hidden>
+          <div class="match-pair-info" id="matchPairInfo"></div>
+          <div class="match-pair-actions">
+            <button class="btn btn-cream btn-small" id="btnPair" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Emparejar
+            </button>
+            <button class="btn btn-soft btn-small" id="btnPairClues" type="button">Pistas</button>
+            <button class="btn btn-soft btn-small" id="btnPairCancel" type="button">Cancelar</button>
+          </div>
+        </div>
       </div>
 
       <div class="board-empty" id="boardEmpty" hidden>
@@ -550,7 +591,7 @@
       <div class="help-steps">
         <div><span>1</span><p>Mira la caricatura y el número de la ficha. El nombre del personaje (Roger, Sophie, Anita…) es inventado: no busques a alguien que se llame así.</p></div>
         <div><span>2</span><p>Lee las seis pistas: escuela y pueblo, mayoría de edad en el 25º aniversario, talla de pie, color de ojos, afición y edificio del centro. Las tallas «<40» llevan la indicación «neska» (chica).</p></div>
-        <div><span>3</span><p>¿Atascado? Abre el <strong>Tablero</strong> y combina filtros por pistas, entra en <strong>Caras</strong> para ver las fotos y asignar directamente a la ficha actual, o usa <strong>Comparar pistas</strong> para enfrentar las pistas de un nombre con una ficha.</p></div>
+        <div><span>3</span><p>¿Atascado? Abre el <strong>Tablero</strong> y combina filtros por pistas. En <strong>Emparejar</strong> ves las fichas filtradas y las caras a la vez; selecciona una ficha y una cara para unirlas. También puedes usar <strong>Comparar pistas</strong> para enfrentar las pistas de un nombre con una ficha.</p></div>
         <div><span>4</span><p>Elige de la lista a la persona que creas que es. Si no lo tienes claro, deja la ficha para el final: puedes ir a cualquier ficha desde el botón «Fichas».</p></div>
         <div><span>5</span><p>Todo se guarda en tu dispositivo. Cuando termines, envía tus respuestas. Podrás corregirlas hasta el 17 de diciembre.</p></div>
       </div>

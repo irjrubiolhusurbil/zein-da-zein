@@ -26,6 +26,10 @@
   let boardView = "grid";
   let boardSort = { key: "number", dir: "asc" };
   let filterBarReady = false;
+  let matchCardNumber = null;
+  let matchPersonNumber = null;
+  let matchCompatibleOnly = true;
+  let matchPeopleSearch = "";
   let peopleContextCard = null;
   let personDialogNumber = null;
   let cluesPersonNumber = null;
@@ -965,6 +969,7 @@
     renderFilterBar();
     $("#btnViewGrid").classList.toggle("active", boardView === "grid");
     $("#btnViewTable").classList.toggle("active", boardView === "table");
+    $("#btnViewMatch").classList.toggle("active", boardView === "match");
     renderBoardResults();
   }
 
@@ -974,11 +979,14 @@
     $("#boardEmpty").hidden = cards.length > 0;
     $("#boardGrid").hidden = boardView !== "grid" || cards.length === 0;
     $("#boardTableWrap").hidden = boardView !== "table" || cards.length === 0;
+    $("#matchBoard").hidden = boardView !== "match" || cards.length === 0;
 
     if (boardView === "grid") {
       $("#boardGrid").innerHTML = cards.map(boardCardHtml).join("");
-    } else {
+    } else if (boardView === "table") {
       renderBoardTable(cards);
+    } else {
+      renderMatchBoard(cards);
     }
 
     const active = hasActiveFilters();
@@ -1097,6 +1105,145 @@
           </tr>`;
       })
       .join("");
+  }
+
+  function faceCompatible(number) {
+    const info = personClues(number);
+    return FILTER_DIMS.every((dim) => {
+      if (dim.key === "status") return true;
+      const set = boardFilters[dim.key];
+      if (!set || !set.size) return true;
+      const value = info.values[dim.key];
+      if (!value) return true; // sin dato: no se descarta
+      return set.has(value);
+    });
+  }
+
+  function matchScoreClass(cmp) {
+    if (!cmp.known) return "none";
+    if (cmp.matches >= 6) return "good";
+    if (cmp.matches >= 3) return "mid";
+    return "low";
+  }
+
+  function renderMatchBoard(cards) {
+    if (matchCardNumber && !cards.some((c) => c.number === matchCardNumber)) {
+      matchCardNumber = null;
+      matchPersonNumber = null;
+    }
+    const selectedCard = matchCardNumber ? cardsByNumber.get(matchCardNumber) : null;
+
+    $("#matchCardsCount").textContent = cards.length;
+    $("#matchCardsGrid").innerHTML = cards
+      .map((card) => {
+        const person = state.answers[card.number]
+          ? participantsByNumber.get(Number(state.answers[card.number]))
+          : null;
+        const selected = matchCardNumber === card.number;
+        return `
+          <button type="button" class="match-card${selected ? " selected" : ""}${person ? " answered" : ""}" data-match-card="${card.number}">
+            <img src="${card.avatar}" alt="" loading="lazy">
+            <span class="match-card-num">${pad(card.number)}</span>
+            <strong>${escapeHtml(card.character)}</strong>
+            <span>${escapeHtml(card.schoolBase)}${card.schoolTown ? " · " + escapeHtml(card.schoolTown) : ""}</span>
+            <div class="match-card-answer">
+              ${person ? `<img src="${person.photo}" alt=""><span>${escapeHtml(person.name)}</span>` : '<span class="empty">Sin emparejar</span>'}
+            </div>
+          </button>`;
+      })
+      .join("");
+
+    const searchInput = $("#matchPeopleSearch");
+    if (document.activeElement !== searchInput) searchInput.value = matchPeopleSearch;
+    $("#matchCompatibleOnly").checked = matchCompatibleOnly;
+
+    let faces = DATA.participants.map((p) => ({
+      p,
+      info: personClues(p.number),
+      cmp: selectedCard ? comparePersonCard(p.number, selectedCard) : null,
+      compatible: faceCompatible(p.number),
+      assigned: cardsForPerson(p.number),
+    }));
+
+    const q = normalize(matchPeopleSearch);
+    if (q) faces = faces.filter((x) => normalize(x.p.name).includes(q) || String(x.p.number).includes(q));
+    if (matchCompatibleOnly && hasActiveFilters()) faces = faces.filter((x) => x.compatible);
+
+    if (selectedCard) {
+      faces.sort(
+        (a, b) =>
+          b.cmp.matches - a.cmp.matches ||
+          b.cmp.known - a.cmp.known ||
+          a.p.number - b.p.number
+      );
+    } else {
+      faces.sort((a, b) => Number(b.compatible) - Number(a.compatible) || a.p.number - b.p.number);
+    }
+
+    if (matchPersonNumber && !faces.some((x) => x.p.number === matchPersonNumber)) {
+      matchPersonNumber = null;
+    }
+
+    $("#matchFacesCount").textContent = faces.length;
+    $("#matchFacesGrid").innerHTML = faces
+      .map((x) => {
+        const selected = matchPersonNumber === x.p.number;
+        const assigned = x.assigned.length
+          ? `Ficha ${x.assigned.map((c) => c.number).join(", ")}`
+          : x.info.source === "manual"
+            ? "Con pistas"
+            : selectedCard
+              ? ""
+              : "Sin pistas";
+        const score = x.cmp
+          ? x.cmp.known
+            ? `<span class="match-face-score ${matchScoreClass(x.cmp)}">${x.cmp.matches}/${x.cmp.total}</span>`
+            : '<span class="match-face-score none">sin pistas</span>'
+          : "";
+        return `
+          <button type="button" class="match-face${selected ? " selected" : ""}${x.compatible ? "" : " conflict"}" data-match-person="${x.p.number}">
+            <img src="${x.p.photo}" alt="Foto de ${escapeHtml(x.p.name)}" loading="lazy">
+            <span class="match-face-num">${pad(x.p.number)}</span>
+            <strong>${escapeHtml(x.p.name)}</strong>
+            <small>${escapeHtml(assigned)}</small>
+            ${score}
+          </button>`;
+      })
+      .join("");
+
+    $("#matchContext").textContent = selectedCard
+      ? `Ficha ${pad(selectedCard.number)} · ${selectedCard.character}: elige una cara. ${faces.length} caras visibles.`
+      : "Elige una ficha de la izquierda para empezar.";
+    renderMatchBar(selectedCard);
+  }
+
+  function renderMatchBar(card) {
+    const bar = $("#matchPairBar");
+    if (!matchPersonNumber) {
+      bar.hidden = true;
+      return;
+    }
+    const person = participantsByNumber.get(matchPersonNumber);
+    if (!person) {
+      bar.hidden = true;
+      return;
+    }
+    bar.hidden = false;
+    const pairButton = $("#btnPair");
+    pairButton.disabled = !card;
+    if (!card) {
+      $("#matchPairInfo").innerHTML = `
+        <span>Cara: ${escapeHtml(person.name)}</span>
+        <small>Elige una ficha para emparejar o edita sus pistas.</small>`;
+      return;
+    }
+    const cmp = comparePersonCard(person.number, card);
+    const detail = cmp.known
+      ? `${cmp.matches}/${cmp.total} pistas coinciden · ${cmp.known} con dato`
+      : "Sin pistas guardadas para comparar";
+    $("#matchPairInfo").innerHTML = `
+      <span>Ficha ${pad(card.number)} · ${escapeHtml(card.character)} <b class="pair-arrow">↔</b> ${escapeHtml(person.name)}</span>
+      <small>${detail}</small>`;
   }
 
   function renderActiveFilters() {
@@ -1451,6 +1598,10 @@
       boardView = "table";
       renderBoard();
     });
+    $("#btnViewMatch").addEventListener("click", () => {
+      boardView = "match";
+      renderBoard();
+    });
     $("#btnClearFilters").addEventListener("click", clearBoardFilters);
     $("#btnBoardReset").addEventListener("click", clearBoardFilters);
     $("#btnEmptyClear").addEventListener("click", clearBoardFilters);
@@ -1501,6 +1652,43 @@
       if (e.key !== "Enter") return;
       const row = e.target.closest("tr[data-card]");
       if (row) goToCard(row.dataset.card);
+    });
+
+    // Emparejar
+    $("#matchCardsGrid").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-match-card]");
+      if (!card) return;
+      matchCardNumber = Number(card.dataset.matchCard);
+      renderMatchBoard(filteredCards());
+    });
+    $("#matchFacesGrid").addEventListener("click", (e) => {
+      const face = e.target.closest("[data-match-person]");
+      if (!face) return;
+      matchPersonNumber = Number(face.dataset.matchPerson);
+      renderMatchBoard(filteredCards());
+    });
+    $("#matchCompatibleOnly").addEventListener("change", (e) => {
+      matchCompatibleOnly = e.target.checked;
+      renderMatchBoard(filteredCards());
+    });
+    $("#matchPeopleSearch").addEventListener("input", (e) => {
+      matchPeopleSearch = e.target.value;
+      renderMatchBoard(filteredCards());
+    });
+    $("#btnPair").addEventListener("click", () => {
+      if (!matchCardNumber || !matchPersonNumber) return;
+      assignPerson(matchPersonNumber, matchCardNumber, true);
+      matchCardNumber = null;
+      matchPersonNumber = null;
+      renderBoardResults();
+    });
+    $("#btnPairClues").addEventListener("click", () => {
+      if (matchPersonNumber) openCluesDialog(matchPersonNumber);
+    });
+    $("#btnPairCancel").addEventListener("click", () => {
+      matchCardNumber = null;
+      matchPersonNumber = null;
+      renderBoardResults();
     });
     document.addEventListener("click", (e) => {
       if (!e.target.closest(".filter")) $$("#filterBar details").forEach((d) => (d.open = false));
