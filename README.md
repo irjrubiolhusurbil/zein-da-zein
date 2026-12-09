@@ -1,6 +1,6 @@
 # Zein da Zein? Zubietan
 
-Juego web del concurso «Zein da Zein?» de Zubieta: 73 caricaturas, 73 participantes y seis pistas por ficha.
+Juego web del concurso «Zein da Zein?» de Zubieta: 73 caricaturas, 73 participantes, seis pistas por ficha, tablero filtrable y comparador de pistas.
 
 - **Web publicada**: <https://irjrubiolhusurbil.github.io/zein-da-zein/>
 - **Repositorio**: <https://github.com/irjrubiolhusurbil/zein-da-zein>
@@ -18,17 +18,28 @@ Juego web del concurso «Zein da Zein?» de Zubieta: 73 caricaturas, 73 particip
 data/
   game.json          datos extraídos (nombres, fichas, pistas)
   cards/             caricaturas (públicas)
-  participants/      fotos reales (NO se publican)
+  participants/      fotos originales (las copias públicas van en docs/assets/participants/)
 docs/
   index.html         interfaz
   assets/style.css   estilos
   assets/app.js      lógica del juego
   assets/data.js     datos generados por build.py
   assets/cards/      caricaturas copiadas
+  assets/participants/ fotos reales copiadas
   assets/config.js   URL y anon key de Supabase
 supabase/schema.sql  tabla + función de envío
 build.py             genera docs/ a partir de data/game.json
 ```
+
+## Qué incluye
+
+- **Juego ficha a ficha** con guardado automático en el navegador.
+- **Tablero** con vista de cuadrícula y tabla tipo Excel. Filtros combinables por escuela, pueblo, mayoría de edad, talla, `neska`, ojos, afición, edificio y estado.
+- **Caras**: galería de los 73 participantes con foto real, nombre y número. Se pueden asignar directamente a la ficha actual.
+- **Comparar pistas**: cada nombre puede tener sus 8 pistas (las 6 originales + pueblo y `neska`). La tabla compara esas pistas con cualquier ficha y marca coincidencias en verde y fallos en rojo.
+- **Copia de seguridad** en JSON con respuestas, pistas manuales y datos del jugador.
+
+Las pistas manuales de los nombres se guardan en `localStorage` (`state.peopleClues`) y también se incluyen en la copia de seguridad.
 
 ## Uso local
 
@@ -68,7 +79,7 @@ La web se publica desde la carpeta `docs/` de la rama `main` (sin Actions).
 
 ## Privacidad
 
-La web solo publica las caricaturas. Las fotos reales de `data/participants/` se usan únicamente como referencia interna y están excluidas del repositorio mediante `.gitignore`. Los nombres y emails se recogen para gestionar el concurso.
+La web publica las caricaturas del juego y las fotos reales que la organización ha facilitado para el concurso. Las copias públicas están en `docs/assets/participants/`; las originales de `data/participants/` siguen excluidas del repositorio mediante `.gitignore`. La página lleva `noindex` y `robots.txt` para no aparecer en buscadores. Los nombres y emails de los jugadores se recogen solo para gestionar el concurso.
 
 ## Notas sobre las pistas
 

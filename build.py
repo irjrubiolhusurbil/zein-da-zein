@@ -85,6 +85,19 @@ GENERIC_SCHOOLS = {
 # Nombres propios de escuela con formato más legible.
 SCHOOL_DISPLAY = {
     "1-5 FLEMING 6-8 SAMANIEGO": "Fleming (1-5) · Samaniego (6-8)",
+    "LANGILE IKASTOLA": "Langile Ikastola",
+    "LASKORAIN IKASTOLA": "Laskorain Ikastola",
+    "LABIAGA IKASTOLA": "Labiaga Ikastola",
+    "GOIZEKO IZARRA": "Goizeko Izarra",
+    "AMARA BERRI IKASTETXEA": "Amara Berri Ikastetxea",
+    "IRAURGI IKASTETXEA": "Iraurgi Ikastetxea",
+    "JASO IKASTOLA": "Jaso Ikastola",
+    "LARDIZABAL HERRI ESKOLAN": "Lardizabal Herri Eskola",
+    "NOTRE DAME": "Notre Dame",
+    "UZTURPE IKASTOLAN": "Uzturpe Ikastola",
+    "ZUMAIAKO HERRI ESKOLAN": "Zumaiako Herri Eskola",
+    "IKASBERRI IKASTOLA": "Ikasberri Ikastola",
+    "PASAIA LIZEOAN": "Pasaia Lizeoa",
     "ES COLEGIO NACIONAL BAHÍA DE ALGECIRAS": "Colegio Nacional Bahía de Algeciras",
     "FRUIZKO HERRI ESKOLA (BIZKAIA)": "Fruizko Herri Eskola",
     "IKASTOLAN": "Ikastolan",
@@ -141,9 +154,36 @@ def school_town(raw: str) -> str:
     return ""
 
 
+SCHOOL_CANON: list[tuple[str, str]] = [
+    ("ALKARTASUNA", "Alkartasuna Lizeoa"),
+    ("FLOREAGA", "Floreaga Salestar Ikastetxea"),
+    ("LANDABERRI", "Landaberri Ikastola"),
+    ("UDARREGI", "Udarregi Ikastola"),
+    ("IBAI", "Ibai Ikastola"),
+    ("KARMEL", "Karmelo Etxegarai Ikastola"),
+    ("JAKINTZA", "Jakintza Ikastola"),
+    ("ZURRIOLA", "Zurriola Ikastola"),
+    ("SAN BARTOLOME", "San Bartolomé Ikastola"),
+    ("AGERI", "Agerialde Ikastola"),
+    ("SANTO TOMAS", "Santo Tomas Lizeoa"),
+    ("SAN JOSE", "San José - Hijas de Jesús"),
+    ("SANSABURU", "Sansaburu"),
+    ("MENDAUR", "Mendaur"),
+    ("GAY MUR", "Gay Mur Ikastetxea"),
+]
+
+
+def canonical_school(base: str) -> str:
+    key = title_key(base)
+    for needle, canonical in SCHOOL_CANON:
+        if needle in key:
+            return canonical
+    return base
+
+
 def school_display(raw: str) -> str:
     key = title_key(raw)
-    base = SCHOOL_DISPLAY.get(key, clean(raw))
+    base = canonical_school(SCHOOL_DISPLAY.get(key, clean(raw)))
     if key in GENERIC_SCHOOLS:
         return base
     town = school_town(raw)
@@ -152,6 +192,12 @@ def school_display(raw: str) -> str:
     if key == "1-5 FLEMING 6-8 SAMANIEGO":
         return "Fleming (Amasa-Villabona) · Samaniego (Tolosa)"
     return f"{base} ({town})"
+
+
+def school_base(raw: str) -> str:
+    """Nombre de la escuela sin el pueblo entre paréntesis."""
+    display = school_display(raw)
+    return re.sub(r"\s*\([^)]*\)", "", display).strip()
 
 
 def build_data() -> dict:
@@ -168,6 +214,7 @@ def build_data() -> dict:
                 "character": card["character"],
                 "avatar": f"assets/cards/{card['number']:02d}.jpg",
                 "school": school_display(card["school"]),
+                "schoolBase": school_base(card["school"]),
                 "schoolRaw": clean(card["school"]),
                 "schoolTown": school_town(card["school"]),
                 "adult": clean(card["adult"]),
@@ -185,7 +232,11 @@ def build_data() -> dict:
         "deadline": "2026-12-17T23:59:59+01:00",
         "draw": "2026-12-18",
         "participants": [
-            {"number": p["number"], "name": clean(p["name"])}
+            {
+                "number": p["number"],
+                "name": clean(p["name"]),
+                "photo": f"assets/participants/{p['number']:02d}.jpg",
+            }
             for p in sorted(game["participants"], key=lambda p: p["number"])
         ],
         "cards": cards,
@@ -208,6 +259,16 @@ def copy_assets() -> None:
         src = DATA / "cards" / f"{i:02d}.jpg"
         if src.exists():
             shutil.copy2(src, target / f"{i:02d}.jpg")
+
+    people = SITE / "assets" / "participants"
+    people.mkdir(parents=True, exist_ok=True)
+    copied = 0
+    for i in range(1, 74):
+        src = DATA / "participants" / f"{i:02d}.jpg"
+        if src.exists():
+            shutil.copy2(src, people / f"{i:02d}.jpg")
+            copied += 1
+    print(f"Fotos de participantes copiadas: {copied}")
 
 
 def make_og_image() -> None:
