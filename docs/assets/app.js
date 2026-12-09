@@ -28,6 +28,8 @@
   let filterBarReady = false;
   let matchCardNumber = null;
   let matchCompatibleOnly = true;
+  let matchHideAssignedCards = true;
+  let matchHideAssignedFaces = true;
   let matchPeopleSearch = "";
   let peopleContextCard = null;
   let personDialogNumber = null;
@@ -1302,13 +1304,17 @@
   }
 
   function renderMatchTable(cards) {
-    if (!matchCardNumber || !cards.some((c) => c.number === matchCardNumber)) {
-      matchCardNumber = cards.length ? cards[0].number : null;
+    let visibleCards = cards;
+    if (matchHideAssignedCards) visibleCards = cards.filter((c) => !state.answers[c.number]);
+    if (!matchCardNumber || !visibleCards.some((c) => c.number === matchCardNumber)) {
+      matchCardNumber = visibleCards.length ? visibleCards[0].number : null;
     }
     const card = matchCardNumber ? cardsByNumber.get(matchCardNumber) : null;
 
-    $("#matchCardsCount").textContent = cards.length;
-    $("#matchFichaStrip").innerHTML = cards
+    $("#matchCardsCount").textContent = visibleCards.length;
+    $("#matchHideAssignedCards").checked = matchHideAssignedCards;
+    $("#matchHideAssignedFaces").checked = matchHideAssignedFaces;
+    $("#matchFichaStrip").innerHTML = visibleCards
       .map((c) => {
         const assigned = state.answers[c.number]
           ? participantsByNumber.get(Number(state.answers[c.number]))
@@ -1326,10 +1332,6 @@
 
     $("#matchSelectedSummary").innerHTML = card ? compareSummaryHtml(card) : "";
 
-    $("#matchTableHead").innerHTML = `<tr><th>Parte-hartzailea</th>${CLUE_DIMS.map(
-      (dim) => `<th>${dim.label}</th>`
-    ).join("")}<th>Datoz</th><th>Ekintzak</th></tr>`;
-
     const searchInput = $("#matchPeopleSearch");
     if (document.activeElement !== searchInput) searchInput.value = matchPeopleSearch;
     $("#matchCompatibleOnly").checked = matchCompatibleOnly;
@@ -1340,6 +1342,8 @@
       cmp: card ? comparePersonCard(p.number, card) : null,
       compatible: faceCompatible(p.number),
     }));
+
+    if (matchHideAssignedFaces) faces = faces.filter((x) => cardsForPerson(x.p.number).length === 0);
 
     const q = normalize(matchPeopleSearch);
     if (q) faces = faces.filter((x) => normalize(x.p.name).includes(q) || String(x.p.number).includes(q));
@@ -1353,12 +1357,35 @@
       return a.p.number - b.p.number;
     });
 
-    $("#matchEmpty").hidden = faces.length > 0;
+    const noCard = !card;
+    const noFaces = faces.length === 0;
+    const blocked = noCard || noFaces;
+    $("#matchEmpty").hidden = !blocked;
+    $("#matchTableWrap").hidden = blocked;
+    if (noCard) {
+      $("#matchEmptyTitle").textContent = "Fitxa guztiak esleituta daude.";
+      $("#matchEmptyText").textContent = "Kendu «Ezkutatu esleitutako fitxak» aukera fitxa gehiago ikusteko.";
+    } else if (noFaces) {
+      $("#matchEmptyTitle").textContent = "Ez dago aurpegirik irizpide horiekin.";
+      $("#matchEmptyText").textContent =
+        "Kendu «Ezkutatu esleitutako aurpegiak» edo «Ezkutatu iragazkiarekin bat ez datozen aurpegiak» aukeraren bat.";
+    }
+
+    if (blocked) {
+      $("#matchTableHead").innerHTML = "";
+      $("#matchTableBody").innerHTML = "";
+      return;
+    }
+
+    $("#matchTableHead").innerHTML = `<tr><th>Parte-hartzailea</th>${CLUE_DIMS.map(
+      (dim) => `<th>${dim.label}</th>`
+    ).join("")}<th>Datoz</th><th>Ekintzak</th></tr>`;
+
     $("#matchTableBody").innerHTML = faces
       .map(({ p, cmp, info }) => {
         const cells = CLUE_DIMS.map((dim) => {
-          const status = cmp ? cmp.cells[dim.key] : "empty";
-          const value = cmp ? cmp.values[dim.key] : "";
+          const status = cmp.cells[dim.key];
+          const value = cmp.values[dim.key] || "";
           const display = value ? filterOptionLabel(dim, value) : "—";
           const icon = status === "match" ? "✓" : status === "miss" ? "✕" : "·";
           return `<td class="cmp-cell ${status}" title="${dim.label}: ${escapeHtml(display)}"><span>${escapeHtml(
@@ -1374,9 +1401,7 @@
               )}</small></div>
             </td>
             ${cells}
-            <td class="cmp-score"><strong>${cmp ? `${cmp.matches}/${cmp.total}` : "—"}</strong><small>${
-              cmp ? `${cmp.known} daturekin` : ""
-            }</small></td>
+            <td class="cmp-score"><strong>${cmp.matches}/${cmp.total}</strong><small>${cmp.known} daturekin</small></td>
             <td class="cmp-actions">
               <button class="btn-mini" type="button" data-edit-clues="${p.number}">Pistak</button>
               <button class="btn-mini primary" type="button" data-pair-person="${p.number}">Parekatu</button>
@@ -1808,6 +1833,14 @@
     });
     $("#matchCompatibleOnly").addEventListener("change", (e) => {
       matchCompatibleOnly = e.target.checked;
+      renderMatchTable(filteredCards());
+    });
+    $("#matchHideAssignedCards").addEventListener("change", (e) => {
+      matchHideAssignedCards = e.target.checked;
+      renderMatchTable(filteredCards());
+    });
+    $("#matchHideAssignedFaces").addEventListener("change", (e) => {
+      matchHideAssignedFaces = e.target.checked;
       renderMatchTable(filteredCards());
     });
     $("#matchPeopleSearch").addEventListener("input", (e) => {

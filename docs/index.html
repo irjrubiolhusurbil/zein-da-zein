@@ -327,7 +327,13 @@
 
       <div class="match-table-view" id="matchBoard" hidden>
         <div class="match-ficha-picker">
-          <div class="match-picker-label">Fitxa hautatu <span id="matchCardsCount">0</span></div>
+          <div class="match-ficha-head">
+            <div class="match-picker-label">Fitxa hautatu <span id="matchCardsCount">0</span></div>
+            <label class="check-inline">
+              <input type="checkbox" id="matchHideAssignedCards" checked>
+              <span>Ezkutatu esleitutako fitxak</span>
+            </label>
+          </div>
           <div class="match-ficha-strip" id="matchFichaStrip"></div>
         </div>
 
@@ -339,20 +345,24 @@
             <input id="matchPeopleSearch" type="search" placeholder="Bilatu aurpegia izenaren edo zenbakiaren arabera…" autocomplete="off">
           </div>
           <label class="check-inline">
+            <input type="checkbox" id="matchHideAssignedFaces" checked>
+            <span>Ezkutatu esleitutako aurpegiak</span>
+          </label>
+          <label class="check-inline">
             <input type="checkbox" id="matchCompatibleOnly" checked>
             <span>Ezkutatu iragazkiarekin bat ez datozen aurpegiak</span>
           </label>
         </div>
 
-        <div class="compare-table-wrap">
+        <div class="compare-table-wrap" id="matchTableWrap">
           <table class="compare-table match-table">
             <thead id="matchTableHead"></thead>
             <tbody id="matchTableBody"></tbody>
           </table>
         </div>
         <div class="board-empty" id="matchEmpty" hidden>
-          <strong>Ez dago aurpegirik irizpide horiekin.</strong>
-          <p>Kendu «Pistak dituzten izenak soilik» iragazkia edo gehitu pistak izen bati.</p>
+          <strong id="matchEmptyTitle">Ez dago emaitzarik.</strong>
+          <p id="matchEmptyText">Aldatu iragazkiak edo aukerak.</p>
         </div>
       </div>
 

@@ -965,6 +965,12 @@ input:focus-visible, select:focus-visible, .cards-grid button:focus-visible {
   background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 12px;
 }
+.match-ficha-head {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; flex-wrap: wrap; margin-bottom: 8px;
+}
+.match-ficha-head .match-picker-label { margin-bottom: 0; }
+.match-ficha-head .check-inline { font-size: 11px; }
 .match-picker-label {
   display: flex; align-items: center; gap: 7px; margin-bottom: 8px;
   font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);

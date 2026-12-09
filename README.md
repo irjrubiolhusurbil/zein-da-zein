@@ -36,7 +36,7 @@ build.py             genera docs/ a partir de data/game.json
 ## Qué incluye
 
 - **Juego ficha a ficha** con guardado automático en el navegador.
-- **Tablero** con vista de cuadrícula, tabla tipo Excel y modo **Emparejar**. Filtros combinables por escuela, pueblo, mayoría de edad, talla, `neska`, ojos, afición, edificio y estado. En «Emparejar» se ven las fichas filtradas y las caras a la vez, con la puntuación de coincidencia de cada cara respecto a la ficha seleccionada.
+- **Tablero** con vista de cuadrícula, tabla tipo Excel y modo **Emparejar**. Filtros combinables por escuela, pueblo, mayoría de edad, talla, `neska`, ojos, afición, edificio y estado. En «Emparejar» se ven las fichas filtradas y las caras a la vez, con la puntuación de coincidencia de cada cara respecto a la ficha seleccionada. Dos casillas permiten ocultar las fichas y las caras que ya están emparejadas.
 - **Caras**: galería de los 73 participantes con foto real, nombre y número. Se pueden asignar directamente a la ficha actual.
 - **Comparar pistas**: cada nombre puede tener sus 8 pistas (las 6 originales + pueblo y `neska`). La tabla compara esas pistas con cualquier ficha y marca coincidencias en verde y fallos en rojo.
 - **Sincronización por email**: al poner el mismo correo en otro PC se cargan respuestas, pistas manuales y la ficha actual.
