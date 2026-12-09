@@ -1085,7 +1085,7 @@
               </span>
             </td>
             <td>${escapeHtml(card.schoolBase)}</td>
-            <td>${escapeHtml(card.schoolTown || "—")}</td>
+            <td>${escapeHtml(card.schoolTown || "Sin pueblo")}</td>
             <td>${card.adult === "BAI" ? "Bai" : "Ez"}</td>
             <td>${escapeHtml(card.shoe)}${card.shoeNote ? ' <span class="mini-tag">neska</span>' : ""}</td>
             <td>${card.shoeNote ? "Sí" : "No"}</td>
