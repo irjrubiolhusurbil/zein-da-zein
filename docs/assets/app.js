@@ -1120,6 +1120,7 @@
 
   /* ------------------------------ tablero ------------------------------ */
   let peopleSearch = "";
+  let uppercaseNamesOnly = false;
 
   function openPeople(contextCard) {
     peopleContextCard = contextCard ? Number(contextCard) : null;
@@ -1405,6 +1406,7 @@
     const searchInput = $("#matchPeopleSearch");
     if (document.activeElement !== searchInput) searchInput.value = matchPeopleSearch;
     $("#matchCompatibleOnly").checked = matchCompatibleOnly;
+    $("#matchUppercaseNames").checked = uppercaseNamesOnly;
 
     let faces = DATA.participants.map((p) => ({
       p,
@@ -1417,6 +1419,7 @@
 
     const q = normalize(matchPeopleSearch);
     if (q) faces = faces.filter((x) => normalize(x.p.name).includes(q) || String(x.p.number).includes(q));
+    if (uppercaseNamesOnly) faces = faces.filter((x) => isAllCaps(x.p.name));
     if (matchCompatibleOnly && hasActiveFilters()) faces = faces.filter((x) => x.compatible);
 
     faces.sort((a, b) => {
@@ -1438,7 +1441,7 @@
     } else if (noFaces) {
       $("#matchEmptyTitle").textContent = "Ez dago aurpegirik irizpide horiekin.";
       $("#matchEmptyText").textContent =
-        "Kendu «Ezkutatu esleitutako aurpegiak» edo «Ezkutatu iragazkiarekin bat ez datozen aurpegiak» aukeraren bat.";
+        "Kendu «Ezkutatu esleitutako aurpegiak», «Izenak maiuskulaz soilik» edo «Ezkutatu iragazkiarekin bat ez datozen aurpegiak» aukeraren bat.";
     }
 
     if (blocked) {
@@ -1601,9 +1604,12 @@
     const q = normalize(peopleSearch);
     const input = $("#peopleSearch");
     if (document.activeElement !== input) input.value = peopleSearch;
+    $("#peopleUppercaseNames").checked = uppercaseNamesOnly;
 
     const list = DATA.participants.filter(
-      (p) => !q || normalize(p.name).includes(q) || String(p.number).includes(q)
+      (p) =>
+        (!q || normalize(p.name).includes(q) || String(p.number).includes(q)) &&
+        (!uppercaseNamesOnly || isAllCaps(p.name))
     );
     $("#peopleEmpty").hidden = list.length > 0;
     $("#peopleContext").hidden = !peopleContextCard;
@@ -2006,6 +2012,10 @@
       matchCompatibleOnly = e.target.checked;
       renderMatchTable(filteredCards());
     });
+    $("#matchUppercaseNames").addEventListener("change", (e) => {
+      uppercaseNamesOnly = e.target.checked;
+      renderMatchTable(filteredCards());
+    });
     $("#matchHideAssignedCards").addEventListener("change", (e) => {
       matchHideAssignedCards = e.target.checked;
       renderMatchTable(filteredCards());
@@ -2022,6 +2032,10 @@
     // Caras
     $("#peopleSearch").addEventListener("input", (e) => {
       peopleSearch = e.target.value;
+      renderPeople();
+    });
+    $("#peopleUppercaseNames").addEventListener("change", (e) => {
+      uppercaseNamesOnly = e.target.checked;
       renderPeople();
     });
     $("#peopleGrid").addEventListener("click", (e) => {
