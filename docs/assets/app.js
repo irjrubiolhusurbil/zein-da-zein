@@ -97,18 +97,22 @@
   }
 
   function setSyncStatus(status, message) {
-    const el = $("#saveStatusText");
-    if (!el) return;
-    const labels = {
+    const text = message || {
       local: "Gailu honetan gordeta",
       saving: "Hodeira gordetzen…",
       cloud: "Gailuan eta hodeian gordeta",
       loaded: "Aurrerapena hodeitik kargatu da",
       error: "Gailu honetan soilik (konexiorik gabe)",
-    };
-    el.textContent = message || labels[status] || labels.local;
+    }[status] || "Gailu honetan gordeta";
+    const el = $("#saveStatusText");
+    if (el) el.textContent = text;
     const box = $("#saveStatus");
     if (box) box.dataset.status = status;
+    const boardEl = $("#boardSyncStatus");
+    if (boardEl) {
+      boardEl.textContent = text;
+      boardEl.dataset.status = status;
+    }
   }
 
   function queueCloudSave() {
@@ -190,22 +194,67 @@
     return true;
   }
 
+  function hasLocalProgress() {
+    return answeredCount() > 0 || Object.keys(state.peopleClues).length > 0;
+  }
+
+  function mergeCloudProgress(data) {
+    if (!data) return false;
+    let changed = false;
+
+    const cloudAnswers = data.answers && typeof data.answers === "object" ? data.answers : {};
+    Object.keys(cloudAnswers).forEach((card) => {
+      const person = cloudAnswers[card];
+      if (!state.answers[card] && participantsByNumber.has(Number(person))) {
+        state.answers[card] = person;
+        changed = true;
+      }
+    });
+
+    const cloudClues = data.peopleClues && typeof data.peopleClues === "object" ? data.peopleClues : {};
+    Object.keys(cloudClues).forEach((number) => {
+      const incoming = cloudClues[number] && typeof cloudClues[number] === "object" ? cloudClues[number] : {};
+      const current = state.peopleClues[number] && typeof state.peopleClues[number] === "object" ? state.peopleClues[number] : {};
+      const merged = {};
+      Object.keys(incoming).forEach((key) => {
+        if (String(incoming[key] || "").trim()) merged[key] = incoming[key];
+      });
+      Object.keys(current).forEach((key) => {
+        if (String(current[key] || "").trim()) merged[key] = current[key];
+      });
+      if (Object.keys(merged).length) {
+        if (JSON.stringify(merged) !== JSON.stringify(current)) {
+          state.peopleClues[number] = merged;
+          changed = true;
+        }
+      }
+    });
+
+    if (!state.name && data.name) {
+      state.name = String(data.name).trim();
+      changed = true;
+    }
+
+    if (changed) saveLocalOnly();
+    return changed;
+  }
+
   async function syncFromCloud() {
     if (!state.email || !isConfigured()) return false;
-    const localCount = answeredCount();
     const data = await loadProgress(state.email);
     if (!data) {
-      if (localCount > 0) queueCloudSave();
+      if (hasLocalProgress()) queueCloudSave();
       return false;
     }
-    const cloudCount = data.answers ? Object.keys(data.answers).length : 0;
-    const hasClues = data.peopleClues && Object.keys(data.peopleClues).length > 0;
-    if (cloudCount > localCount || (localCount === 0 && (cloudCount > 0 || hasClues))) {
-      applyCloudProgress(data);
+    const cloudHasProgress =
+      (data.answers && Object.keys(data.answers).length > 0) ||
+      (data.peopleClues && Object.keys(data.peopleClues).length > 0);
+    const merged = mergeCloudProgress(data);
+    if (hasLocalProgress()) queueCloudSave();
+    if (merged && cloudHasProgress) {
       toast("Aurrerapena kargatu da");
       return true;
     }
-    if (localCount > 0) queueCloudSave();
     return false;
   }
 
@@ -1758,7 +1807,16 @@
     save();
     $("#cluesDialog").close();
     refreshAfterCluesChange();
-    toast(hasAny ? "Pistak gorde dira" : "Pistak ezabatu dira");
+    const synced = isConfigured() && state.email;
+    toast(
+      hasAny
+        ? synced
+          ? "Pistak gorde dira"
+          : "Pistak gailuan soilik gorde dira. Jarri izena eta emaila hodeian gordetzeko."
+        : synced
+        ? "Pistak ezabatu dira"
+        : "Pistak ezabatu dira gailutik"
+    );
   }
 
   function deleteClues() {

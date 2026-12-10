@@ -660,6 +660,16 @@ input:focus-visible, select:focus-visible, .cards-grid button:focus-visible {
 }
 .board-status strong { font-family: var(--font-display); font-size: 32px; color: var(--ink); margin-right: 3px; }
 .board-status .link-btn { margin-left: auto; }
+.board-sync {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; color: var(--muted);
+}
+.board-sync::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor;
+}
+.board-sync[data-status="saving"] { color: #b08900; }
+.board-sync[data-status="cloud"], .board-sync[data-status="loaded"] { color: var(--teal-3); }
+.board-sync[data-status="error"] { color: var(--coral); }
 
 .charts-view {
   border: 1px solid var(--line);
