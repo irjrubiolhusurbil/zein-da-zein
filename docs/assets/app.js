@@ -324,12 +324,27 @@
   const FILTER_DIMS = [
     ...CLUE_DIMS,
     {
+      key: "uppercase",
+      label: "Maiuskulak",
+      get: (c) => (hasUppercaseClues(c) ? "Bai" : "Ez"),
+      fixed: ["Bai", "Ez"],
+    },
+    {
       key: "status",
       label: "Egoera",
       get: (c) => (state.answers[c.number] ? "respondida" : "sin responder"),
       fixed: ["respondida", "sin responder"],
     },
   ];
+
+  function isAllCaps(value) {
+    const letters = String(value || "").replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, "");
+    return letters.length > 0 && letters === letters.toUpperCase() && letters !== letters.toLowerCase();
+  }
+
+  function hasUppercaseClues(card) {
+    return isAllCaps(card.schoolRaw) || isAllCaps(card.hobby);
+  }
 
   function dimOptions(dim) {
     if (dim.fixed) return dim.fixed;
