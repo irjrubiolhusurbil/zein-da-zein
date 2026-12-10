@@ -294,6 +294,7 @@
             <button class="active" id="btnViewGrid" type="button"><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg> Sareta</button>
             <button id="btnViewTable" type="button"><svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg> Taula</button>
             <button id="btnViewMatch" type="button"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> Parekatu</button>
+            <button id="btnViewCharts" type="button"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg> Grafikoak</button>
           </div>
           <button class="btn btn-soft btn-small" id="btnClearFilters" type="button">
             <svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg> Garbitu iragazkiak
@@ -364,6 +365,24 @@
           <strong id="matchEmptyTitle">Ez dago emaitzarik.</strong>
           <p id="matchEmptyText">Aldatu iragazkiak edo aukerak.</p>
         </div>
+      </div>
+
+      <div class="charts-view" id="chartsBoard" hidden>
+        <div class="charts-head">
+          <div>
+            <h2>Iragazkien banaketa</h2>
+            <p>Zenbat fitxa eta aurpegi dagoen pista bakoitzeko. Uneko iragazkiak kontuan hartuta; pista bakoitzaren iragazkia bera ez da kontatzen.</p>
+          </div>
+          <div class="charts-tools">
+            <span class="chart-legend"><i class="swatch cards" aria-hidden="true"></i>Fitxak</span>
+            <span class="chart-legend"><i class="swatch faces" aria-hidden="true"></i>Aurpegiak</span>
+            <label class="check-inline">
+              <input type="checkbox" id="chartIncludeUnassigned">
+              <span>Sin asignar</span>
+            </label>
+          </div>
+        </div>
+        <div class="chart-grid" id="chartGrid"></div>
       </div>
 
       <div class="board-empty" id="boardEmpty" hidden>
@@ -763,6 +782,7 @@
     <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3c2 0 3.5 1.2 5 3.2M4 17h3c2 0 3.5-1.2 5-3.2M14 7h6M17 4l3 3-3 3M14 17h6M17 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M9 9v11M15 9v11" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.5-3.2 2.6-5 5.5-5s5 1.8 5.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="9" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 14.3c2.5.2 4 1.7 4.5 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><rect x="3.5" y="11" width="4" height="9.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="10" y="4" width="4" height="16.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16.5" y="8" width="4" height="12.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3.5 5.5h17l-6.5 7.5v5l-4 2v-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 4v16M4.5 16.5L8 20l3.5-3.5M16 20V4M12.5 7.5L16 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>

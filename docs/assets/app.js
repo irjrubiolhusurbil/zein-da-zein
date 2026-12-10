@@ -30,6 +30,7 @@
   let matchCompatibleOnly = true;
   let matchHideAssignedCards = true;
   let matchHideAssignedFaces = true;
+  let chartIncludeUnassigned = false;
   let matchPeopleSearch = "";
   let peopleContextCard = null;
   let personDialogNumber = null;
@@ -1136,23 +1137,28 @@
     $("#btnViewGrid").classList.toggle("active", boardView === "grid");
     $("#btnViewTable").classList.toggle("active", boardView === "table");
     $("#btnViewMatch").classList.toggle("active", boardView === "match");
+    $("#btnViewCharts").classList.toggle("active", boardView === "charts");
     renderBoardResults();
   }
 
   function renderBoardResults() {
     const cards = filteredCards();
+    const chartsView = boardView === "charts";
     $("#boardCount").textContent = cards.length;
-    $("#boardEmpty").hidden = cards.length > 0;
+    $("#boardEmpty").hidden = cards.length > 0 || chartsView;
     $("#boardGrid").hidden = boardView !== "grid" || cards.length === 0;
     $("#boardTableWrap").hidden = boardView !== "table" || cards.length === 0;
     $("#matchBoard").hidden = boardView !== "match" || cards.length === 0;
+    $("#chartsBoard").hidden = !chartsView;
 
     if (boardView === "grid") {
       $("#boardGrid").innerHTML = cards.map(boardCardHtml).join("");
     } else if (boardView === "table") {
       renderBoardTable(cards);
-    } else {
+    } else if (boardView === "match") {
       renderMatchTable(cards);
+    } else {
+      renderCharts();
     }
 
     const active = hasActiveFilters();
@@ -1440,6 +1446,90 @@
       const set = boardFilters[cb.dataset.filterDim];
       cb.checked = Boolean(set && set.has(cb.value));
     });
+  }
+
+  /* ------------------------------ gráficos ------------------------------ */
+  function chartScope(excludeKey) {
+    const cards = DATA.cards.filter((card) =>
+      FILTER_DIMS.every((dim) => {
+        if (dim.key === excludeKey) return true;
+        const set = boardFilters[dim.key];
+        if (!set || !set.size) return true;
+        return set.has(dim.get(card));
+      })
+    );
+    const faces = DATA.participants.filter((p) => {
+      const info = personClues(p.number);
+      return FILTER_DIMS.every((dim) => {
+        if (dim.key === excludeKey || dim.key === "status") return true;
+        const set = boardFilters[dim.key];
+        if (!set || !set.size) return true;
+        const value = info.values[dim.key];
+        if (!value) return true;
+        return set.has(normalizeClueValue(dim.key, value));
+      });
+    });
+    return { cards, faces };
+  }
+
+  function chartRows(dim) {
+    const { cards, faces } = chartScope(dim.key);
+    const buckets = new Map();
+    const bucket = (value) => {
+      const key = String(value || "").trim();
+      if (!key) return null;
+      if (!buckets.has(key)) buckets.set(key, { value: key, cards: 0, faces: 0 });
+      return buckets.get(key);
+    };
+    dimOptions(dim).forEach(bucket);
+    const unassigned = { value: "", cards: 0, faces: 0, unassigned: true };
+    cards.forEach((card) => {
+      const row = bucket(dim.get(card));
+      if (row) row.cards += 1;
+      else unassigned.cards += 1;
+    });
+    faces.forEach((p) => {
+      const value = normalizeClueValue(dim.key, personClues(p.number).values[dim.key]);
+      const row = bucket(value);
+      if (row) row.faces += 1;
+      else unassigned.faces += 1;
+    });
+    const rows = Array.from(buckets.values())
+      .filter((r) => r.cards || r.faces)
+      .sort((a, b) => b.cards - a.cards || b.faces - a.faces || a.value.localeCompare(b.value, "es"));
+    return { rows, unassigned, cardTotal: cards.length, faceTotal: faces.length };
+  }
+
+  function renderCharts() {
+    $("#chartIncludeUnassigned").checked = chartIncludeUnassigned;
+    $("#chartGrid").innerHTML = CLUE_DIMS.map((dim) => {
+      const { rows, unassigned, cardTotal, faceTotal } = chartRows(dim);
+      const shown =
+        chartIncludeUnassigned && (unassigned.cards || unassigned.faces) ? rows.concat(unassigned) : rows;
+      const max = Math.max(1, ...shown.map((r) => Math.max(r.cards, r.faces)));
+      const bars = shown
+        .map((row) => {
+          const label = row.unassigned ? "Sin asignar" : filterOptionLabel(dim, row.value);
+          return `
+            <div class="chart-row${row.unassigned ? " unassigned" : ""}">
+              <span class="chart-label" title="${escapeHtml(label)}">${escapeHtml(label)}</span>
+              <span class="chart-lanes">
+                <span class="chart-lane"><span class="chart-bar cards" style="width:${(row.cards / max) * 100}%"></span></span>
+                <span class="chart-lane"><span class="chart-bar faces" style="width:${(row.faces / max) * 100}%"></span></span>
+              </span>
+              <span class="chart-nums"><b class="cards">${row.cards}</b><b class="faces">${row.faces}</b></span>
+            </div>`;
+        })
+        .join("");
+      return `
+        <article class="chart-card" aria-label="${escapeHtml(dim.label)}. ${cardTotal} fitxa eta ${faceTotal} aurpegi.">
+          <header>
+            <h3>${dim.label}</h3>
+            <span class="chart-total">${cardTotal} fitxa · ${faceTotal} aurpegi</span>
+          </header>
+          <div class="chart-rows">${bars || '<p class="chart-none">Ez dago daturik.</p>'}</div>
+        </article>`;
+    }).join("");
   }
 
   /* ------------------------------ caras ------------------------------ */
@@ -1759,6 +1849,14 @@
     $("#btnViewMatch").addEventListener("click", () => {
       boardView = "match";
       renderBoard();
+    });
+    $("#btnViewCharts").addEventListener("click", () => {
+      boardView = "charts";
+      renderBoard();
+    });
+    $("#chartIncludeUnassigned").addEventListener("change", (e) => {
+      chartIncludeUnassigned = e.target.checked;
+      renderCharts();
     });
     $("#btnClearFilters").addEventListener("click", clearBoardFilters);
     $("#btnBoardReset").addEventListener("click", clearBoardFilters);
