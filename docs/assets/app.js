@@ -346,6 +346,23 @@
     return isAllCaps(card.schoolRaw) || isAllCaps(card.hobby);
   }
 
+  const schoolRawByBase = new Map();
+  DATA.cards.forEach((card) => {
+    const base = card.schoolBase;
+    const raw = card.schoolRaw || card.schoolBase;
+    const current = schoolRawByBase.get(base);
+    if (!current || (isAllCaps(raw) && !isAllCaps(current))) schoolRawByBase.set(base, raw);
+  });
+
+  function schoolLabel(value) {
+    return schoolRawByBase.get(value) || value;
+  }
+
+  function cardSchoolText(card, withTown) {
+    const label = schoolLabel(card.schoolBase);
+    return withTown && card.schoolTown ? `${label} (${card.schoolTown})` : label;
+  }
+
   function dimOptions(dim) {
     if (dim.fixed) return dim.fixed;
     return uniqueValues(DATA.cards.map(dim.get));
@@ -602,7 +619,7 @@
         <span class="clue-icon"><svg class="icon" aria-hidden="true"><use href="#i-school"></use></svg></span>
         <div>
           <span class="clue-label">Ikastetxea 8 urterekin</span>
-          <span class="clue-value">${escapeHtml(card.school)}</span>
+          <span class="clue-value">${escapeHtml(cardSchoolText(card, true))}</span>
         </div>
       </li>
       <li class="clue-row">
@@ -1129,6 +1146,7 @@
 
   function filterOptionLabel(dim, value) {
     if (dim.key === "status") return value === "respondida" ? "Erantzunda" : "Erantzun gabe";
+    if (dim.key === "school") return schoolLabel(value);
     if (dim.key === "adult") return value === "BAI" ? "Bai" : value === "EZ" ? "Ez" : value;
     if (dim.key === "eyes") return value ? value.charAt(0) + value.slice(1).toLowerCase() : "";
     if (dim.key === "town" && value === "Sin pueblo") return "Herri gabea";
@@ -1256,7 +1274,7 @@
         </div>
         <div class="board-card-body">
           <strong>${escapeHtml(card.character)}</strong>
-          <span class="board-card-school">${escapeHtml(card.schoolBase)}</span>
+          <span class="board-card-school">${escapeHtml(cardSchoolText(card, false))}</span>
           <div class="board-card-tags">${tags.slice(0, 4).map((t) => `<span>${escapeHtml(t)}</span>`).join("")}</div>
           <div class="board-card-answer">
             ${person
@@ -1329,7 +1347,7 @@
                 <span><b>${pad(card.number)}</b>${escapeHtml(card.character)}</span>
               </span>
             </td>
-            <td>${escapeHtml(card.schoolBase)}</td>
+            <td>${escapeHtml(cardSchoolText(card, false))}</td>
             <td>${escapeHtml(card.schoolTown || "Herri gabea")}</td>
             <td>${card.adult === "BAI" ? "Bai" : "Ez"}</td>
             <td>${escapeHtml(card.shoe)}${card.shoeNote ? ' <span class="mini-tag">neska</span>' : ""}</td>
@@ -1694,6 +1712,7 @@
 
   /* ------------------------------ comparar ------------------------------ */
   function cardClueDisplay(card, dim) {
+    if (dim.key === "school") return cardSchoolText(card, true);
     const value = cluesFromCard(card)[dim.key] || "";
     return value ? filterOptionLabel(dim, value) : "—";
   }
@@ -1774,11 +1793,11 @@
   }
 
   /* ------------------------------ pistas manuales ------------------------------ */
-  function fillClueSelect(id, values, current, emptyLabel) {
+  function fillClueSelect(id, values, current, emptyLabel, labelFn) {
     const select = document.getElementById(id);
     select.innerHTML =
       `<option value="">${emptyLabel}</option>` +
-      values.map((value) => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join("");
+      values.map((value) => `<option value="${escapeHtml(value)}">${escapeHtml(labelFn ? labelFn(value) : value)}</option>`).join("");
     select.value = current || "";
   }
 
@@ -1794,7 +1813,7 @@
         clueSourceLabel(info)
       )}</span></div>`;
 
-    fillClueSelect("clueSchool", dimOptions(CLUE_DIMS[0]), info.values.school, "— Daturik gabe —");
+    fillClueSelect("clueSchool", dimOptions(CLUE_DIMS[0]), info.values.school, "— Daturik gabe —", schoolLabel);
     fillClueSelect("clueTown", dimOptions(CLUE_DIMS[1]), info.values.town, "— Daturik gabe —");
     fillClueSelect("clueAdult", ["BAI", "EZ"], info.values.adult, "— Daturik gabe —");
     fillClueSelect("clueShoe", ["<40", "41-43", ">43"], info.values.shoe, "— Daturik gabe —");
@@ -1854,7 +1873,7 @@
     const info = personClues(cluesPersonNumber);
     if (!info.cards.length) return;
     const values = cluesFromCard(info.cards[0]);
-    fillClueSelect("clueSchool", dimOptions(CLUE_DIMS[0]), values.school, "— Daturik gabe —");
+    fillClueSelect("clueSchool", dimOptions(CLUE_DIMS[0]), values.school, "— Daturik gabe —", schoolLabel);
     fillClueSelect("clueTown", dimOptions(CLUE_DIMS[1]), values.town, "— Daturik gabe —");
     fillClueSelect("clueAdult", ["BAI", "EZ"], values.adult, "— Daturik gabe —");
     fillClueSelect("clueShoe", ["<40", "41-43", ">43"], values.shoe, "— Daturik gabe —");
