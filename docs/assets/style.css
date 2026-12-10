@@ -685,6 +685,7 @@ input:focus-visible, select:focus-visible, .cards-grid button:focus-visible {
 .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 .swatch.cards { background: var(--teal-3); }
 .swatch.faces { background: var(--coral); }
+.swatch.assigned { background: var(--yellow); }
 .chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .chart-card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-width: 0; }
 .chart-card header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; }
@@ -702,9 +703,11 @@ input:focus-visible, select:focus-visible, .cards-grid button:focus-visible {
 .chart-bar { display: block; height: 100%; border-radius: 999px; }
 .chart-bar.cards { background: var(--teal-3); }
 .chart-bar.faces { background: var(--coral); }
+.chart-bar.assigned { background: var(--yellow); }
 .chart-nums { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; font-size: 10px; font-weight: 800; line-height: 7px; }
 .chart-nums .cards { color: var(--teal-3); }
 .chart-nums .faces { color: var(--coral); }
+.chart-nums .assigned { color: #9a6b00; }
 .chart-row.unassigned { border-top: 1px dashed var(--line); margin-top: 3px; padding-top: 6px; }
 .chart-row.unassigned .chart-label { font-style: italic; color: var(--muted); }
 .chart-row.unassigned .chart-bar { opacity: .55; }

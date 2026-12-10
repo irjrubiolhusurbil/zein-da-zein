@@ -262,6 +262,10 @@
     return Object.keys(state.answers).filter((n) => participantsByNumber.has(Number(state.answers[n]))).length;
   }
 
+  function isAnsweredCard(card) {
+    return Boolean(state.answers[card.number] && participantsByNumber.has(Number(state.answers[card.number])));
+  }
+
   function isClosed() {
     return Date.now() > DEADLINE.getTime();
   }
@@ -1563,15 +1567,20 @@
     const bucket = (value) => {
       const key = String(value || "").trim();
       if (!key) return null;
-      if (!buckets.has(key)) buckets.set(key, { value: key, cards: 0, faces: 0 });
+      if (!buckets.has(key)) buckets.set(key, { value: key, cards: 0, faces: 0, assigned: 0 });
       return buckets.get(key);
     };
     dimOptions(dim).forEach(bucket);
-    const unassigned = { value: "", cards: 0, faces: 0, unassigned: true };
+    const unassigned = { value: "", cards: 0, faces: 0, assigned: 0, unassigned: true };
     cards.forEach((card) => {
       const row = bucket(dim.get(card));
-      if (row) row.cards += 1;
-      else unassigned.cards += 1;
+      if (row) {
+        row.cards += 1;
+        if (isAnsweredCard(card)) row.assigned += 1;
+      } else {
+        unassigned.cards += 1;
+        if (isAnsweredCard(card)) unassigned.assigned += 1;
+      }
     });
     faces.forEach((p) => {
       const value = normalizeClueValue(dim.key, personClues(p.number).values[dim.key]);
@@ -1582,16 +1591,22 @@
     const rows = Array.from(buckets.values())
       .filter((r) => r.cards || r.faces)
       .sort((a, b) => b.cards - a.cards || b.faces - a.faces || a.value.localeCompare(b.value, "es"));
-    return { rows, unassigned, cardTotal: cards.length, faceTotal: faces.length };
+    return {
+      rows,
+      unassigned,
+      cardTotal: cards.length,
+      faceTotal: faces.length,
+      assignedTotal: cards.filter(isAnsweredCard).length,
+    };
   }
 
   function renderCharts() {
     $("#chartIncludeUnassigned").checked = chartIncludeUnassigned;
     $("#chartGrid").innerHTML = CLUE_DIMS.map((dim) => {
-      const { rows, unassigned, cardTotal, faceTotal } = chartRows(dim);
+      const { rows, unassigned, cardTotal, faceTotal, assignedTotal } = chartRows(dim);
       const shown =
         chartIncludeUnassigned && (unassigned.cards || unassigned.faces) ? rows.concat(unassigned) : rows;
-      const max = Math.max(1, ...shown.map((r) => Math.max(r.cards, r.faces)));
+      const max = Math.max(1, ...shown.map((r) => Math.max(r.cards, r.faces, r.assigned)));
       const bars = shown
         .map((row) => {
           const label = row.unassigned ? "Sin asignar" : filterOptionLabel(dim, row.value);
@@ -1601,16 +1616,17 @@
               <span class="chart-lanes">
                 <span class="chart-lane"><span class="chart-bar cards" style="width:${(row.cards / max) * 100}%"></span></span>
                 <span class="chart-lane"><span class="chart-bar faces" style="width:${(row.faces / max) * 100}%"></span></span>
+                <span class="chart-lane"><span class="chart-bar assigned" style="width:${(row.assigned / max) * 100}%"></span></span>
               </span>
-              <span class="chart-nums"><b class="cards">${row.cards}</b><b class="faces">${row.faces}</b></span>
+              <span class="chart-nums"><b class="cards">${row.cards}</b><b class="faces">${row.faces}</b><b class="assigned">${row.assigned}</b></span>
             </div>`;
         })
         .join("");
       return `
-        <article class="chart-card" aria-label="${escapeHtml(dim.label)}. ${cardTotal} fitxa eta ${faceTotal} aurpegi.">
+        <article class="chart-card" aria-label="${escapeHtml(dim.label)}. ${cardTotal} fitxa, ${faceTotal} aurpegi eta ${assignedTotal} esleituta.">
           <header>
             <h3>${dim.label}</h3>
-            <span class="chart-total">${cardTotal} fitxa · ${faceTotal} aurpegi</span>
+            <span class="chart-total">${cardTotal} fitxa · ${faceTotal} aurpegi · ${assignedTotal} esleituta</span>
           </header>
           <div class="chart-rows">${bars || '<p class="chart-none">Ez dago daturik.</p>'}</div>
         </article>`;
