@@ -93,6 +93,6 @@ La web publica las caricaturas del juego y las fotos reales que la organización
 
 - Las escuelas se muestran con su pueblo entre paréntesis cuando se ha podido localizar.
 - Las tallas `<40` llevan la indicación `(neska)`, tal como pidió la organización.
-- `Gay Mur Ikastetxea` no se ha podido localizar con certeza; aparece sin pueblo. Si la organización lo confirma, se añade en `SCHOOL_TOWNS` de `build.py`.
+- `Gay Mur Ikastetxea` se ha asignado a Hernani.
 - `Betharram` se ha asignado a Azpeitia (Sagrado Corazón Betharram Ikastetxea).
 - `Labiaga Ikastola` se ha asignado a Bera (Nafarroa), no a Usurbil.

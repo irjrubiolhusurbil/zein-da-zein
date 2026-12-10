@@ -25,6 +25,7 @@ SITE = ROOT / "docs"
 SCHOOL_TOWNS: list[tuple[str, str]] = [
     ("ARROA", "Zestoa"),
     ("LANGILE", "Hernani"),
+    ("GAY MUR", "Hernani"),
     ("SANSABURU", "Eibar"),
     ("LABIAGA", "Bera, Nafarroa"),
     ("LASKORAIN", "Tolosa"),
