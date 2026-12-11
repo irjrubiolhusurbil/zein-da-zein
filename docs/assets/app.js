@@ -1140,6 +1140,7 @@
         return;
       }
       if (cloud) {
+        if (!emailChanged && name) cloud.name = name;
         applyCloudProgress(cloud, legacyPending);
         loaded = true;
         status.textContent = "Aurrerapena hodeitik kargatu da. Utzi zenuen tokian jarrai dezakezu.";
@@ -1152,7 +1153,7 @@
       button.innerHTML = originalButton;
     }
 
-    if (isConfigured() && (!loaded || legacyPending)) {
+    if (isConfigured() && (!loaded || legacyPending || editPlayerMode)) {
       const saved = await saveProgressNow();
       if (!saved) toast("Ezin izan da hodeian gorde", "error");
     }
