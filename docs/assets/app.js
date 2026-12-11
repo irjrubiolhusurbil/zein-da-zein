@@ -1978,7 +1978,14 @@
 
     $("#filterBar").addEventListener("change", (e) => {
       const cb = e.target.closest("input[data-filter-dim]");
-      if (cb) setFilter(cb.dataset.filterDim, cb.value, cb.checked);
+      if (!cb) return;
+      const details = cb.closest("details");
+      setFilter(cb.dataset.filterDim, cb.value, cb.checked);
+      if (details) details.open = false;
+    });
+    document.addEventListener("click", (e) => {
+      if ($("#filterBar").contains(e.target)) return;
+      $$("#filterBar details[open]").forEach((details) => (details.open = false));
     });
     $("#filterBar").addEventListener("input", (e) => {
       if (!e.target.matches(".filter-search")) return;
@@ -1991,8 +1998,10 @@
     $("#filterBar").addEventListener("click", (e) => {
       const clear = e.target.closest("[data-clear-dim]");
       if (clear) {
+        const details = clear.closest("details");
         delete boardFilters[clear.dataset.clearDim];
         renderBoardResults();
+        if (details) details.open = false;
       }
     });
     $("#boardActive").addEventListener("click", (e) => {
