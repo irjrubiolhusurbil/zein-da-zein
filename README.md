@@ -35,7 +35,7 @@ build.py             genera docs/ a partir de data/game.json
 
 ## Qué incluye
 
-- **Juego ficha a ficha** con guardado automático en Supabase. No se usa `localStorage`: la nube es la única copia de las respuestas.
+- **Juego ficha a ficha** con guardado automático en Supabase. No se guarda progreso en `localStorage`: la nube es la única copia. La primera vez se lee y se borra la copia antigua.
 - **Tablero** con vista de cuadrícula, tabla tipo Excel, modo **Emparejar** y **Gráficos**. Filtros combinables por escuela, pueblo, mayoría de edad, talla, `neska`, ojos, afición, edificio y estado. En «Emparejar» se ven las fichas filtradas y las caras a la vez, con la puntuación de coincidencia de cada cara respecto a la ficha seleccionada. Dos casillas permiten ocultar las fichas y las caras que ya están emparejadas. Los gráficos muestran, para cada pista, cuántas fichas, cuántas caras y cuántas fichas asignadas hay por valor, con una casilla «Sin asignar» para incluir los valores que aún no tienen dato.
 - **Caras**: galería de los 73 participantes con foto real, nombre y número. Se pueden asignar directamente a la ficha actual.
 - **Comparar pistas**: cada nombre puede tener sus 8 pistas (las 6 originales + pueblo y `neska`). La tabla compara esas pistas con cualquier ficha y marca coincidencias en verde y fallos en rojo.
