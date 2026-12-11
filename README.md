@@ -35,14 +35,14 @@ build.py             genera docs/ a partir de data/game.json
 
 ## Qué incluye
 
-- **Juego ficha a ficha** con guardado automático en el navegador.
+- **Juego ficha a ficha** con guardado automático en Supabase. No se usa `localStorage`: la nube es la única copia de las respuestas.
 - **Tablero** con vista de cuadrícula, tabla tipo Excel, modo **Emparejar** y **Gráficos**. Filtros combinables por escuela, pueblo, mayoría de edad, talla, `neska`, ojos, afición, edificio y estado. En «Emparejar» se ven las fichas filtradas y las caras a la vez, con la puntuación de coincidencia de cada cara respecto a la ficha seleccionada. Dos casillas permiten ocultar las fichas y las caras que ya están emparejadas. Los gráficos muestran, para cada pista, cuántas fichas, cuántas caras y cuántas fichas asignadas hay por valor, con una casilla «Sin asignar» para incluir los valores que aún no tienen dato.
 - **Caras**: galería de los 73 participantes con foto real, nombre y número. Se pueden asignar directamente a la ficha actual.
 - **Comparar pistas**: cada nombre puede tener sus 8 pistas (las 6 originales + pueblo y `neska`). La tabla compara esas pistas con cualquier ficha y marca coincidencias en verde y fallos en rojo.
-- **Sincronización por email**: al poner el mismo correo en otro PC se cargan respuestas, pistas manuales y la ficha actual.
+- **Sincronización por email**: al poner el mismo correo en otro dispositivo se cargan respuestas, pistas manuales y la ficha actual. La copia de la nube manda; el botón «Hodeitik kargatu» vuelve a traerla.
 - **Copia de seguridad** en JSON con respuestas, pistas manuales y datos del jugador.
 
-Las pistas manuales de los nombres se guardan en `localStorage` (`state.peopleClues`) y también se incluyen en la copia de seguridad.
+No se guarda progreso en `localStorage`. Solo se recuerdan nombre, email y consentimiento en `sessionStorage` durante la pestaña, para no pedirlos en cada recarga. Si se cierra la pestaña, hay que volver a introducir el email; las respuestas siguen en Supabase.
 
 ## Uso local
 
@@ -87,7 +87,7 @@ La web se publica desde la carpeta `docs/` de la rama `main` (sin Actions).
 
 ## Privacidad
 
-La web publica las caricaturas del juego y las fotos reales que la organización ha facilitado para el concurso. Las copias públicas están en `docs/assets/participants/`; las originales de `data/participants/` siguen excluidas del repositorio mediante `.gitignore`. La página lleva `noindex` y `robots.txt` para no aparecer en buscadores. Los nombres y emails de los jugadores se recogen solo para gestionar el concurso.
+La web publica las caricaturas del juego y las fotos reales que la organización ha facilitado para el concurso. Las copias públicas están en `docs/assets/participants/`; las originales de `data/participants/` siguen excluidas del repositorio mediante `.gitignore`. La página lleva `noindex` y `robots.txt` para no aparecer en buscadores. Los nombres y emails de los jugadores se recogen solo para gestionar el concurso. En el navegador solo se guarda la identidad de la sesión en `sessionStorage`; las respuestas se guardan en Supabase.
 
 ## Notas sobre las pistas
 

@@ -8,7 +8,8 @@
     return;
   }
 
-  const LS_KEY = "zdz_state_v1";
+  const SESSION_KEY = "zdz_session_v1";
+  const LEGACY_LOCAL_KEY = "zdz_state_v1";
   const DEADLINE = new Date(DATA.deadline);
   const TOTAL = DATA.cards.length;
   const CONFIG = window.SUPABASE_CONFIG || {};
@@ -18,7 +19,35 @@
   const participantsByNumber = new Map(DATA.participants.map((p) => [p.number, p]));
   const cardsByNumber = new Map(DATA.cards.map((c) => [c.number, c]));
 
+  const LEGACY_STATE = takeLegacyLocalState();
   let state = loadState();
+  let legacyPending = false;
+  if (LEGACY_STATE) {
+    const sameAccount =
+      !state.email ||
+      !LEGACY_STATE.email ||
+      String(state.email).toLowerCase() === String(LEGACY_STATE.email).toLowerCase();
+    if (sameAccount) {
+      if (!state.name && LEGACY_STATE.name) state.name = String(LEGACY_STATE.name);
+      if (!state.email && LEGACY_STATE.email) state.email = String(LEGACY_STATE.email);
+      if (!state.consent && LEGACY_STATE.consent) state.consent = true;
+      if (LEGACY_STATE.clientId) state.clientId = String(LEGACY_STATE.clientId);
+      if (LEGACY_STATE.answers && typeof LEGACY_STATE.answers === "object") {
+        state.answers = LEGACY_STATE.answers;
+        legacyPending = true;
+      }
+      if (LEGACY_STATE.peopleClues && typeof LEGACY_STATE.peopleClues === "object") {
+        state.peopleClues = LEGACY_STATE.peopleClues;
+        legacyPending = true;
+      }
+      if (LEGACY_STATE.current) {
+        state.current = Math.min(Math.max(Number(LEGACY_STATE.current) || 1, 1), TOTAL);
+      }
+      saveSession();
+    }
+  }
+  let cloudLoadFailed = false;
+  let cloudSyncing = false;
   let reviewFilter = "all";
   let comboActive = -1;
   let comboItems = [];
@@ -67,43 +96,63 @@
   }
 
   function loadState() {
+    const base = defaultState();
     try {
-      const raw = localStorage.getItem(LS_KEY);
-      if (!raw) return defaultState();
+      const raw = sessionStorage.getItem(SESSION_KEY);
+      if (!raw) return base;
       const parsed = JSON.parse(raw);
-      const base = defaultState();
-      const merged = { ...base, ...parsed };
-      merged.answers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
-      merged.peopleClues = parsed.peopleClues && typeof parsed.peopleClues === "object" ? parsed.peopleClues : {};
-      merged.current = Math.min(Math.max(parseInt(merged.current, 10) || 1, 1), TOTAL);
-      if (!merged.clientId) merged.clientId = makeId();
-      return merged;
-    } catch (e) {
-      return defaultState();
-    }
+      if (parsed && typeof parsed === "object") {
+        if (parsed.name) base.name = String(parsed.name);
+        if (parsed.email) base.email = String(parsed.email);
+        if (parsed.consent) base.consent = true;
+        if (parsed.clientId) base.clientId = String(parsed.clientId);
+      }
+    } catch (e) {}
+    return base;
   }
 
-  function saveLocalOnly() {
+  function saveSession() {
     try {
-      localStorage.setItem(LS_KEY, JSON.stringify(state));
+      sessionStorage.setItem(
+        SESSION_KEY,
+        JSON.stringify({
+          name: state.name,
+          email: state.email,
+          consent: state.consent,
+          clientId: state.clientId,
+        })
+      );
+    } catch (e) {}
+  }
+
+  function takeLegacyLocalState() {
+    try {
+      const raw = localStorage.getItem(LEGACY_LOCAL_KEY);
+      if (!raw) return null;
+      localStorage.removeItem(LEGACY_LOCAL_KEY);
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : null;
     } catch (e) {
-      toast("Ezin izan da gailuan gorde.", "error");
+      try {
+        localStorage.removeItem(LEGACY_LOCAL_KEY);
+      } catch (e2) {}
+      return null;
     }
   }
 
   function save() {
-    saveLocalOnly();
+    saveSession();
     queueCloudSave();
   }
 
   function setSyncStatus(status, message) {
     const text = message || {
-      local: "Gailu honetan gordeta",
+      local: "Hodeira konektatu gabe",
       saving: "Hodeira gordetzen…",
-      cloud: "Gailuan eta hodeian gordeta",
-      loaded: "Aurrerapena hodeitik kargatu da",
-      error: "Gailu honetan soilik (konexiorik gabe)",
-    }[status] || "Gailu honetan gordeta";
+      cloud: "Hodeian gordeta",
+      loaded: "Hodeitik kargatuta",
+      error: "Ezin izan da hodeian gorde",
+    }[status] || "Hodeira konektatu gabe";
     const el = $("#saveStatusText");
     if (el) el.textContent = text;
     const box = $("#saveStatus");
@@ -116,15 +165,23 @@
   }
 
   function queueCloudSave() {
-    if (!isConfigured() || !state.email) return;
+    if (!isConfigured() || !state.email) {
+      setSyncStatus("local");
+      return;
+    }
     clearTimeout(cloudSaveTimer);
     cloudSaveTimer = setTimeout(() => {
       saveProgressNow();
     }, 700);
   }
 
+  function isValidClientId(value) {
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(value || ""));
+  }
+
   async function saveProgressNow() {
     if (!isConfigured() || !state.email) return false;
+    if (!isValidClientId(state.clientId)) state.clientId = makeId();
     setSyncStatus("saving");
     const payload = {
       p_email: state.email,
@@ -152,6 +209,8 @@
         } catch (e) {}
         throw new Error(detail || `Errorea ${res.status}`);
       }
+      legacyPending = false;
+      saveSession();
       setSyncStatus("cloud");
       return true;
     } catch (err) {
@@ -163,6 +222,7 @@
 
   async function loadProgress(email) {
     if (!isConfigured() || !email) return null;
+    cloudLoadFailed = false;
     try {
       const res = await fetch(`${CONFIG.url.replace(/\/$/, "")}/rest/v1/rpc/load_progress`, {
         method: "POST",
@@ -173,89 +233,80 @@
         },
         body: JSON.stringify({ p_email: email }),
       });
-      if (!res.ok) return null;
+      if (!res.ok) {
+        cloudLoadFailed = true;
+        return null;
+      }
       const data = await res.json();
       return data && typeof data === "object" ? data : null;
     } catch (err) {
+      cloudLoadFailed = true;
       console.warn("No se pudo cargar el progreso de la nube:", err);
       return null;
     }
   }
 
-  function applyCloudProgress(data) {
+  function mergeLegacyIntoCloud(data) {
+    const cloudAnswers = data.answers && typeof data.answers === "object" ? data.answers : {};
+    const cloudClues = data.peopleClues && typeof data.peopleClues === "object" ? data.peopleClues : {};
+    const mergedAnswers = { ...state.answers, ...cloudAnswers };
+    const mergedClues = { ...state.peopleClues };
+    Object.keys(cloudClues).forEach((number) => {
+      const incoming = cloudClues[number] && typeof cloudClues[number] === "object" ? cloudClues[number] : {};
+      mergedClues[number] = { ...(mergedClues[number] || {}), ...incoming };
+    });
+    return {
+      ...data,
+      answers: mergedAnswers,
+      peopleClues: mergedClues,
+    };
+  }
+
+  function applyCloudProgress(data, includeLegacy = false) {
     if (!data) return false;
-    if (data.name) state.name = String(data.name).trim();
-    if (data.answers && typeof data.answers === "object") state.answers = data.answers;
-    if (data.peopleClues && typeof data.peopleClues === "object") state.peopleClues = data.peopleClues;
-    if (data.current) state.current = Math.min(Math.max(Number(data.current) || 1, 1), TOTAL);
-    if (data.clientId) state.clientId = data.clientId;
-    saveLocalOnly();
+    const source = includeLegacy && legacyPending ? mergeLegacyIntoCloud(data) : data;
+    if (source.name) state.name = String(source.name).trim();
+    if (source.answers && typeof source.answers === "object") state.answers = source.answers;
+    if (source.peopleClues && typeof source.peopleClues === "object") state.peopleClues = source.peopleClues;
+    if (source.current) state.current = Math.min(Math.max(Number(source.current) || 1, 1), TOTAL);
+    if (source.clientId) state.clientId = source.clientId;
+    saveSession();
     setSyncStatus("loaded");
     return true;
   }
 
-  function hasLocalProgress() {
-    return answeredCount() > 0 || Object.keys(state.peopleClues).length > 0;
-  }
-
-  function mergeCloudProgress(data) {
-    if (!data) return false;
-    let changed = false;
-
-    const cloudAnswers = data.answers && typeof data.answers === "object" ? data.answers : {};
-    Object.keys(cloudAnswers).forEach((card) => {
-      const person = cloudAnswers[card];
-      if (!state.answers[card] && participantsByNumber.has(Number(person))) {
-        state.answers[card] = person;
-        changed = true;
-      }
-    });
-
-    const cloudClues = data.peopleClues && typeof data.peopleClues === "object" ? data.peopleClues : {};
-    Object.keys(cloudClues).forEach((number) => {
-      const incoming = cloudClues[number] && typeof cloudClues[number] === "object" ? cloudClues[number] : {};
-      const current = state.peopleClues[number] && typeof state.peopleClues[number] === "object" ? state.peopleClues[number] : {};
-      const merged = {};
-      Object.keys(incoming).forEach((key) => {
-        if (String(incoming[key] || "").trim()) merged[key] = incoming[key];
-      });
-      Object.keys(current).forEach((key) => {
-        if (String(current[key] || "").trim()) merged[key] = current[key];
-      });
-      if (Object.keys(merged).length) {
-        if (JSON.stringify(merged) !== JSON.stringify(current)) {
-          state.peopleClues[number] = merged;
-          changed = true;
-        }
-      }
-    });
-
-    if (!state.name && data.name) {
-      state.name = String(data.name).trim();
-      changed = true;
-    }
-
-    if (changed) saveLocalOnly();
-    return changed;
-  }
-
   async function syncFromCloud() {
     if (!state.email || !isConfigured()) return false;
-    const data = await loadProgress(state.email);
-    if (!data) {
-      if (hasLocalProgress()) queueCloudSave();
+    cloudSyncing = true;
+    try {
+      const data = await loadProgress(state.email);
+      if (cloudLoadFailed) {
+        setSyncStatus("error", "Ezin izan da hodeiko datuak kargatu");
+        return false;
+      }
+      if (!data) {
+        if (legacyPending) {
+          return await saveProgressNow();
+        }
+        return false;
+      }
+      const hadLegacy = legacyPending;
+      const hasCloudProgress =
+        (data.answers && Object.keys(data.answers).length > 0) ||
+        (data.peopleClues && Object.keys(data.peopleClues).length > 0);
+      applyCloudProgress(data, hadLegacy);
+      if (hadLegacy) {
+        const saved = await saveProgressNow();
+        if (!saved) return true;
+      }
+      if (hasCloudProgress || hadLegacy) {
+        toast("Aurrerapena hodeitik kargatu da");
+        return true;
+      }
       return false;
+    } finally {
+      cloudSyncing = false;
     }
-    const cloudHasProgress =
-      (data.answers && Object.keys(data.answers).length > 0) ||
-      (data.peopleClues && Object.keys(data.peopleClues).length > 0);
-    const merged = mergeCloudProgress(data);
-    if (hasLocalProgress()) queueCloudSave();
-    if (merged && cloudHasProgress) {
-      toast("Aurrerapena kargatu da");
-      return true;
-    }
-    return false;
   }
 
   function answeredCount() {
@@ -519,6 +570,10 @@
   function startGame() {
     if (!state.name || !state.email) {
       openPlayerDialog(false);
+      return;
+    }
+    if (cloudSyncing) {
+      toast("Hodeiko datuak kargatzen…");
       return;
     }
     showScreen("game");
@@ -1050,9 +1105,18 @@
     if (!ok) return;
 
     const previousEmail = state.email;
+    const emailChanged =
+      Boolean(previousEmail) && previousEmail.toLowerCase() !== email.toLowerCase();
+    if (emailChanged) {
+      state.answers = {};
+      state.peopleClues = {};
+      state.current = 1;
+      legacyPending = false;
+    }
     state.name = name;
     state.email = email;
     state.consent = consent;
+    saveSession();
 
     const button = $("#btnPlayerSave");
     const originalButton = button.innerHTML;
@@ -1067,15 +1131,20 @@
       status.textContent = "Email honekin gordetako erantzunak bilatzen…";
 
       const cloud = await loadProgress(email);
-      const cloudCount = cloud && cloud.answers ? Object.keys(cloud.answers).length : 0;
-      const hasAnswers = cloudCount > 0;
-      const hasClues = cloud && cloud.peopleClues && Object.keys(cloud.peopleClues).length > 0;
-      if ((hasAnswers || hasClues) && (answeredCount() === 0 || previousEmail !== email || cloudCount > answeredCount())) {
-        applyCloudProgress(cloud);
+      if (cloudLoadFailed) {
+        button.disabled = false;
+        button.innerHTML = originalButton;
+        status.classList.remove("ok");
+        status.textContent = "Ezin izan da hodeiko datuak kargatu. Egiaztatu konexioa eta saiatu berriro.";
+        toast("Ezin izan da hodeiko datuak kargatu", "error");
+        return;
+      }
+      if (cloud) {
+        applyCloudProgress(cloud, legacyPending);
         loaded = true;
-        status.textContent = "Aurrerapena kargatu da. Utzi zenuen tokian jarrai dezakezu.";
+        status.textContent = "Aurrerapena hodeitik kargatu da. Utzi zenuen tokian jarrai dezakezu.";
         status.classList.add("ok");
-      } else if (!hasAnswers && !hasClues) {
+      } else {
         status.textContent = "Ez dago erantzunik gordeta email honekin; hutsetik hasiko zara.";
       }
 
@@ -1083,7 +1152,10 @@
       button.innerHTML = originalButton;
     }
 
-    save();
+    if (isConfigured() && (!loaded || legacyPending)) {
+      const saved = await saveProgressNow();
+      if (!saved) toast("Ezin izan da hodeian gorde", "error");
+    }
     $("#playerDialog").close();
     if (editPlayerMode) {
       renderReview();
@@ -2195,8 +2267,11 @@
         toast("Idatzi lehenengo zure emaila.", "error");
         return;
       }
-      const ok = await saveProgressNow();
-      toast(ok ? "Aurrerapena sinkronizatu da" : "Ezin izan da sinkronizatu", ok ? "" : "error");
+      const ok = await syncFromCloud();
+      toast(
+        ok ? "Hodeiko datuak kargatu dira" : "Ez dago datu berririk edo ezin izan da kargatu",
+        ok ? "" : "error"
+      );
     });
     $("#fileRestore").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
