@@ -2329,25 +2329,30 @@
     });
   }
 
-  function init() {
+  async function init() {
     bind();
     renderHome();
-    if (location.hash === "#jugar" && state.name) {
-      showScreen("game");
-    } else if (location.hash === "#respuestas" && state.name) {
-      showScreen("review");
-    } else {
-      showScreen("home");
-    }
-    syncFromCloud().then((loaded) => {
-      if (!loaded) return;
+    showScreen("home");
+    if (state.email) {
+      await syncFromCloud();
       renderHome();
-      if (!$("#screen-game").hidden) renderGame();
-      if (!$("#screen-review").hidden) renderReview();
-      if (!$("#screen-board").hidden) renderBoard();
-      if (!$("#screen-people").hidden) renderPeople();
-      if (!$("#screen-compare").hidden) renderCompare();
-    });
+    }
+    const active = $$(".screen").find((s) => !s.hidden)?.id;
+    if (!active || active === "screen-home") {
+      if (location.hash === "#jugar" && state.name) {
+        showScreen("game");
+      } else if (location.hash === "#respuestas" && state.name) {
+        showScreen("review");
+      } else {
+        showScreen("home");
+      }
+    } else {
+      if (active === "screen-game") renderGame();
+      if (active === "screen-review") renderReview();
+      if (active === "screen-board") renderBoard();
+      if (active === "screen-people") renderPeople();
+      if (active === "screen-compare") renderCompare();
+    }
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden" && state.email) saveProgressNow();
     });
